@@ -332,7 +332,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Samson Steve Pelemoh",
     title: "Founder & CEO, Beazyn",
-    account: "Account & creative lead",
+    account: "Role TBC",
     highlight: "ProvidusBank identity lead",
     credential: "Founder & CEO of Beazyn. Led the digital identity and creative assets for ProvidusBank’s website project.",
     source: "Beazyn portfolio",
@@ -342,7 +342,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Ruth Chiekezie",
     title: "Head of Operations, Beazyn",
-    account: "Delivery & reporting",
+    account: "Role TBC",
     highlight: "Timelines, approvals, reporting",
     credential: "Heads operations at Beazyn and owns the account’s delivery rhythm: timelines, the approval tracker, the risk and issue log and weekly status reporting.",
     source: "Beazyn",
@@ -352,7 +352,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Richard Enuenweisu",
     title: "AI Product Designer & UX Engineer",
-    account: "App & onboarding UX",
+    account: "Role TBC",
     highlight: "AfriCred · +35% onboarding",
     credential: "8+ years designing digital products. Product vision and UX strategy for AfriCred, an education-lending fintech across Africa and the UAE: +35% onboarding completion and $6M+ in loans facilitated.",
     source: "richard-enuenweis.vercel.app",
@@ -362,7 +362,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Adarighofua Samson",
     title: "Web Developer & SEO Expert, SJTECH Nigeria",
-    account: "Search & analytics",
+    account: "Role TBC",
     highlight: "AfriCred · +90% organic traffic",
     credential: "10+ years building websites, 5+ years in SEO. Led SEO for AfriCred (fintech): first-page rankings for competitive fintech terms and +90% organic traffic within five months. GA4 and Search Console reporting as standard.",
     source: "CV, December 2026",
@@ -373,7 +373,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Michael Oguntimehin",
     title: "Media & Communications Professional (10Mikes)",
-    account: "Media & activation",
+    account: "Role TBC",
     highlight: "GTBank · Fidelity Bank",
     credential: "10+ years across broadcast media, marketing, brand communications and media data analysis. Production and operations at leading radio stations; strategic marketing and brand activation campaigns for Spectranet, FedEx, Nigerian Breweries, GTBank and Fidelity Bank.",
     source: "Profile supplied by Michael",
