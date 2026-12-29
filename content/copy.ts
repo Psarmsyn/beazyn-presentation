@@ -389,7 +389,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Pelumi Adeoro",
-    bio: "Pelumi Adeoro is a product and growth strategist and the founder of Solid Fiction and Izzy Founder, an AI-powered product studio that helps ambitious businesses build, launch, and scale digital products. Pelumi brings about a decade of experience across brand strategy, product, and digital marketing.",
+    bio: "Pelumi Adeoro is a product and growth strategist and the founder of Solid Fiction and Izzy Founder, an AI-powered product studio that helps ambitious businesses build, launch and scale digital products. With about a decade of experience across brand strategy, product and digital marketing, Pelumi has delivered projects across the UK, the USA and Africa.",
     title: "Beazyn",
     account: "Role TBC",
     source: "Photo supplied by Beazyn, Dec 2026",
