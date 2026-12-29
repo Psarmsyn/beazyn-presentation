@@ -3,8 +3,9 @@
  * On-screen copy (Layer A) lives in content/copy.ts. Presentation code lives in components/.
  *
  * Groups:
- *  - main:       the follow-up meeting, ~20 minutes (01–23): two scenes from the first pitch,
+ *  - main:       the follow-up meeting, ~23 minutes (01–25): two scenes from the first pitch,
  *                the outdoor samples (with the KeyMobile Point kiosk and the "E don enter" market line),
+ *                the social video series and the radio spot,
  *                past work, three case studies, team, tracking, rollout and next step
  *  - supporting / appendix: the rest of the first pitch. Kept in ALL_SCENES so they can be restored,
  *                but left out of this follow-up deck (SCENES holds only "main") so the meeting stays short.
@@ -14,7 +15,7 @@ export type SceneGroup = "main" | "supporting" | "appendix";
 
 export type SceneMeta = {
   id: string; // stable slug, used in the URL hash
-  num: string; // "01" … "23", "B1" …, or "A1" …
+  num: string; // "01" … "25", "B1" …, or "A1" …
   group: SceneGroup;
   kicker: string;
   headline: string;
@@ -260,8 +261,42 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "delivery",
+    id: "social",
     num: "16",
+    group: "main",
+    kicker: "Social video · series idea",
+    headline: "Money is key.",
+    purpose: "A character series for social, from our concept film.",
+    seconds: 90,
+    range: "75–100 s",
+    transition: "The film plays muted on arrival. Click “Play with sound” to restart it with audio (1:15).",
+    notes: [
+      "▸ Click “Play with sound” and let the film run before speaking.",
+      "Three different lives, one thing in common. Emeka has a business to run. Jude is managing his allowance and learning to become financially independent. Taiwo has responsibilities every month, and dreams beyond the next payday.",
+      "Each of them is an episode on social, and the series grows with polls like “What’s your money key?”, SME events and financial education.",
+      "▸ “Money is key” is the line for this social series. The campaign line stays “The Key to Every Moment That Matters”.",
+    ],
+  },
+  {
+    id: "radio",
+    num: "17",
+    group: "main",
+    kicker: "Radio",
+    headline: "Life is made up of moments that matter",
+    purpose: "Let the Bank hear the radio idea, not just read it.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "Click play. The script on the right follows the spot as it plays (30 s).",
+    notes: [
+      "▸ Click play and let the 30-second spot run.",
+      "Radio carries the same moments to people on the move: the school run, the market, the phone in your hand.",
+      "There is a second spot in Pidgin, 45 seconds, written for a Nigerian Pidgin voice artist.",
+      "▸ Say plainly that this is a demo mix: the voice is synthetic and the music was made for the demo. The final spots will be recorded with voice artists.",
+    ],
+  },
+  {
+    id: "delivery",
+    num: "18",
     group: "main",
     kicker: "Past work",
     headline: "We have built for the street before",
@@ -277,7 +312,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "providus",
-    num: "17",
+    num: "19",
     group: "main",
     kicker: "Past work · ProvidusBank",
     headline: "Future Forward Banking.",
@@ -295,7 +330,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "i-invest",
-    num: "18",
+    num: "20",
     group: "main",
     kicker: "Past work · i-invest",
     headline: "From dormant to invested.",
@@ -315,7 +350,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "search",
-    num: "19",
+    num: "21",
     group: "main",
     kicker: "Past work · Search and paid social",
     headline: "When they search, they find us",
@@ -334,7 +369,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "team",
-    num: "20",
+    num: "22",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -349,7 +384,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-tracking",
-    num: "21",
+    num: "23",
     group: "main",
     kicker: "Measurement",
     headline: "Every site gets its own download link",
@@ -361,7 +396,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-rollout",
-    num: "22",
+    num: "24",
     group: "main",
     kicker: "Rollout",
     headline: "Go live after the elections",
@@ -377,7 +412,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "next-step",
-    num: "23",
+    num: "25",
     group: "main",
     kicker: "Next step",
     headline: "Start with one campus, one billboard and one market",

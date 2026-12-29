@@ -805,3 +805,45 @@ export const EDON_POSTERS = {
   ] satisfies SamplePoint[],
   note: "Amounts and alert designs are examples. Final alerts will match the real app.",
 };
+
+// ---------------------------------------------------------------- Follow-up: social video series ("Money is key")
+// Source: Beazyn's film "keystone money is key 16x9 v3" (youtu.be/PowO3BWJPLw). The clip is its story
+// section, 0:00–1:15. Character labels and lines are the film's own captions.
+export const SOCIAL_SERIES = {
+  kicker: "Social video · series idea",
+  headline: "Money is *key.*",
+  lead: "Three different lives. One thing in common.",
+  video: "/social/money-is-key.mp4",
+  poster: "/social/money-is-key.webp",
+  videoAlt: "Money is key: the stories of Emeka, Jude and Taiwo, from Beazyn's campaign film",
+  badge: "Concept film · 1:15",
+  episodes: [
+    { name: "Emeka", tag: "Tech entrepreneur", img: "/social/emeka.webp", lines: ["He has a business to run.", "Every big vision needs the right financial support."] },
+    { name: "Jude", tag: "University student", img: "/social/jude.webp", lines: ["Managing his allowance.", "Learning to become financially independent."] },
+    { name: "Taiwo", tag: "Salary earner", img: "/social/taiwo.webp", lines: ["Every month comes with responsibilities.", "Dreams beyond the next payday."] },
+  ],
+  extras: ["“What’s your money key?” polls", "SME events", "Financial education"],
+};
+
+// ---------------------------------------------------------------- Follow-up: radio
+// Script: keymobile-creative-pack-2026-12-22/11-radio-scripts.html, as written.
+// Radio 1 is produced as a demo (scripts/radio/build-radio-1.mjs); Radio 2 needs a Pidgin voice artist.
+export const RADIO = {
+  kicker: "Radio",
+  headline: "Life is made up of *moments* that matter",
+  audio: "/audio/radio-1.m4a",
+  spot: "Radio 1 · 30 seconds · English",
+  lines: [
+    { who: "SFX", text: "Morning sounds: school bell, market chatter, phone notification." },
+    { who: "VO", text: "“Life is made up of moments that matter. The moments we work hard for. The memories we look forward to. The people we show up for.”" },
+    { who: "VO", text: "“With KeyMobile from Keystone Bank, transfers, bills, airtime and flights are all in one app: convenient, secure, and always with you.”" },
+    { who: "VO", text: "“KeyMobile. The Key to Every Moment That Matters. Download or upgrade today. Keystone Bank. We grow together.”" },
+  ],
+  second: {
+    spot: "Radio 2 · 45 seconds · Pidgin",
+    quote: "“Na who no like better thing? School fees, market money, send money give Mama: everything dey your phone with KeyMobile from Keystone Bank.”",
+    note: "Script ready. To be recorded with a Nigerian Pidgin voice artist.",
+  },
+  demoNote: "Demo mix: a synthetic voice and music composed for this demo. The final spots will be recorded with voice artists.",
+  claimsNote: "Final claims subject to Keystone Bank approval.",
+};

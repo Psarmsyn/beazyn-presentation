@@ -20,6 +20,7 @@ import * as Ax from "./AppendixScenes";
 import { EdonPostersScene, NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
 import { DeliveryScene, TeamScene } from "./DeliveryScenes";
 import { IInvestScene, ProvidusScene, SearchScene } from "./CaseScenes";
+import { RadioScene, SocialScene } from "./MediaScenes";
 
 /** Scene id (content/deck.ts) → component. */
 export const SCENE_COMPONENTS: Record<string, ComponentType> = {
@@ -29,6 +30,8 @@ export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   system: SystemScene,
   ...SAMPLE_SCENES, // billboard, special, campus, campusflow, kiosk, kioskbuild, edonenter, market, danfo, shelter, airport
   edonposters: EdonPostersScene,
+  social: SocialScene,
+  radio: RadioScene,
   delivery: DeliveryScene,
   providus: ProvidusScene,
   "i-invest": IInvestScene,

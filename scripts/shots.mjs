@@ -20,8 +20,8 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 for (const id of ids) {
-  await page.goto(`${base}/#/${id}`, { waitUntil: "networkidle" });
-  await page.reload({ waitUntil: "networkidle" });
+  await page.goto(`${base}/#/${id}`, { waitUntil: "load" });
+  await page.reload({ waitUntil: "load" });
   await page.mouse.move(5, 5);
   await page.waitForTimeout(Number(wait));
   await page.screenshot({ path: path.join(outDir, `${id}.png`) });

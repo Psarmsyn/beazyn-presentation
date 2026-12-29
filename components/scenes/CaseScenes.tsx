@@ -16,7 +16,7 @@ import { SampleImage } from "./FollowUpScenes";
  * Plays muted on arrival as a moving image (not with reduced motion).
  * "Play with sound" restarts it once with audio; "Full screen" uses the browser's own full screen.
  */
-function TVCPlayer({ src, poster, alt, className = "" }: { src: string; poster: string; alt: string; className?: string }) {
+export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commercial · 0:22" }: { src: string; poster: string; alt: string; className?: string; badge?: string }) {
   const v = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -85,7 +85,7 @@ function TVCPlayer({ src, poster, alt, className = "" }: { src: string; poster: 
         </button>
       </div>
       <span className="absolute right-5 top-5 rounded-full bg-ink/60 px-3 py-[5px] text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur">
-        TV commercial · 0:22
+        {badge}
       </span>
     </motion.div>
   );

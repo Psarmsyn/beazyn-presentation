@@ -2,7 +2,7 @@
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
 
-This `samples` branch is the follow-up meeting: 23 scenes (≈20 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–15 show the outdoor and activation samples (including the KeyMobile Point kiosk, 08–09, and the “E don enter” market line and posters, 10–11, from the kiosk and market add-on in `assets-src/kiosk-market-addon/ADD-ON.md`), then past work (16), the ProvidusBank case (17), the i-invest case (18), search and paid social (19), the team (20), site tracking (21), rollout (22) and the next step (23).
+This `samples` branch is the follow-up meeting: 25 scenes (≈23 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–15 show the outdoor and activation samples (including the KeyMobile Point kiosk, 08–09, and the “E don enter” market line and posters, 10–11, from `assets-src/kiosk-market-addon/ADD-ON.md`), then the social video series (16), the radio spot (17), past work (18), the ProvidusBank case (19), the i-invest case (20), search and paid social (21), the team (22), site tracking (23), rollout (24) and the next step (25).
 
 ## Run on the pitch laptop (offline)
 
@@ -55,16 +55,21 @@ That's all. Large tiles show four per page and small cards five per page; page a
 
 ### Team photos
 
-Scene 20 shows large black-and-white portraits (narrower columns when there are six or more). A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
+Scene 22 shows large black-and-white portraits (narrower columns when there are six or more). A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
 
 ## QA scripts (optional)
 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 23-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 25-scene order, jump keys, full-screen images, case panels and presenter sync
 - `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources
 
 Photography is Pexels stock under the free licence; the IDs are in `assets-src/photos/PEXELS_IDS.txt`. App screens come from the supplied KeyMobile PDF. The Keystone logo comes from Wikimedia Commons. Portfolio and team images belong to Beazyn. The outdoor samples in `public/samples/` are Beazyn concept visuals from the KeyMobile kit. `public/brand/key-still.webp` is a still of the 3D key, shown when a browser has no WebGL. `npm run assets` rebuilds the optimised images from `assets-src/`.
+
+## Social film and radio
+
+- `public/social/money-is-key.mp4` is the story section (0:00–1:15) of Beazyn's film "keystone money is key 16x9 v3" (also on YouTube: youtu.be/PowO3BWJPLw), re-encoded to 720p at about 2.5 Mbps with AVFoundation, so the deck stays offline. The character cards are stills from the same film.
+- `public/audio/radio-1.m4a` is a demo of Radio 1 from the creative pack's radio scripts. `node scripts/radio/build-radio-1.mjs` rebuilds it on a Mac: the voice is macOS `say` (synthetic), the sound effects and the music bed are generated in the script, so there are no third-party audio rights. It also writes `content/radio-peaks.ts` (waveform and cue times for the player). The master WAV is `assets-src/radio-1-master.wav`.
