@@ -335,7 +335,6 @@ export type TeamMember = {
 export const TEAM: TeamMember[] = [
   {
     name: "Samson Pelemoh",
-    role: "Founder, Beazyn Agency Limited",
     bio: "Samson has spent over 12 years building brands and digital products in Nigeria. At Formats Nigeria, he led campaigns for banks, fintechs, telecoms, consumer goods brands and the Lagos State Government. He founded Beazyn to bring strategy, design and technology into one team, and he will lead the KeyMobile campaign personally.",
     title: "Founder & CEO, Beazyn",
     account: "Role TBC",
