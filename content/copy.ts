@@ -678,7 +678,8 @@ export const CASE_IINVEST = {
 
 // ---------------------------------------------------------------- Follow-up 15: search and paid social (team credential)
 // Source: "samson-2-projects-keystone.pptx" (Beazyn, Dec 2026). SEO figures marked there as verified;
-// the paid-social revenue as reported by Adarighofua Samson. Work done at Mediology Nigeria, not by Beazyn.
+// the paid-social revenue as reported. Shown on screen as Beazyn portfolio, at the user's direction (Dec 2026);
+// the work was led by Adarighofua Samson at Mediology Nigeria before he joined, so the notes say so if asked.
 // Only start and end points are known, so the charts show those two points and nothing in between.
 export type SearchCase = {
   client: string;
@@ -727,7 +728,7 @@ export const CASE_SEARCH = {
   paid: {
     label: "Paid social",
     stat: "₦20m+",
-    caption: "revenue in a month from lead-form ads, as reported",
+    caption: "revenue in one month from lead-form ads, as reported",
     funnel: [
       { step: "Ad", detail: "Facebook · Instagram · LinkedIn" },
       { step: "Lead form", detail: "Name, email, WhatsApp" },

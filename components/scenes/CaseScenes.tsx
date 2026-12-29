@@ -205,7 +205,7 @@ export function IInvestScene() {
 
 // ---------------------------------------------------------------- 15 search and paid social
 
-const CHART_H = 170; // bar height for the tallest value on the scene, so both cards share one scale
+const CHART_H = 230; // bar height for the tallest value on the scene, so both cards share one scale
 const CHART_MAX = Math.max(...CASE_SEARCH.cases.map((c) => c.end));
 
 /** Two bars only: month 1 (= 100) and the last month. We have no figures in between, so none are drawn. */
@@ -248,19 +248,15 @@ function SearchCard({ c, d }: { c: SearchCase; d: number }) {
         {c.aka && <p className="text-[22px] text-white/50">{c.aka}</p>}
       </div>
       <p className="mt-1 text-[17px] uppercase tracking-[0.14em] text-white/45">
-        {c.sector} · {c.years} · {c.role}
+        {c.sector}
       </p>
       <div className="mt-auto flex items-end justify-between gap-6">
         <div className="pb-[28px]">
-          <p className="display text-[120px] leading-[0.85] text-cyan">{c.stat}</p>
+          <p className="display text-[150px] leading-[0.85] text-cyan">{c.stat}</p>
           <p className="mt-4 text-[24px] text-white/85">{c.statCaption}</p>
         </div>
         <IndexBars c={c} d={d + 0.4} />
       </div>
-      <p className="mt-6 border-t border-white/10 pt-5 text-[19px] text-white/65">
-        <span className="font-semibold text-white/85">How: </span>
-        {c.strategy.join(" · ")}
-      </p>
     </Rise>
   );
 }
@@ -274,16 +270,10 @@ export function SearchScene() {
           <div>
             <Kicker num={numOf("search")}>{c.kicker}</Kicker>
             <Headline text={c.headline} d={0.1} className="display mt-6 text-[84px] text-white" />
-            <Rise d={0.4} className="mt-4 text-[24px] leading-snug text-white/70">
-              {c.lead}
-            </Rise>
           </div>
-          <Rise d={0.5} className="mt-[54px] shrink-0 rounded-full border border-white/15 px-5 py-[9px] text-[17px] text-white/70">
-            {c.credit}
-          </Rise>
         </div>
 
-        <div className="mt-8 flex flex-1 gap-8">
+        <div className="mt-14 flex flex-1 gap-8">
           {c.cases.map((k, i) => (
             <SearchCard key={k.client} c={k} d={0.6 + i * 0.25} />
           ))}
@@ -291,7 +281,7 @@ export function SearchScene() {
         <p className="mt-2 text-right text-[15px] text-white/40">{c.chartNote}</p>
 
         {/* Paid social: the figure, then the funnel that produced it */}
-        <Rise d={1.5} className="mt-3 flex items-center gap-8 rounded-[22px] border border-gold/25 bg-gold/[0.06] px-10 py-5">
+        <Rise d={1.5} className="mt-6 flex items-center gap-8 rounded-[22px] border border-gold/25 bg-gold/[0.06] px-10 py-6">
           <div className="flex shrink-0 items-baseline gap-5">
             <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-gold/80">{c.paid.label}</p>
             <p className="display text-[64px] leading-none text-gold">{c.paid.stat}</p>
@@ -303,7 +293,6 @@ export function SearchScene() {
                 {i > 0 && <Icon name="arrow" size={22} className="shrink-0 text-gold/70" />}
                 <div>
                   <p className="whitespace-nowrap text-[21px] font-semibold text-white">{f.step}</p>
-                  {f.detail && <p className="whitespace-nowrap text-[15px] text-white/55">{f.detail}</p>}
                 </div>
               </li>
             ))}
