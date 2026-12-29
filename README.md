@@ -55,7 +55,7 @@ That's all. Large tiles show four per page and small cards five per page; page a
 
 ### Team photos
 
-Scene 13 shows large black-and-white portraits. A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
+Scene 16 shows large black-and-white portraits (narrower columns when there are six or more). A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
 
 ## QA scripts (optional)
 

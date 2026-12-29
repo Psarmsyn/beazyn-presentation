@@ -380,6 +380,15 @@ export const TEAM: TeamMember[] = [
     photo: "/team/michael-oguntimehin.webp",
     initials: "MO",
   },
+  {
+    name: "Pelumi",
+    title: "Beazyn",
+    account: "Role TBC",
+    source: "Photo supplied by Beazyn, Dec 2026",
+    photo: "/team/pelumi.webp",
+    initials: "P",
+    tbc: true,
+  },
 ];
 
 export const DELIVERY_ROLES: { role: string; owner?: string }[] = [
@@ -586,7 +595,7 @@ export const DELIVERY = {
 /** Scene 13, the team. Order: delivery and activation first. */
 export const TEAM_SCENE = {
   headline: "The people who will *deliver* it",
-  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Adarighofua Samson"],
+  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Adarighofua Samson", "Pelumi"],
 };
 
 export const SITE_TRACKING = {

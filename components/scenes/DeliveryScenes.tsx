@@ -144,9 +144,9 @@ export function DeliveryScene() {
 function Portrait({ t }: { t: TeamMember }) {
   if (t.photo && !t.photoSoft)
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={t.photo} alt={t.name} className="h-[350px] w-[280px] rounded-[22px] object-cover object-top grayscale" draggable={false} />;
+    return <img src={t.photo} alt={t.name} className="aspect-[4/5] w-full rounded-[22px] object-cover object-top grayscale" draggable={false} />;
   return (
-    <span className="grid h-[350px] w-[280px] place-items-center rounded-[22px] bg-ink/[0.07] text-[84px] font-semibold tracking-wide text-ink/45" aria-label={t.name}>
+    <span className="grid aspect-[4/5] w-full place-items-center rounded-[22px] bg-ink/[0.07] text-[84px] font-semibold tracking-wide text-ink/45" aria-label={t.name}>
       {t.initials}
     </span>
   );
@@ -165,9 +165,9 @@ export function TeamScene() {
         <Headline text={TEAM_SCENE.headline} d={0.1} className="display mt-6 text-[72px]" />
         <div className="my-auto flex justify-between pb-6">
           {people.map((t, i) => (
-            <Rise key={t.name} d={0.4 + i * 0.12} className="w-[280px]">
+            <Rise key={t.name} d={0.4 + i * 0.12} style={{ width: people.length > 5 ? 256 : 280 }}>
               <Portrait t={t} />
-              <p className="mt-6 whitespace-nowrap text-[24px] font-semibold leading-tight">{t.name}</p>
+              <p className={`mt-6 whitespace-nowrap font-semibold leading-tight ${people.length > 5 ? "text-[22px]" : "text-[24px]"}`}>{t.name}</p>
               <p className="mt-2 text-[20px] font-medium leading-snug text-bz-magenta">{t.account}</p>
               {t.highlight && <p className="mt-2 text-[19px] leading-snug text-ink/65">{t.highlight}</p>}
             </Rise>

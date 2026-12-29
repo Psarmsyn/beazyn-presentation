@@ -274,9 +274,9 @@ export const ALL_SCENES: SceneMeta[] = [
     purpose: "Who delivers, with delivery and activation first.",
     seconds: 55,
     range: "45–60 s",
-    transition: "Five portraits reveal left to right.",
+    transition: "Six portraits reveal left to right.",
     notes: [
-      "▸ Introduce each person by their role on the account, left to right: Samson, Ruth, Michael, Richard and Adarighofua.",
+      "▸ Introduce each person by their role on the account, left to right: Samson, Ruth, Michael, Richard, Adarighofua and Pelumi.",
       "▸ Use only the credential on screen for each person.",
     ],
   },
