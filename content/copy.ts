@@ -562,8 +562,8 @@ export const SAMPLES: Sample[] = [
   {
     id: "market",
     img: "/samples/market-umbrellas.webp",
-    shape: "wide",
-    alt: "KeyMobile umbrellas over market stalls",
+    shape: "tall",
+    alt: "Keystone Bank umbrellas over roadside stalls at a busy Lagos bus park",
     headline: "Shade that carries the brand",
     points: [
       { title: "The moment", body: ["Traders and customers spend all day in the sun."] },
