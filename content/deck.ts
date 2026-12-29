@@ -461,7 +461,7 @@ export const ALL_SCENES: SceneMeta[] = [
     range: "45–60 s",
     transition: "Six portraits reveal left to right.",
     notes: [
-      "▸ Introduce each person left to right: Samson, Ruth, Michael, Richard, Adarighofua and Pelumi. Roles on the account are still to be confirmed.",
+      "▸ Introduce each person in one line, in reading order: Samson Pelemoh, Ruth, Michael, Richard, Samson Adarighofua and Pelumi. Their full bios are on screen.",
       "▸ Use only the credential on screen for each person.",
     ],
   },
