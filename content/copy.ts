@@ -826,24 +826,23 @@ export const SOCIAL_SERIES = {
 };
 
 // ---------------------------------------------------------------- Follow-up: radio
-// Script: keymobile-creative-pack-2026-12-22/11-radio-scripts.html, as written.
-// Radio 1 is produced as a demo (scripts/radio/build-radio-1.mjs); Radio 2 needs a Pidgin voice artist.
+// The jingle is Beazyn's (assets-src/radio/KEYSTONE.mp3), used as supplied. scripts/radio/build-radio-jingle.mjs
+// adds the opening sound effects, market ambience and the sound logo. Spot scripts: the creative pack's
+// 11-radio-scripts.html, as written.
 export const RADIO = {
   kicker: "Radio",
-  headline: "Life is made up of *moments* that matter",
-  audio: "/audio/radio-1.m4a",
-  spot: "Radio 1 · 30 seconds · English",
-  lines: [
-    { who: "SFX", text: "Morning sounds: school bell, market chatter, phone notification." },
-    { who: "VO", text: "“Life is made up of moments that matter. The moments we work hard for. The memories we look forward to. The people we show up for.”" },
-    { who: "VO", text: "“With KeyMobile from Keystone Bank, transfers, bills, airtime and flights are all in one app: convenient, secure, and always with you.”" },
-    { who: "VO", text: "“KeyMobile. The Key to Every Moment That Matters. Download or upgrade today. Keystone Bank. We grow together.”" },
+  headline: "KeyMobile, on *air.*",
+  audio: "/audio/radio-jingle.m4a",
+  label: "Radio jingle",
+  timeline: [
+    { title: "Morning sounds", body: "School bell, market chatter, a phone notification." },
+    { title: "The KeyMobile jingle", body: "The campaign song." },
+    { title: "The sound logo", body: "Four rising notes to sign off every KeyMobile ad." },
   ],
-  second: {
-    spot: "Radio 2 · 45 seconds · Pidgin",
-    quote: "“Na who no like better thing? School fees, market money, send money give Mama: everything dey your phone with KeyMobile from Keystone Bank.”",
-    note: "Script ready. To be recorded with a Nigerian Pidgin voice artist.",
-  },
-  demoNote: "Demo mix: a synthetic voice and music composed for this demo. The final spots will be recorded with voice artists.",
+  scripts: [
+    { spot: "Radio 1 · 30 s · English", quote: "“Life is made up of moments that matter. The moments we work hard for. The memories we look forward to.”" },
+    { spot: "Radio 2 · 45 s · Pidgin", quote: "“Na who no like better thing? School fees, market money, send money give Mama: everything dey your phone with KeyMobile.”" },
+  ],
+  scriptsLabel: "Spots written for voice artists",
   claimsNote: "Final claims subject to Keystone Bank approval.",
 };

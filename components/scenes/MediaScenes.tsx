@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
 import { RADIO, SOCIAL_SERIES } from "@/content/copy";
 import { numOf } from "@/content/deck";
-import { RADIO_1_CUES, RADIO_1_PEAKS } from "@/content/radio-peaks";
+import { RADIO_CUES, RADIO_PEAKS } from "@/content/radio-peaks";
 import { TVCPlayer } from "./CaseScenes";
 
 const NAVY_BG = "absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_25%_15%,#142142_0%,#050a1c_70%)]";
@@ -65,23 +65,18 @@ export function SocialScene() {
 
 // ---------------------------------------------------------------- radio
 
-const fmt = (s: number) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-/** Which script line is playing: the SFX intro, then one line per voice-over block. */
-function activeLine(t: number) {
-  const v = RADIO_1_CUES.vo;
-  if (t < v[0][0] - 0.1) return 0;
-  if (t < v[1][0] - 0.1) return 1;
-  if (t < v[2][0] - 0.1) return 2;
-  return 3;
-}
+/** Start times of the three parts of the mix: opening sounds, the jingle, the sound logo. */
+const PART_AT = [0, RADIO_CUES.song[0], RADIO_CUES.logo];
+const partAt = (t: number) => (t >= PART_AT[2] - 0.05 ? 2 : t >= PART_AT[1] - 0.05 ? 1 : 0);
 
-/** Plays Radio 1 and reports which script line is playing (-1 before it starts). */
-function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
+/** Plays the jingle mix and reports which part is playing (-1 before it starts). */
+function RadioPlayer({ onPart }: { onPart: (i: number) => void }) {
   const a = useRef<HTMLAudioElement>(null);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const total = RADIO_1_CUES.total;
+  const total = RADIO_CUES.total;
 
   useEffect(() => {
     let raf = 0;
@@ -92,6 +87,9 @@ function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
     if (playing) raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [playing]);
+
+  const part = t > 0 || playing ? partAt(t) : -1;
+  useEffect(() => onPart(part), [part, onPart]);
 
   const toggle = () => {
     const el = a.current;
@@ -108,9 +106,6 @@ function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
     el.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total;
     setT(el.currentTime);
   };
-
-  const line = t > 0 || playing ? activeLine(t) : -1;
-  useEffect(() => onLine(line), [line, onLine]);
 
   const p = t / total;
   return (
@@ -131,19 +126,19 @@ function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
           type="button"
           onClick={toggle}
           className="grid h-[112px] w-[112px] shrink-0 place-items-center rounded-full bg-cyan text-ink shadow-[0_20px_50px_-15px_rgba(77,208,240,.6)] transition hover:brightness-110"
-          aria-label={playing ? "Pause the radio spot" : "Play the radio spot"}
+          aria-label={playing ? "Pause the radio jingle" : "Play the radio jingle"}
         >
           <Icon name={playing ? "pause" : "play"} size={44} />
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex h-[120px] cursor-pointer items-center gap-[3px]" onClick={seek} role="slider" aria-label="Seek" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.round(t)}>
-            {RADIO_1_PEAKS.map((v, i) => {
-              const on = i / RADIO_1_PEAKS.length < p;
+            {RADIO_PEAKS.map((v, i) => {
+              const on = i / RADIO_PEAKS.length < p;
               return (
                 <motion.span
                   key={i}
                   className={`block w-full rounded-full ${on ? "bg-cyan" : "bg-white/25"}`}
-                  style={{ height: `${Math.max(6, Math.pow(v, 0.8) * 100)}%` }}
+                  style={{ height: `${Math.max(6, Math.pow(v, 1.6) * 100)}%` }}
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: 1 }}
                   transition={{ duration: 0.6, delay: 0.5 + i * 0.004, ease: EASE }}
@@ -153,7 +148,7 @@ function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
           </div>
           <div className="mt-3 flex justify-between text-[17px] tabular-nums text-white/55">
             <span>{fmt(t)}</span>
-            <span>{RADIO.spot}</span>
+            <span>{RADIO.label}</span>
             <span>{fmt(total)}</span>
           </div>
         </div>
@@ -164,43 +159,52 @@ function RadioPlayer({ onLine }: { onLine: (i: number) => void }) {
 
 export function RadioScene() {
   const c = RADIO;
-  const [line, setLine] = useState(-1);
+  const [part, setPart] = useState(-1);
   return (
     <div className={NAVY_BG}>
       <div className="absolute inset-0 flex gap-[72px] px-[120px] pb-[96px] pt-[96px]">
         <div className="flex w-[860px] shrink-0 flex-col">
           <Kicker num={numOf("radio")}>{c.kicker}</Kicker>
-          <Headline text={c.headline} d={0.1} className="display mt-6 text-[78px] text-white" />
+          <Headline text={c.headline} d={0.1} className="display mt-6 text-[96px] text-white" />
           <Rise d={0.5} className="mt-12">
-            <RadioPlayer onLine={setLine} />
+            <RadioPlayer onPart={setPart} />
           </Rise>
           <Rise d={0.9} className="mt-8 rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-gold/80">{c.second.spot}</p>
-            <p className="mt-3 text-[21px] leading-[1.4] text-white/85">{c.second.quote}</p>
-            <p className="mt-3 text-[17px] text-white/50">{c.second.note}</p>
+            <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-gold/80">{c.scriptsLabel}</p>
+            {c.scripts.map((x) => (
+              <div key={x.spot} className="mt-4">
+                <p className="text-[16px] font-semibold text-white/60">{x.spot}</p>
+                <p className="mt-1 text-[20px] leading-[1.4] text-white/85">{x.quote}</p>
+              </div>
+            ))}
           </Rise>
-          <Rise d={1.1} className="mt-auto space-y-2 text-[17px] leading-snug text-white/45">
-            <p>{c.demoNote}</p>
-            <p>{c.claimsNote}</p>
+          <Rise d={1.1} className="mt-auto text-[17px] text-white/45">
+            {c.claimsNote}
           </Rise>
         </div>
 
         <div className="flex flex-1 flex-col">
-          <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-white/45">The script</p>
-          <div className="mt-6 flex flex-col gap-9">
-            {c.lines.map((l, i) => (
-              <Rise key={i} d={0.6 + i * 0.12} y={12} className="flex gap-5">
-                <span className={`w-[58px] shrink-0 pt-[3px] text-[15px] font-semibold uppercase tracking-[0.14em] ${l.who === "SFX" ? "text-gold/80" : "text-cyan"}`}>{l.who}</span>
-                <p
-                  className={`text-[27px] leading-[1.4] transition-colors duration-300 ${
-                    line === -1 ? (l.who === "SFX" ? "text-white/60" : "text-white/85") : line === i ? "text-white" : "text-white/30"
-                  } ${l.who === "SFX" ? "italic" : ""}`}
-                >
-                  {l.text}
-                </p>
-              </Rise>
-            ))}
-          </div>
+          <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-white/45">What you hear</p>
+          <ol className="mt-10 flex max-h-[640px] flex-1 flex-col">
+            {c.timeline.map((x, i) => {
+              const on = part === i;
+              const dim = part !== -1 && !on;
+              return (
+                <Rise key={x.title} d={0.6 + i * 0.15} y={12} className={`relative flex gap-7 ${i < c.timeline.length - 1 ? "flex-1 pb-6" : ""}`}>
+                  <div className="flex flex-col items-center">
+                    <span className={`grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full border text-[17px] font-semibold tabular-nums transition-colors duration-300 ${on ? "border-cyan bg-cyan text-ink" : "border-white/25 text-white/70"}`}>
+                      {fmt(Math.round(PART_AT[i]))}
+                    </span>
+                    {i < c.timeline.length - 1 && <span className="mt-3 w-px flex-1 bg-white/15" />}
+                  </div>
+                  <div className={`pt-[10px] transition-opacity duration-300 ${dim ? "opacity-35" : "opacity-100"}`}>
+                    <p className="text-[36px] font-semibold leading-tight text-white">{x.title}</p>
+                    <p className="mt-2 text-[26px] leading-snug text-white/75">{x.body}</p>
+                  </div>
+                </Rise>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </div>
