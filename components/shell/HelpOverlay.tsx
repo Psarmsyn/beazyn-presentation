@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 const KEYS: [string, string][] = [
   ["→  Space  PageDown", "Next scene"],
   ["←  PageUp", "Previous scene"],
+  ["Scroll / swipe", "Next or previous scene"],
   ["Home / End", "Opening / Closing"],
   ["0–9 then Enter", "Jump to scene number (e.g. 1 2 Enter)"],
   ["M", "Scene menu"],

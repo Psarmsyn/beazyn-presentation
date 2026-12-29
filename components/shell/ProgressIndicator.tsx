@@ -37,7 +37,7 @@ export function ProgressIndicator({
       </div>
       <motion.nav
         aria-label="Presentation controls"
-        className="absolute inset-x-0 bottom-0 z-40 flex h-[72px] items-center gap-6 px-12 text-[15px] text-white/70"
+        className="absolute inset-x-0 bottom-0 z-40 flex h-[72px] pointer-coarse:hidden items-center gap-6 px-12 text-[15px] text-white/70"
         style={{ background: "linear-gradient(to top, rgb(5 10 28 / .85), transparent)" }}
         animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12 }}
         transition={{ duration: 0.4 }}

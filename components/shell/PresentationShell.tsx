@@ -8,6 +8,8 @@ import { ProgressIndicator } from "./ProgressIndicator";
 import { SceneMenu } from "./SceneMenu";
 import { NotesPanel } from "./NotesPanel";
 import { HelpOverlay } from "./HelpOverlay";
+import { MobileNav } from "./MobileNav";
+import { ScrollHint } from "./ScrollHint";
 import { useSync, STORAGE_KEY } from "@/lib/sync";
 
 const hashIndex = () => {
@@ -29,6 +31,8 @@ export function PresentationShell() {
   const sceneStartedAt = useRef<number>(0);
   const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jumpBuffer = useRef("");
+  const [moved, setMoved] = useState(false); // the viewer has changed slide at least once (hides the hints)
+  const firstIndex = useRef<number | null>(null);
 
   const post = useSync((m) => {
     if (m.type === "goto") go(m.index);
@@ -62,6 +66,8 @@ export function PresentationShell() {
     const id = SCENES[index].id;
     if (window.location.hash !== `#/${id}`) history.replaceState(null, "", `#/${id}`);
     sceneStartedAt.current = Date.now();
+    if (firstIndex.current === null) firstIndex.current = index;
+    else if (index !== firstIndex.current) setMoved(true);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ index, startedAt: startedAt.current }));
     } catch {}
@@ -136,6 +142,70 @@ export function PresentationShell() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, go, reset]);
 
+  // Mouse wheel and trackpad: one slide per gesture. Trackpad momentum keeps firing small events,
+  // so the wheel re-arms only after a short quiet gap.
+  const overlayOpen = menu || notes || help;
+  useEffect(() => {
+    let locked = false;
+    let acc = 0;
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || overlayOpen) return; // ctrl+wheel is pinch zoom
+      if ((e.target as HTMLElement)?.closest?.('[role="dialog"]')) return;
+      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      clearTimeout(quiet);
+      quiet = setTimeout(() => {
+        locked = false;
+        acc = 0;
+      }, 220);
+      if (locked) return;
+      acc += d;
+      if (acc > 50) next();
+      else if (acc < -50) prev();
+      else return;
+      locked = true;
+      acc = 0;
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      clearTimeout(quiet);
+    };
+  }, [next, prev, overlayOpen]);
+
+  // Touch: swipe left/up for the next slide, right/down for the previous one.
+  useEffect(() => {
+    let x0 = 0;
+    let y0 = 0;
+    let t0 = 0;
+    let active = false;
+    const onStart = (e: TouchEvent) => {
+      const t = e.target as HTMLElement;
+      active = e.touches.length === 1 && !overlayOpen && !t?.closest?.('[role="dialog"], nav, input, select');
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+      t0 = Date.now();
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (!active) return;
+      active = false;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      if (Date.now() - t0 > 800) return;
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      const dist = horizontal ? dx : dy;
+      if (Math.abs(dist) < 45) return;
+      if (dist < 0) next();
+      else prev();
+    };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchend", onEnd, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchend", onEnd);
+    };
+  }, [next, prev, overlayOpen]);
+
   // Hide the chrome when the mouse is still, so the audience sees only the scene.
   useEffect(() => {
     const wake = () => {
@@ -181,7 +251,9 @@ export function PresentationShell() {
         <SceneMenu open={menu} index={index} onClose={() => setMenu(false)} onGo={go} onReset={() => reset()} />
         <NotesPanel open={notes} index={index} onClose={() => setNotes(false)} />
         <HelpOverlay open={help} onClose={() => setHelp(false)} />
+        <ScrollHint show={ready && !moved && !overlayOpen} />
       </Stage>
+      {ready && <MobileNav index={index} moved={moved} onPrev={prev} onNext={next} onGo={go} />}
     </MotionConfig>
   );
 }
