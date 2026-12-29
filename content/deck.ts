@@ -461,7 +461,7 @@ export const ALL_SCENES: SceneMeta[] = [
     range: "45–60 s",
     transition: "The six bios rise in, two per row.",
     notes: [
-      "▸ Introduce each person in one line, in reading order: Samson Pelemoh, Ruth, Michael, Richard, Samson Adarighofua and Pelumi. Their full bios are on screen.",
+      "▸ Introduce each person in one line, in reading order: Samson Pelemoh, Ruth, Michael, Pelumi, Samson Adarighofua and Richard. Their full bios are on screen.",
       "▸ Use only what is in each bio on screen.",
     ],
   },

@@ -389,7 +389,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Pelumi Adeoro",
-    bio: "Pelumi Adeoro is a product and growth strategist and the founder of Solid Fiction and Izzy Founder, an AI-powered product studio that helps ambitious businesses build, launch and scale digital products. With about a decade of experience across brand strategy, product and digital marketing, Pelumi has delivered projects across the UK, the USA and Africa.",
+    bio: "Pelumi Adeoro is a product and growth strategist that helps ambitious businesses build, launch and scale digital products. With about a decade of experience across brand strategy, product and digital marketing, Pelumi has delivered projects across the UK, the USA and Africa.",
     title: "Beazyn",
     account: "Role TBC",
     source: "Photo supplied by Beazyn, Dec 2026",
@@ -672,7 +672,7 @@ export const DELIVERY = {
 /** Scene 13, the team. Order: delivery and activation first. */
 export const TEAM_SCENE = {
   headline: "The people who will *deliver* it",
-  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Samson Adarighofua", "Pelumi Adeoro"],
+  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Pelumi Adeoro", "Samson Adarighofua", "Richard Enuenweisu"],
 };
 
 export const SITE_TRACKING = {
