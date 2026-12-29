@@ -171,6 +171,7 @@ export function TeamScene() {
               </div>
               <div className="min-w-0">
                 <p className="text-[24px] font-semibold leading-tight">{t.name}</p>
+                {t.role && <p className="mt-1 text-[18px] font-medium text-bz-magenta">{t.role}</p>}
                 {t.bio && <p className="mt-2 text-[17px] leading-[1.45] text-ink/75">{t.bio}</p>}
               </div>
             </Rise>

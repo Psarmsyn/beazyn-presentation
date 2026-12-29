@@ -324,6 +324,8 @@ export type TeamMember = {
   photo?: string;
   initials: string;
   tbc?: boolean;
+  /** Title shown under the name on the team scene, when supplied. */
+  role?: string;
   /** Bio for the team scene, as supplied by the team member (Dec 2026). */
   bio?: string;
   /** Photo too soft to show large: large portraits show initials until a sharper photo arrives. */
@@ -332,8 +334,9 @@ export type TeamMember = {
 
 export const TEAM: TeamMember[] = [
   {
-    name: "Samson Steve Pelemoh",
-    bio: "Samson Pelemoh is a business design entrepreneur, creative strategist, and technology-driven business leader with extensive experience spanning brand strategy, digital transformation, web and mobile application development, UI/UX design, marketing communications, and corporate branding. As the Founder and CEO of Beazyn Agencies, he leads multidisciplinary teams in building innovative digital solutions, developing impactful brands, and helping businesses translate ideas into sustainable growth.",
+    name: "Samson Pelemoh",
+    role: "Founder, Beazyn Agency Limited",
+    bio: "Samson has spent over 12 years building brands and digital products in Nigeria. At Formats Nigeria, he led campaigns for banks, fintechs, telecoms, consumer goods brands and the Lagos State Government. He founded Beazyn to bring strategy, design and technology into one team, and he will lead the KeyMobile campaign personally.",
     title: "Founder & CEO, Beazyn",
     account: "Role TBC",
     highlight: "ProvidusBank identity lead",
@@ -399,8 +402,8 @@ export const TEAM: TeamMember[] = [
 ];
 
 export const DELIVERY_ROLES: { role: string; owner?: string }[] = [
-  { role: "Account leadership", owner: "Samson Steve Pelemoh" },
-  { role: "Creative direction", owner: "Samson Steve Pelemoh" },
+  { role: "Account leadership", owner: "Samson Pelemoh" },
+  { role: "Creative direction", owner: "Samson Pelemoh" },
   { role: "Project management & reporting", owner: "Ruth Chiekezie" },
   { role: "App experience & onboarding UX", owner: "Richard Enuenweisu" },
   { role: "Search, landing pages & analytics", owner: "Samson Adarighofua" },
@@ -672,7 +675,7 @@ export const DELIVERY = {
 /** Scene 13, the team. Order: delivery and activation first. */
 export const TEAM_SCENE = {
   headline: "The people who will *deliver* it",
-  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Pelumi Adeoro", "Samson Adarighofua", "Richard Enuenweisu"],
+  order: ["Samson Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Pelumi Adeoro", "Samson Adarighofua", "Richard Enuenweisu"],
 };
 
 export const SITE_TRACKING = {
