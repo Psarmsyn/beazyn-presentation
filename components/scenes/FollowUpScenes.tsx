@@ -6,7 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
-import { NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, type Sample } from "@/content/copy";
+import { EDON_POSTERS, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, type Sample } from "@/content/copy";
 import { numOf } from "@/content/deck";
 
 const NAVY_BG = "absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_25%_15%,#142142_0%,#050a1c_70%)]";
@@ -173,6 +173,49 @@ export const SAMPLE_SCENES: Record<string, () => React.JSX.Element> = Object.fro
     return [s.id, Scene];
   }),
 );
+
+// ---------------------------------------------------------------- "E don enter" posters
+
+/** Four posters side by side on paper, like the PDF page. Each opens full screen. */
+export function EdonPostersScene() {
+  const c = EDON_POSTERS;
+  return (
+    <div className="absolute inset-0 bg-paper text-ink">
+      <div className="absolute inset-0 flex flex-col px-[120px] pb-[80px] pt-[84px]">
+        <div className="flex items-end justify-between">
+          <div>
+            <Rise d={0} y={12} className="kicker flex items-center gap-4 text-royal">
+              <span className="tabular-nums text-ink/45">{numOf("edonposters")}</span>
+              <span className="h-px w-10 bg-current opacity-60" />
+              <span>Outdoor samples · market</span>
+            </Rise>
+            <Headline text={c.headline} d={0.1} className="display mt-5 text-[64px]" />
+          </div>
+          <Rise d={0.9} className="max-w-[420px] pb-3 text-right text-[18px] leading-snug text-ink/55">
+            {c.note}
+          </Rise>
+        </div>
+        <div className="mt-10 grid grid-cols-4 gap-[30px]">
+          {c.posters.map((p, i) => (
+            <div key={p.src} className="relative aspect-[3/4]">
+              <SampleImage src={p.src} alt={p.alt} className="absolute inset-0 rounded-[14px] shadow-[0_30px_60px_-30px_rgba(5,10,28,.45)]" d={0.3 + i * 0.15} hint={false} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-auto grid grid-cols-3 gap-12">
+          {c.points.map((p, i) => (
+            <Rise key={p.title} d={1 + i * 0.15} y={14}>
+              <p className="text-[26px] font-semibold leading-tight text-ink">{p.title}</p>
+              {p.body.map((b) => (
+                <p key={b} className="mt-2 text-[24px] leading-[1.35] text-ink/75">{b}</p>
+              ))}
+            </Rise>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // ---------------------------------------------------------------- 14 site tracking
 

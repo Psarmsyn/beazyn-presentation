@@ -2,7 +2,7 @@
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
 
-This `samples` branch is the follow-up meeting: 19 scenes (≈17 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–11 show the outdoor and activation samples, then past work (12), the ProvidusBank case with its TV commercial (13), the i-invest case (14), search and paid social (15), the team (16), site tracking (17), rollout (18) and the next step (19). The rest of the first pitch is kept as supporting scenes B1–B16, plus 12 appendix pages. `main` holds the first pitch.
+This `samples` branch is the follow-up meeting: 23 scenes (≈20 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–15 show the outdoor and activation samples (including the KeyMobile Point kiosk, 08–09, and the “E don enter” market line and posters, 10–11, from the kiosk and market add-on in `assets-src/kiosk-market-addon/ADD-ON.md`), then past work (16), the ProvidusBank case (17), the i-invest case (18), search and paid social (19), the team (20), site tracking (21), rollout (22) and the next step (23).
 
 ## Run on the pitch laptop (offline)
 
@@ -55,14 +55,14 @@ That's all. Large tiles show four per page and small cards five per page; page a
 
 ### Team photos
 
-Scene 16 shows large black-and-white portraits (narrower columns when there are six or more). A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
+Scene 20 shows large black-and-white portraits (narrower columns when there are six or more). A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
 
 ## QA scripts (optional)
 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 19-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 23-scene order, jump keys, full-screen images, case panels and presenter sync
 - `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources

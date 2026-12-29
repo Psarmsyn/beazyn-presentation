@@ -462,7 +462,8 @@ export const SYSTEM = {
     ["Campus charging phone", "Down to 1%?", "There’s a key for that.", "Download and first use"],
     ["Bus shelter", "The bus is late.", "The rent isn’t.", "Download"],
     ["Airport walkway", "Your next trip", "has a key.", "Travel services"],
-    ["Market umbrellas", "A long day in the sun", "Shade, and help on hand", "Trust and sign-up"],
+    ["Kiosk at bus parks", "Got a minute?", "There’s a key for that.", "Accounts and support"],
+    ["Big markets", "“I have sent it.”", "E don enter.", "Trust and sign‑up"],
     ["Danfo", "Rent day?", "Handled.", "Daily reminder"],
   ],
 };
@@ -571,6 +572,47 @@ export const SAMPLES: Sample[] = [
       { title: "Reach", body: ["The buses move through neighbourhoods where there are no billboards."] },
     ],
   },
+  // Kiosk and market add-on (ADD-ON.md, Dec 2026). "E don enter" appears only in market and trader scenes.
+  {
+    id: "kiosk",
+    img: "/samples/kiosk-motor-park.webp",
+    shape: "wide",
+    alt: "A KeyMobile Point kiosk in a busy Lagos motor park, with KeyMobile umbrellas",
+    headline: "A KeyMobile Point\nwhere the crowd already is",
+    points: [
+      { title: "The moment", body: ["A few minutes between buses. “Got a minute? There’s a key for that.”"] },
+      { title: "Where", body: ["Bus parks and big markets first. Then campuses and malls."] },
+      { title: "The job", body: ["A real person helps you open an account, get the app and fix a problem."] },
+      { title: "Why now", body: ["CBN rules now tie each POS agent to one provider, at a fixed site no smaller than a kiosk."] },
+    ],
+  },
+  {
+    id: "kioskbuild",
+    img: "/samples/kiosk-design.webp",
+    shape: "wide",
+    alt: "KeyMobile Point kiosk design: a keyhole serving window, a giant phone wall with a QR code and a charging counter",
+    headline: "The keyhole becomes the counter",
+    points: [
+      { title: "Keyhole window", body: ["The campaign symbol is where you get served."] },
+      { title: "Giant phone wall", body: ["One side is a KeyMobile phone with a QR code, so it sells even when the window is closed."] },
+      { title: "Charging counter", body: ["Free power gives people a reason to stop."] },
+      { title: "Solar roof", body: ["Supports the lights and charging points."] },
+      { title: "Agent banking", body: ["Cash in and cash out can be added if the Bank approves."] },
+    ],
+  },
+  {
+    id: "edonenter",
+    img: "/samples/market-billboard.webp",
+    shape: "wide",
+    alt: "“E don enter.” billboard over a crowded open market, a trader with fabric and a ₦45,000 Money received alert",
+    headline: "In the market, the key sounds\nlike this: “E don enter”",
+    points: [
+      { title: "The moment", body: ["The buyer says “I have sent it.” The trader waits before letting the goods go."] },
+      { title: "The line", body: ["“E don enter” is what traders say when the money lands. We say it with them."] },
+      { title: "How it fits", body: ["It is the market voice of The Key to Every Moment That Matters."] },
+      { title: "Who it is for", body: ["Traders, wholesalers, shop owners and transporters."] },
+    ],
+  },
 ];
 
 /**
@@ -618,8 +660,8 @@ export const SITE_ROLLOUT = {
   lead: "Outdoor sites and airtime will be crowded with political messages until the last vote on 6 February. We use January to prepare, which fits the February launch we discussed.",
   phases: [
     { when: "January", body: "Final artwork, photography, site checks and approvals. Tracked links go live." },
-    { when: "From 8 February", body: "First campus phone, the lead billboard and the first market." },
-    { when: "March", body: "Read the results. Add campuses, danfos, bus shelters and the airport." },
+    { when: "From 8 February", body: "First campus phone, the lead billboard, and the first market with one kiosk." },
+    { when: "March", body: "Read the results. Add campuses, kiosks, danfos, bus shelters and the airport." },
   ],
   approvalsTitle: "Approvals we plan for",
   approvals: [
@@ -745,4 +787,21 @@ export const CASE_SEARCH = {
       { step: "Customer" },
     ],
   },
+};
+
+// ---------------------------------------------------------------- Follow-up: "E don enter" posters (kiosk and market add-on)
+export const EDON_POSTERS = {
+  headline: "One line for every kind of *business*",
+  posters: [
+    { src: "/samples/poster-pack-am.webp", alt: "Poster: “E don enter. Oya, pack am.” A fabric trader with a ₦45,000 Money received alert" },
+    { src: "/samples/poster-screenshot.webp", alt: "Poster: “Screenshot no be money. Check your KeyMobile first.” A customer’s screenshot next to a No new money yet alert" },
+    { src: "/samples/poster-send-the-load.webp", alt: "Poster: “E don enter. Send the load.” A seller with parcels and a ₦120,000 Money received alert" },
+    { src: "/samples/poster-make-we-move.webp", alt: "Poster: “E don enter. Make we move.” A danfo driver with a ₦8,000 Money received alert" },
+  ],
+  points: [
+    { title: "Where it goes", body: ["Stall fronts, shop doors, market gates, delivery vans and the KeyMobile Point."] },
+    { title: "Security as help", body: ["“Screenshot no be money” warns traders about fake alerts and sends them to their own app."] },
+    { title: "Local versions", body: ["Yoruba, Igbo and Hausa lines for each market, written with native speakers."] },
+  ] satisfies SamplePoint[],
+  note: "Amounts and alert designs are examples. Final alerts will match the real app.",
 };

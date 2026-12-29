@@ -3,8 +3,9 @@
  * On-screen copy (Layer A) lives in content/copy.ts. Presentation code lives in components/.
  *
  * Groups:
- *  - main:       the follow-up meeting, ~17 minutes (01–19): two scenes from the first pitch,
- *                the outdoor samples, past work, three case studies, team, tracking, rollout and next step
+ *  - main:       the follow-up meeting, ~20 minutes (01–23): two scenes from the first pitch,
+ *                the outdoor samples (with the KeyMobile Point kiosk and the "E don enter" market line),
+ *                past work, three case studies, team, tracking, rollout and next step
  *  - supporting / appendix: the rest of the first pitch. Kept in ALL_SCENES so they can be restored,
  *                but left out of this follow-up deck (SCENES holds only "main") so the meeting stays short.
  */
@@ -13,7 +14,7 @@ export type SceneGroup = "main" | "supporting" | "appendix";
 
 export type SceneMeta = {
   id: string; // stable slug, used in the URL hash
-  num: string; // "01" … "19", "B1" …, or "A1" …
+  num: string; // "01" … "23", "B1" …, or "A1" …
   group: SceneGroup;
   kicker: string;
   headline: string;
@@ -139,34 +140,74 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "shelter",
+    id: "kiosk",
     num: "08",
     group: "main",
-    kicker: "Outdoor samples · bus shelter",
-    headline: "The bus shelter that uses the wait",
-    purpose: "Download at the moment people stand still.",
-    seconds: 50,
-    range: "40–60 s",
+    kicker: "Outdoor samples · kiosk",
+    headline: "A KeyMobile Point where the crowd already is",
+    purpose: "Turn curiosity into a registered customer, where people already wait.",
+    seconds: 55,
+    range: "45–60 s",
     transition: "One slow reveal of the image. Click it for full screen.",
-    notes: ["Commuters are the salary earners and young professionals in the brief. The wait is the media we are buying."],
+    notes: [
+      "The billboard makes people curious. The kiosk is where we turn that into a registered customer.",
+      "On the agent rule: since April 2026 each agent works with one principal from an approved location, not lower than a kiosk. A Keystone kiosk gives good agents a reason to choose this bank.",
+      "▸ Sources: CBN agent banking guidelines, October 2025; Techpoint Africa.",
+    ],
   },
   {
-    id: "airport",
+    id: "kioskbuild",
     num: "09",
     group: "main",
-    kicker: "Outdoor samples · airport",
-    headline: "The walk to the gate",
-    purpose: "Sell the travel services.",
+    kicker: "Outdoor samples · kiosk design",
+    headline: "The keyhole becomes the counter",
+    purpose: "Show the kiosk build: the keyhole window, phone wall, charging and solar.",
     seconds: 50,
     range: "40–60 s",
     transition: "One slow reveal of the image. Click it for full screen.",
     notes: [
-      "Frequent travellers are named in the brief. This site shifts KeyMobile from a banking app to a lifestyle app. It needs airport authority approval.",
+      "About 2.1 metres square and 3 metres high, to be confirmed at engineering stage.",
+      "The kiosk needs site permission, structural and electrical checks, and security for staff and cash.",
+      "Staff follow the same rule as everywhere else: never ask for a password, PIN or OTP.",
+    ],
+  },
+  {
+    id: "edonenter",
+    num: "10",
+    group: "main",
+    kicker: "Outdoor samples · market",
+    headline: "In the market, the key sounds like this: “E don enter”",
+    purpose: "Introduce the market voice of the main campaign line.",
+    seconds: 55,
+    range: "45–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "This is not a second campaign. The main line speaks for the bank everywhere.",
+      "In the market, the moment that matters is the moment the money arrives, and this is how people already say it.",
+      "The line makes a promise, so we should launch it once the Bank is confident in transfer and alert speed.",
+      "▸ “The Key to Every Moment That Matters” stays the main line. “E don enter” appears only in market and trader scenes.",
+    ],
+  },
+  {
+    id: "edonposters",
+    num: "11",
+    group: "main",
+    kicker: "Outdoor samples · market posters",
+    headline: "One line for every kind of business",
+    purpose: "Show the line working for different traders, with the security poster.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "Four posters reveal left to right. Click any poster for full screen.",
+    notes: [
+      "Three posters show a different business at the same moment: the alert lands and work continues.",
+      "The screenshot poster does the security job in the brief without lecturing anyone.",
+      "We can give each market its own version, for example Balogun, Ariaria or Kantin Kwari.",
+      "▸ Amounts and alert designs are examples. Final alerts will match the real app.",
     ],
   },
   {
     id: "market",
-    num: "10",
+    num: "12",
     group: "main",
     kicker: "Outdoor samples · market",
     headline: "Shade that carries the brand",
@@ -180,7 +221,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "danfo",
-    num: "11",
+    num: "13",
     group: "main",
     kicker: "Outdoor samples · danfo",
     headline: "The back of the bus, where Lagos reads",
@@ -193,8 +234,34 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
+    id: "shelter",
+    num: "14",
+    group: "main",
+    kicker: "Outdoor samples · bus shelter",
+    headline: "The bus shelter that uses the wait",
+    purpose: "Download at the moment people stand still.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: ["Commuters are the salary earners and young professionals in the brief. The wait is the media we are buying."],
+  },
+  {
+    id: "airport",
+    num: "15",
+    group: "main",
+    kicker: "Outdoor samples · airport",
+    headline: "The walk to the gate",
+    purpose: "Sell the travel services.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "Frequent travellers are named in the brief. This site shifts KeyMobile from a banking app to a lifestyle app. It needs airport authority approval.",
+    ],
+  },
+  {
     id: "delivery",
-    num: "12",
+    num: "16",
     group: "main",
     kicker: "Past work",
     headline: "We have built for the street before",
@@ -210,7 +277,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "providus",
-    num: "13",
+    num: "17",
     group: "main",
     kicker: "Past work · ProvidusBank",
     headline: "Future Forward Banking.",
@@ -228,7 +295,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "i-invest",
-    num: "14",
+    num: "18",
     group: "main",
     kicker: "Past work · i-invest",
     headline: "From dormant to invested.",
@@ -248,7 +315,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "search",
-    num: "15",
+    num: "19",
     group: "main",
     kicker: "Past work · Search and paid social",
     headline: "When they search, they find us",
@@ -267,7 +334,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "team",
-    num: "16",
+    num: "20",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -282,7 +349,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-tracking",
-    num: "17",
+    num: "21",
     group: "main",
     kicker: "Measurement",
     headline: "Every site gets its own download link",
@@ -294,7 +361,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-rollout",
-    num: "18",
+    num: "22",
     group: "main",
     kicker: "Rollout",
     headline: "Go live after the elections",
@@ -310,7 +377,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "next-step",
-    num: "19",
+    num: "23",
     group: "main",
     kicker: "Next step",
     headline: "Start with one campus, one billboard and one market",

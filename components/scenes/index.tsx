@@ -17,7 +17,7 @@ import { AgencyScene } from "./AgencyScene";
 import { ClosingScene } from "./ClosingScene";
 import { CommercialScene, KeyToMoreScene, ProductQuestionsScene } from "./SupportingScenes";
 import * as Ax from "./AppendixScenes";
-import { NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
+import { EdonPostersScene, NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
 import { DeliveryScene, TeamScene } from "./DeliveryScenes";
 import { IInvestScene, ProvidusScene, SearchScene } from "./CaseScenes";
 
@@ -27,7 +27,8 @@ export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   opportunity: OpportunityScene,
   // Follow-up meeting (03–18)
   system: SystemScene,
-  ...SAMPLE_SCENES, // billboard, special, campus, campusflow, shelter, airport, market, danfo
+  ...SAMPLE_SCENES, // billboard, special, campus, campusflow, kiosk, kioskbuild, edonenter, market, danfo, shelter, airport
+  edonposters: EdonPostersScene,
   delivery: DeliveryScene,
   providus: ProvidusScene,
   "i-invest": IInvestScene,
