@@ -113,8 +113,24 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "campus",
+    id: "people",
     num: "06",
+    group: "main",
+    kicker: "On the ground",
+    headline: "Take the bank to the people",
+    purpose: "Four everyday places, one job: get KeyMobile used.",
+    seconds: 45,
+    range: "40–55 s",
+    transition: "The photo settles, then the four places rise in.",
+    notes: [
+      "Nigerians shouldn’t have to find time for the bank. KeyMobile meets them where they already are.",
+      "Markets: a kiosk, plus agents who go stall to stall, so traders never leave the shop. Campuses: the giant phone, with free charging while the app downloads. Motor parks and bus stops: a branded shelter with seats, shade and a big QR code. Worship centres and estates: a weekend pop-up.",
+      "Every stop has one job: get KeyMobile used, not just downloaded.",
+    ],
+  },
+  {
+    id: "campus",
+    num: "07",
     group: "main",
     kicker: "Outdoor samples · campus",
     headline: "The phone that charges your phone",
@@ -128,7 +144,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "campusflow",
-    num: "07",
+    num: "08",
     group: "main",
     kicker: "Outdoor samples · campus counter",
     headline: "From a charge to an active customer",
@@ -142,7 +158,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "kiosk",
-    num: "08",
+    num: "09",
     group: "main",
     kicker: "Outdoor samples · kiosk",
     headline: "A KeyMobile Point where the crowd already is",
@@ -158,7 +174,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "kioskbuild",
-    num: "09",
+    num: "10",
     group: "main",
     kicker: "Outdoor samples · kiosk design",
     headline: "The keyhole becomes the counter",
@@ -174,7 +190,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "edonenter",
-    num: "10",
+    num: "11",
     group: "main",
     kicker: "Outdoor samples · market",
     headline: "In the market, the key sounds like this: “E don enter”",
@@ -191,7 +207,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "edonposters",
-    num: "11",
+    num: "12",
     group: "main",
     kicker: "Outdoor samples · market posters",
     headline: "One line for every kind of business",
@@ -208,7 +224,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "market",
-    num: "12",
+    num: "13",
     group: "main",
     kicker: "Outdoor samples · market",
     headline: "Shade that carries the brand",
@@ -221,8 +237,25 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
+    id: "gazebo",
+    num: "14",
+    group: "main",
+    kicker: "Outdoor samples · weekend pop-up",
+    headline: "One gazebo. Any street, any Saturday.",
+    purpose: "A low-cost pop-up for worship centres, estates and streets.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "Familiar place, family crowd. We set up only with the organisers’ permission.",
+      "The back wall changes with the place. In markets it reads “E don enter.”",
+      "Every stop ends with a first transaction: scan, set up, use, thank. Customers enter their own details on their own phone, and the approved gift comes after the first transaction, not the download.",
+      "▸ 3D concept render. We never ask for passwords, PINs or OTPs.",
+    ],
+  },
+  {
     id: "danfo",
-    num: "13",
+    num: "15",
     group: "main",
     kicker: "Outdoor samples · danfo",
     headline: "The back of the bus, where Lagos reads",
@@ -236,7 +269,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "shelter",
-    num: "14",
+    num: "16",
     group: "main",
     kicker: "Outdoor samples · bus shelter",
     headline: "The bus shelter that uses the wait",
@@ -248,7 +281,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "airport",
-    num: "15",
+    num: "17",
     group: "main",
     kicker: "Outdoor samples · airport",
     headline: "The walk to the gate",
@@ -262,7 +295,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "social",
-    num: "16",
+    num: "18",
     group: "main",
     kicker: "Social video · series idea",
     headline: "Money is key.",
@@ -279,7 +312,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "radio",
-    num: "17",
+    num: "19",
     group: "main",
     kicker: "Radio",
     headline: "KeyMobile, on air",
@@ -296,7 +329,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "delivery",
-    num: "18",
+    num: "20",
     group: "main",
     kicker: "Past work",
     headline: "We have built for the street before",
@@ -312,7 +345,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "providus",
-    num: "19",
+    num: "21",
     group: "main",
     kicker: "Past work · ProvidusBank",
     headline: "Future Forward Banking.",
@@ -330,7 +363,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "i-invest",
-    num: "20",
+    num: "22",
     group: "main",
     kicker: "Past work · i-invest",
     headline: "From dormant to invested.",
@@ -350,7 +383,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "search",
-    num: "21",
+    num: "23",
     group: "main",
     kicker: "Past work · Search and paid social",
     headline: "When they search, they find us",
@@ -369,7 +402,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "team",
-    num: "22",
+    num: "24",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -384,7 +417,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-tracking",
-    num: "23",
+    num: "25",
     group: "main",
     kicker: "Measurement",
     headline: "Every site gets its own download link",
@@ -396,7 +429,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "site-rollout",
-    num: "24",
+    num: "26",
     group: "main",
     kicker: "Rollout",
     headline: "Go live after the elections",
@@ -412,7 +445,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "next-step",
-    num: "25",
+    num: "27",
     group: "main",
     kicker: "Next step",
     headline: "Start with one campus, one billboard and one market",

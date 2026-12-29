@@ -11,7 +11,7 @@ const require = createRequire(path.resolve(import.meta.dirname, "../../Beazyn_Pr
 const { chromium } = require("playwright");
 
 const base = process.argv[2] ?? "http://localhost:4173";
-const EXPECTED = ["opening", "opportunity", "system", "billboard", "special", "campus", "campusflow", "kiosk", "kioskbuild", "edonenter", "edonposters", "market", "danfo", "shelter", "airport", "social", "radio", "delivery", "providus", "i-invest", "search", "team", "site-tracking", "site-rollout", "next-step"];
+const EXPECTED = ["opening", "opportunity", "system", "billboard", "special", "people", "campus", "campusflow", "kiosk", "kioskbuild", "edonenter", "edonposters", "market", "gazebo", "danfo", "shelter", "airport", "social", "radio", "delivery", "providus", "i-invest", "search", "team", "site-tracking", "site-rollout", "next-step"];
 
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
@@ -37,7 +37,7 @@ for (let i = 1; i < EXPECTED.length; i++) {
 check(JSON.stringify(seen) === JSON.stringify(EXPECTED), `arrow order: ${seen.join(" → ")}`);
 await page.keyboard.press("ArrowRight");
 await wait(700);
-check((await hash()) === "next-step", `after 25, → stays on the last scene (first-pitch Q&A scenes removed): ${await hash()}`);
+check((await hash()) === "next-step", `after 27, → stays on the last scene (first-pitch Q&A scenes removed): ${await hash()}`);
 await page.keyboard.press("ArrowLeft");
 await wait(700);
 check((await hash()) === "site-rollout", "← goes back to 24");
@@ -47,13 +47,13 @@ check((await hash()) === "opening", "Home → opening");
 await page.keyboard.press("End");
 await wait(700);
 check((await hash()) === "next-step", "End → next-step (last main scene)");
-await page.keyboard.type("18");
+await page.keyboard.type("20");
 await page.keyboard.press("Enter");
 await wait(900);
-check((await hash()) === "delivery", "18⏎ → delivery");
+check((await hash()) === "delivery", "20⏎ → delivery");
 
 // 2. Full-screen image: open on click, Esc closes, scene unchanged
-for (const id of ["system", "billboard", "campus", "kioskbuild", "edonposters"]) {
+for (const id of ["system", "billboard", "campus", "kioskbuild", "edonposters", "gazebo"]) {
   await page.goto(`${base}/#/${id}`);
   await wait(2500);
   await page.getByRole("button", { name: /Open full screen/ }).first().click();
@@ -89,7 +89,7 @@ check((await hash()) === "opportunity", `presenter → moves audience to opportu
 await page.keyboard.press("ArrowRight");
 await page.waitForTimeout(1200);
 const presText = await pres.locator("body").innerText();
-check(/Scene 3 of 25/.test(presText), "audience → moves presenter to scene 3 of 25");
+check(/Scene 3 of 27/.test(presText), "audience → moves presenter to scene 3 of 27");
 
 check(errors.length === 0, errors.length ? "page errors:\n" + errors.join("\n") : "no page errors");
 await browser.close();

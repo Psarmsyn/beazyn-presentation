@@ -6,7 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
-import { EDON_POSTERS, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, type Sample } from "@/content/copy";
+import { EDON_POSTERS, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, TAKE_THE_BANK, type Sample } from "@/content/copy";
 import { numOf } from "@/content/deck";
 
 const NAVY_BG = "absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_25%_15%,#142142_0%,#050a1c_70%)]";
@@ -173,6 +173,46 @@ export const SAMPLE_SCENES: Record<string, () => React.JSX.Element> = Object.fro
     return [s.id, Scene];
   }),
 );
+
+// ---------------------------------------------------------------- take the bank to the people
+
+/** Opener for the ground activations: the market photo, the line, and the four everyday places. */
+export function PeopleScene() {
+  const t = TAKE_THE_BANK;
+  return (
+    <div className="absolute inset-0 bg-ink">
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0, scale: 1.06 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 2.4, ease: EASE }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={t.img} alt="A crowded open-air market in Nigeria, under umbrellas" className="h-full w-full object-cover" draggable={false} />
+      </motion.div>
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,10,28,.55)_0%,rgba(5,10,28,.7)_38%,rgba(5,10,28,.96)_62%,#050a1c_100%)]" />
+      <div className="absolute inset-0 flex flex-col px-[120px] pb-[80px] pt-[96px]">
+        <Kicker num={numOf("people")}>On the ground</Kicker>
+        <Headline text={t.headline} d={0.3} className="display mt-6 text-[112px] leading-[0.95] text-white" />
+        <Rise d={0.7} className="mt-8 max-w-[900px] text-[28px] leading-[1.4] text-white/85">
+          {t.lead}
+        </Rise>
+        <div className="mt-auto grid grid-cols-4 gap-7">
+          {t.places.map((p, i) => (
+            <Rise key={p.where} d={1 + i * 0.15} y={24} className="overflow-hidden rounded-[20px] bg-navy/90 ring-1 ring-white/10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.img} alt={p.alt} className="block aspect-[8/5] w-full object-cover" draggable={false} />
+              <div className="px-7 pb-8 pt-6">
+                <p className="text-[18px] font-semibold text-cyan">{p.where}</p>
+                <p className="display mt-2 text-[32px] leading-[1.1] text-white">{p.line}</p>
+              </div>
+            </Rise>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // ---------------------------------------------------------------- "E don enter" posters
 

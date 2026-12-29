@@ -450,6 +450,19 @@ export type Sample = {
   points: SamplePoint[];
 };
 
+/** "Take the bank to the people" opener (Take-the-Bank-to-the-People.pdf, Dec 2026). */
+export const TAKE_THE_BANK = {
+  headline: "Take the bank\nto the *people.*",
+  lead: "Nigerians shouldn’t have to find time for the bank. KeyMobile meets them where they already are.",
+  img: "/samples/people-market.webp",
+  places: [
+    { where: "Markets", line: "E don enter.", img: "/samples/place-market.webp", alt: "A trader arranging fabric at her stall" },
+    { where: "Campuses", line: "Charge your phone. Change your bank.", img: "/samples/place-campus.webp", alt: "A student checking her phone" },
+    { where: "Motor parks and bus stops", line: "Get KeyMobile before your bus comes.", img: "/samples/place-motorpark.webp", alt: "Danfo buses and a street hawker at a bus stop" },
+    { where: "Worship centres and estates", line: "Your bank came to you.", img: "/samples/place-family.webp", alt: "A family embracing" },
+  ],
+};
+
 export const SYSTEM = {
   headline: "Every site starts with a moment",
   lead: "We name what people are living through in that exact place. KeyMobile is the answer, and the download comes next.",
@@ -570,6 +583,21 @@ export const SAMPLES: Sample[] = [
       { title: "The idea", body: ["Danfos are known for their slogans. We add ours, in the same spirit: “Rent day? Handled.”"] },
       { title: "Easy to refresh", body: ["New lines for payday, exams, Sallah and Christmas, at the cost of a sticker."] },
       { title: "Reach", body: ["The buses move through neighbourhoods where there are no billboards."] },
+    ],
+  },
+  // "Take the bank to the people" add-on (Dec 2026): the weekend pop-up.
+  {
+    id: "gazebo",
+    img: "/samples/gazebo.webp",
+    shape: "wide",
+    alt: "3D concept render of a KeyMobile gazebo on a shopping street: branded canopy, demo counter with a QR code, flags, an A-frame and a charging phone",
+    headline: "One gazebo. Any street, any *Saturday.*",
+    points: [
+      { title: "Where", body: ["Worship centres and estates at the weekend, with the organisers’ permission."] },
+      { title: "Branded canopy", body: ["3 × 3 m, printed on all four sides."] },
+      { title: "Demo counter", body: ["Live app on phones, one large QR code."] },
+      { title: "Charging phone", body: ["A smaller, movable version of the campus phone."] },
+      { title: "Flags and A-frame", body: ["Pull people in from both directions."] },
     ],
   },
   // Kiosk and market add-on (ADD-ON.md, Dec 2026). "E don enter" appears only in market and trader scenes.

@@ -17,7 +17,7 @@ import { AgencyScene } from "./AgencyScene";
 import { ClosingScene } from "./ClosingScene";
 import { CommercialScene, KeyToMoreScene, ProductQuestionsScene } from "./SupportingScenes";
 import * as Ax from "./AppendixScenes";
-import { EdonPostersScene, NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
+import { EdonPostersScene, NextStepScene, PeopleScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
 import { DeliveryScene, TeamScene } from "./DeliveryScenes";
 import { IInvestScene, ProvidusScene, SearchScene } from "./CaseScenes";
 import { RadioScene, SocialScene } from "./MediaScenes";
@@ -28,7 +28,8 @@ export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   opportunity: OpportunityScene,
   // Follow-up meeting (03–18)
   system: SystemScene,
-  ...SAMPLE_SCENES, // billboard, special, campus, campusflow, kiosk, kioskbuild, edonenter, market, danfo, shelter, airport
+  ...SAMPLE_SCENES, // billboard, special, campus, campusflow, kiosk, kioskbuild, edonenter, market, gazebo, danfo, shelter, airport
+  people: PeopleScene,
   edonposters: EdonPostersScene,
   social: SocialScene,
   radio: RadioScene,
