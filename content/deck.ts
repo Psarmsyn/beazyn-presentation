@@ -3,8 +3,8 @@
  * On-screen copy (Layer A) lives in content/copy.ts. Presentation code lives in components/.
  *
  * Groups:
- *  - main:       the follow-up meeting, ~15 minutes (01–16): two scenes from the first pitch,
- *                the outdoor samples, past work, team, tracking, rollout and next step
+ *  - main:       the follow-up meeting, ~16 minutes (01–18): two scenes from the first pitch,
+ *                the outdoor samples, past work and two case studies, team, tracking, rollout and next step
  *  - supporting: the rest of the first pitch, for Q&A (B1–B16)
  *  - appendix:   reference pages reached from the menu
  */
@@ -13,7 +13,7 @@ export type SceneGroup = "main" | "supporting" | "appendix";
 
 export type SceneMeta = {
   id: string; // stable slug, used in the URL hash
-  num: string; // "01" … "16", "B1" …, or "A1" …
+  num: string; // "01" … "18", "B1" …, or "A1" …
   group: SceneGroup;
   kicker: string;
   headline: string;
@@ -209,8 +209,46 @@ export const SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "team",
+    id: "providus",
     num: "13",
+    group: "main",
+    kicker: "Past work · ProvidusBank",
+    headline: "Future Forward Banking.",
+    purpose: "A bank brand line, website and TV commercial, delivered as one piece of work.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "The TV commercial plays muted on arrival. Click “Play with sound” to restart it with audio (22 s).",
+    notes: [
+      "▸ Click “Play with sound” and let the commercial run (22 seconds) before speaking.",
+      "ProvidusBank came to us with a clear standard to meet: rank highly in PCL’s Web Jurist, which scores websites on UI/UX, accessibility, technology and SEO.",
+      "We sold in a line for the bank: Future Forward Banking. You have just seen it close the TV commercial, and it runs on the website too.",
+      "We designed the website around those four standards, and produced the commercial. Both were delivered with Formats Nigeria.",
+      "▸ Do not quote a Web Jurist ranking or position. We have not confirmed the result.",
+    ],
+  },
+  {
+    id: "i-invest",
+    num: "14",
+    group: "main",
+    kicker: "Past work · i-invest",
+    headline: "From dormant to invested.",
+    purpose: "Proof that we can bring dormant customers back to a financial app, with a reported result.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "The figure lands first, then the creative wall. Click any creative for full screen.",
+    notes: [
+      "i-invest is an investment app powered by Parthian, a SEC-regulated capital market operator.",
+      "Our dormant-customer reactivation campaign generated approximately ₦1.5 billion in reported investment inflows.",
+      "We also ran the Dangote Refinery IPO campaign on i-invest: listing day, how to find DANGREF and trade it, and reassurance for people who had subscribed and were waiting for their shares.",
+      "And we relaunched the app itself, one clear product per message, from stocks at ₦100 to treasury bills.",
+      "That is the job KeyMobile has now: wake dormant users and give them a reason to transact.",
+      "▸ Say “approximately” and “reported” with the ₦1.5 billion figure.",
+      "▸ The i-invest prize-draw creatives are left out on purpose, because of the CBN circular on chance-based promotions.",
+    ],
+  },
+  {
+    id: "team",
+    num: "15",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -225,7 +263,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "site-tracking",
-    num: "14",
+    num: "16",
     group: "main",
     kicker: "Measurement",
     headline: "Every site gets its own download link",
@@ -237,7 +275,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "site-rollout",
-    num: "15",
+    num: "17",
     group: "main",
     kicker: "Rollout",
     headline: "Go live after the elections",
@@ -253,7 +291,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "next-step",
-    num: "16",
+    num: "18",
     group: "main",
     kicker: "Next step",
     headline: "Start with one campus, one billboard and one market",

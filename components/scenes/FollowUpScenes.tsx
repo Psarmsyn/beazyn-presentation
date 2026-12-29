@@ -14,7 +14,7 @@ const NAVY_BG = "absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_25%_15%,
 // ---------------------------------------------------------------- shared: image with full-screen view
 
 /** Full-screen view of one image. Click anywhere or press Esc to close. */
-function Lightbox({ src, alt, onClose }: { src: string | null; alt: string; onClose: () => void }) {
+export function Lightbox({ src, alt, onClose }: { src: string | null; alt: string; onClose: () => void }) {
   useEffect(() => {
     if (!src) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -44,7 +44,7 @@ function Lightbox({ src, alt, onClose }: { src: string | null; alt: string; onCl
 }
 
 /** A sample image: one slow, gentle reveal; click for full screen. Sized and positioned by the caller, never cropped. */
-function SampleImage({ src, alt, className = "", d = 0.15 }: { src: string; alt: string; className?: string; d?: number }) {
+export function SampleImage({ src, alt, className = "", d = 0.15, hint = true }: { src: string; alt: string; className?: string; d?: number; hint?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -59,7 +59,7 @@ function SampleImage({ src, alt, className = "", d = 0.15 }: { src: string; alt:
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} className="block h-full w-full object-contain" draggable={false} />
-        <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink/60 px-3 py-[6px] text-[14px] text-white/80 opacity-70 backdrop-blur transition group-hover:opacity-100">
+        <span className={`absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink/60 px-3 py-[6px] text-[14px] text-white/80 backdrop-blur transition group-hover:opacity-100 ${hint ? "opacity-70" : "opacity-0"}`}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
           </svg>

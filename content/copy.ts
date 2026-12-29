@@ -292,11 +292,12 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
-  { id: "providus", client: "ProvidusBank", category: "Banking & financial services", title: "A bank website that leads with the offer", img: "/work/providus-website.webp", challenge: "Present the bank and its Providus Switch campaign clearly online.", approach: "Campaign-first home page; clear about, team and contact pages.", delivered: "Website design, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
+  { id: "providus", client: "ProvidusBank", category: "Banking & financial services", title: "Future Forward Banking", img: "/work/providus-pages.webp", challenge: "Rank highly in PCL’s Web Jurist, which scores websites on UI/UX, accessibility, technology and SEO.", approach: "We sold in the line Future Forward Banking and designed the website around the four Web Jurist standards, from the Providus Switch home page to the about, team and contact pages.", delivered: "Website design and the bank’s TV commercial, delivered with Formats Nigeria.", partner: "Formats Nigeria", relevance: "A bank brand line, a website and a TV commercial, delivered as one campaign." },
   { id: "qube", client: "Qube Microfinance Bank", category: "Banking & financial services", title: "Banking that starts with “do more with your money”", img: "/work/qube-app.webp", challenge: "A mobile banking app customers can start using without friction.", approach: "Onboarding, sign-in and account management designed for clarity.", delivered: "Mobile app UI/UX and development." },
   { id: "africred", client: "AfriCred (now GlobCred)", category: "Team experience · fintech & product UX", title: "Student loans and remittance, built from zero", img: "/work/africred.webp", challenge: "African students lacked access to student loans and affordable, secure remittance. AfriCred ran on Google Forms and Excel, with no product and no brand.", approach: "Research with students, parents, diaspora remitters and financial institutions. Three pillars: Access, Clarity, Trust. Guided onboarding inside the product, staged loan tracking, and fees and currency conversion shown at the point of payment.", delivered: "Brand identity, product strategy and the student and admin platforms, zero to MVP in 4.5 months.", result: "+35% onboarding completion. $6M+ in loans facilitated.", credit: "Richard Enuenweisu · Lead Designer, Product Strategist & Product Manager", relevance: "KeyMobile’s own challenge: getting people through onboarding and earning trust where money is involved.", source: "richard-enuenweis.vercel.app" },
   { id: "univacity-web", client: "Univacity Web", category: "Team experience · fintech & product UX", title: "A desktop platform built for the work mobile could not hold", img: "/work/univacity-web.webp", challenge: "The web platform was a static brochure: a 73% homepage bounce rate, scholarships, visas, flights and hostels on separate pages, and no real-time application status.", approach: "Research with 24 participants across 4 countries. Role-based landing pages, services surfaced in context of the journey, and trust patterns: verified badges, transparent pricing, live status and integrated support.", delivered: "90+ high-fidelity screens and a shared Figma-to-code design system; V1 launched in 7 months.", result: "+42% completed applications. Time per application cut from 25 to 7 minutes.", credit: "Richard Enuenweisu · UX Researcher & Lead Product Designer", relevance: "Lifestyle services surfaced in context, and trust signals that reduce anxiety at every step.", source: "richard-enuenweis.vercel.app" },
   { id: "univacity-app", client: "Univacity App", category: "Team experience · fintech & product UX", title: "The study-abroad journey in one mobile app", img: "/work/univacity-app.webp", challenge: "Complex application workflows for African students applying to study abroad.", approach: "Workflow redesign, backed by a design system and design operations at scale.", delivered: "Mobile app design: sign-in, admission search, and services such as flight seat selection inside the same app.", result: "+30% form completion. +25% delivery speed.", credit: "Richard Enuenweisu", relevance: "Everyday tasks and lifestyle services, like flights, living together in one app.", source: "richard-enuenweis.vercel.app" },
+  { id: "i-invest", client: "i-invest (Parthian)", category: "Banking & financial services", title: "From dormant to invested", img: "/work/i-invest/listing.webp", challenge: "Bring dormant investors back to the i-invest app and get them investing again.", approach: "A dormant-customer reactivation campaign, the Dangote Refinery IPO campaign and the i-invest app relaunch, with one clear product per message.", delivered: "Campaign strategy and creative for reactivation, the IPO and the app relaunch.", result: "Approximately ₦1.5 billion in reported investment inflows from the dormant-customer reactivation campaign.", relevance: "The same job KeyMobile has: wake dormant users and give them a reason to transact." },
   { id: "purplepay", client: "Purplepay", category: "Fintech & digital products", title: "Two wallets, nine shortcuts, one thumb", img: "/work/purplepay-app.webp", challenge: "Dollar and naira wallets plus many services, without clutter.", approach: "Wallets up top; send, fund, convert, loans, bills, cards one tap away.", delivered: "Mobile app design." },
   { id: "hallelujah", client: "Hallelujah Challenge", category: "Fintech & digital products", title: "An altar of praise, in every pocket", img: "/work/hallelujah-app.webp", challenge: "Give a large online community a home on phone and web.", approach: "One obvious action, join live, with replays and giving close by.", delivered: "Mobile app and full website, designed and built by Beazyn." },
   { id: "kiosks", client: "ipNX · MTN", category: "Experiential & activations", title: "Street kiosks you can spot from the junction", img: "/work/kiosks.webp", challenge: "Branded street presence for media hub and SIM registration points.", approach: "Bold, colour-led kiosk branding readable from distance.", delivered: "Kiosk design and branding, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
@@ -578,7 +579,7 @@ export const DELIVERY = {
   ] as { id: string; why?: string }[],
   more: {
     label: "Banking and digital",
-    items: [{ id: "providus" }, { id: "qube" }, { id: "purplepay" }] as { id: string; why?: string }[],
+    items: [{ id: "providus" }, { id: "i-invest" }, { id: "qube" }, { id: "purplepay" }] as { id: string; why?: string }[],
   },
 };
 
@@ -632,4 +633,45 @@ export const NEXT_STEP = {
     "One contact each from marketing, compliance and the app team",
   ],
   footnote: "Images are concept visuals. Sites, structures and app screens are subject to approval. Final work will use commissioned photography.",
+};
+
+// ---------------------------------------------------------------- Case studies (follow-up 13–14)
+
+export const CASE_PROVIDUS = {
+  kicker: "Past work · ProvidusBank",
+  headline: "Future Forward\n*Banking.*",
+  video: "/work/providus-tvc.mp4",
+  poster: "/work/providus-tvc.webp",
+  videoAlt: "ProvidusBank TV commercial, ending on Future Forward Banking",
+  site: "/work/providus-pages.webp",
+  siteAlt: "ProvidusBank website pages, including the Providus Switch home page",
+  points: [
+    { title: "The brief", body: "Rank highly in PCL’s Web Jurist, which scores websites on four standards: UI/UX, accessibility, technology and SEO." },
+    { title: "The idea", body: "Future Forward Banking. The line we sold in, now the end line of the bank’s TV commercial." },
+    { title: "What we made", body: "A website designed around all four standards, and the TV commercial that carries the line." },
+  ],
+  standards: ["UI/UX", "Accessibility", "Technology", "SEO"],
+  siteCaption: "providusbank.com",
+  credit: "with Formats Nigeria",
+};
+
+export const CASE_IINVEST = {
+  kicker: "Past work · i-invest, powered by Parthian",
+  headline: "From dormant\nto *invested.*",
+  stat: "₦1.5bn",
+  statCaption: "in reported investment inflows from our dormant-customer reactivation campaign",
+  initiatives: [
+    { title: "Dangote Refinery IPO", body: "Listing day, how to find DANGREF and trade it, and reassurance for subscribers awaiting their shares." },
+    { title: "i-invest app relaunch", body: "One clear product per message, from stocks at ₦100 to treasury bills." },
+  ],
+  forKeyMobile: "The same job. Wake dormant users and give them a reason to transact.",
+  // Prize-draw creatives are left out on purpose (CBN circular on chance-based promotions).
+  images: [
+    { src: "/work/i-invest/listing.webp", alt: "Dangote Refinery lists on NGX today, listing price ₦525 per share" },
+    { src: "/work/i-invest/app-active.webp", alt: "Outlook may be down, but your i-invest app is active for your investments" },
+    { src: "/work/i-invest/stocks.webp", alt: "Equities and stocks on i-invest, from ₦100" },
+    { src: "/work/i-invest/dangref.webp", alt: "Search DANGREF and trade on i-invest today" },
+    { src: "/work/i-invest/subscribed.webp", alt: "Subscribed previously on i-invest? Your allotted shares are safe" },
+    { src: "/work/i-invest/tbills.webp", alt: "Treasury bills on i-invest, from ₦10,000" },
+  ],
 };

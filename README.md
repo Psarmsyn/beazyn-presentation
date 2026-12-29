@@ -2,7 +2,7 @@
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
 
-This `samples` branch is the follow-up meeting: 16 main scenes (≈15 min). Scenes 01–02 are from the first pitch, 03–11 show the outdoor and activation samples, then past work (12), the team (13), site tracking (14), rollout (15) and the next step (16). The rest of the first pitch is kept as supporting scenes B1–B16, plus 12 appendix pages. `main` holds the first pitch.
+This `samples` branch is the follow-up meeting: 18 main scenes (≈16 min). Scenes 01–02 are from the first pitch, 03–11 show the outdoor and activation samples, then past work (12), the ProvidusBank case with its TV commercial (13), the i-invest case (14), the team (15), site tracking (16), rollout (17) and the next step (18). The rest of the first pitch is kept as supporting scenes B1–B16, plus 12 appendix pages. `main` holds the first pitch.
 
 ## Run on the pitch laptop (offline)
 
@@ -45,6 +45,9 @@ Scene numbers are printed from `content/deck.ts` (`numOf`), so reordering scenes
 
 ### Adding a past-work project (scene 12)
 
+Full case-study scenes (13 ProvidusBank, 14 i-invest) take their words from `CASE_PROVIDUS` and `CASE_IINVEST` in `content/copy.ts`. The TV commercial is `public/work/providus-tvc.mp4` (H.264, 22 s): it plays muted on arrival, and the presenter clicks “Play with sound”.
+
+
 1. Add the project to `PROJECTS` in `content/copy.ts` (image in `public/work/`). Set `partner` for joint work, `concept: true` for unbuilt concepts, `credit` for a team member's earlier work.
 2. Add `{ id, why }` to `DELIVERY.featured` (large tiles) or `DELIVERY.more.items` (small row).
 
@@ -59,7 +62,7 @@ Scene 13 shows large black-and-white portraits. A member with `photoSoft: true` 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 16-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 18-scene order, jump keys, full-screen images, case panels and presenter sync
 - `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources

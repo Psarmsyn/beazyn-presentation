@@ -173,6 +173,8 @@ export const SOURCES = [
   { name: "Beazyn × Keystone KeyMobile Detailed Pitch Deck (31 slides)", status: "Reviewed", note: "Added from it: a communication task per barrier, the business social route, launch gates, two growth journeys, test-learn-optimise governance and the operating rhythm." },
   { name: "Richard Enuenweisu portfolio (richard-enuenweis.vercel.app)", status: "Reviewed", note: "Team credentials and three case studies (AfriCred, Univacity, Univacity Web) quoted as published. The Univacity app page on the site currently shows the web case study, so only its homepage summary is used." },
   { name: "Adarighofua Samson CV (December 2026)", status: "Reviewed", note: "Team credentials quoted as stated in the CV." },
+  { name: "ProvidusBank case (Beazyn, Dec 2026)", status: "Reviewed", note: "Brief (PCL Web Jurist: UI/UX, accessibility, technology, SEO) and the sold-in line Future Forward Banking as stated by Beazyn. The line is visible in the TV commercial end frame and on the website. No Web Jurist ranking is claimed." },
+  { name: "i-invest case (Beazyn, Dec 2026)", status: "Reviewed", note: "Approximately ₦1.5 billion in reported investment inflows (reactivation), the Dangote Refinery IPO campaign and the app relaunch, as stated by Beazyn. Creatives from Beazyn’s files; prize-draw creatives excluded (CBN circular)." },
   { name: "LinkedIn profiles (Samson Steve Pelemoh, Ruth Chiekezie, Michael Oguntimehin)", status: "Not accessible", note: "LinkedIn blocks automated access. Roles come from Beazyn; Michael’s credentials come from the profile he supplied." },
   { name: "App Store / Google Play listings", status: "Not checked", note: "Confirm store names, ratings and release notes before launch." },
 ];
