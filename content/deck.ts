@@ -459,10 +459,10 @@ export const ALL_SCENES: SceneMeta[] = [
     purpose: "Who delivers, with delivery and activation first.",
     seconds: 55,
     range: "45–60 s",
-    transition: "Six portraits reveal left to right.",
+    transition: "The six bios rise in, two per row.",
     notes: [
       "▸ Introduce each person in one line, in reading order: Samson Pelemoh, Ruth, Michael, Richard, Samson Adarighofua and Pelumi. Their full bios are on screen.",
-      "▸ Use only the credential on screen for each person.",
+      "▸ Use only what is in each bio on screen.",
     ],
   },
   {
