@@ -483,9 +483,9 @@ export const SAMPLES: Sample[] = [
   },
   {
     id: "special",
-    img: "/samples/billboard-3d.webp",
-    shape: "tall",
-    alt: "Roadside billboard with a 3D KeyMobile phone rising above it",
+    img: "/samples/billboard-roadside.webp",
+    shape: "wide",
+    alt: "“School fees? Handled.” roadside billboard over a Lagos road, with a 3D KeyMobile phone rising above it",
     headline: "A billboard with the app standing on it",
     points: [
       { title: "The moment", body: ["A mother gets her daughter ready for school. “School fees? Handled.”"] },
