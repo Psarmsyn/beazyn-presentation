@@ -473,6 +473,18 @@ export const ALL_SCENES: SceneMeta[] = [
     notes: ["The decision we are asking for today is the three pilot sites."],
   },
   {
+    id: "thanks",
+    num: "29",
+    group: "main",
+    kicker: "Thank you",
+    headline: "Thank you",
+    purpose: "Close and open the floor.",
+    seconds: 10,
+    range: "5–15 s",
+    transition: "Headline, then the Beazyn logo.",
+    notes: ["Thank the team and open the floor for questions."],
+  },
+  {
     id: "insight",
     num: "B1",
     group: "supporting",

@@ -17,7 +17,7 @@ import { AgencyScene } from "./AgencyScene";
 import { ClosingScene } from "./ClosingScene";
 import { CommercialScene, KeyToMoreScene, ProductQuestionsScene } from "./SupportingScenes";
 import * as Ax from "./AppendixScenes";
-import { EdonPostersScene, NextStepScene, PeopleScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
+import { EdonPostersScene, NextStepScene, PeopleScene, ThanksScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
 import { DeliveryScene, TeamScene } from "./DeliveryScenes";
 import { IInvestScene, ProvidusScene, SearchScene } from "./CaseScenes";
 import { ChallengeScene, RadioScene, SocialScene } from "./MediaScenes";
@@ -42,6 +42,7 @@ export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   "site-tracking": SiteTrackingScene,
   "site-rollout": SiteRolloutScene,
   "next-step": NextStepScene,
+  thanks: ThanksScene,
   // First pitch, now supporting (B1–B16)
   insight: InsightScene,
   audience: AudienceScene,

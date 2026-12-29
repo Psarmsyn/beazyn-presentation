@@ -5,7 +5,7 @@
  */
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
+import { BeazynLogo, EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
 import { EDON_POSTERS, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, TAKE_THE_BANK, type Sample } from "@/content/copy";
 import { numOf } from "@/content/deck";
 
@@ -366,6 +366,22 @@ export function NextStepScene() {
         <Rise d={1.1} className="mt-auto text-[18px] text-ink/70">
           {n.footnote}
         </Rise>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- thank you
+
+/** Closing page: thank you, signed with the Beazyn logo. */
+export function ThanksScene() {
+  return (
+    <div className={NAVY_BG}>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <Headline text={"Thank *you.*"} d={0.1} className="display text-[200px] leading-none text-white" />
+        <motion.div className="mt-24" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.8, ease: EASE }}>
+          <BeazynLogo height={84} />
+        </motion.div>
       </div>
     </div>
   );

@@ -16,7 +16,8 @@ import { SampleImage } from "./FollowUpScenes";
  * Plays muted on arrival as a moving image (not with reduced motion).
  * "Play with sound" restarts it once with audio; "Full screen" uses the browser's own full screen.
  */
-export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commercial · 0:22" }: { src: string; poster: string; alt: string; className?: string; badge?: string }) {
+/** `controlsBelow` puts the buttons under the video, so they never cover words in the film itself. */
+export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commercial · 0:22", controlsBelow = false }: { src: string; poster: string; alt: string; className?: string; badge?: string; controlsBelow?: boolean }) {
   const v = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -46,10 +47,12 @@ export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commer
   };
   const fullscreen = () => v.current?.requestFullscreen?.().catch(() => {});
 
-  const btn = "flex items-center gap-2 rounded-full bg-ink/70 px-5 py-[10px] text-[16px] font-medium text-white backdrop-blur hover:bg-ink";
+  const btn = controlsBelow
+    ? "flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-[10px] text-[16px] font-medium text-white hover:bg-white/15"
+    : "flex items-center gap-2 rounded-full bg-ink/70 px-5 py-[10px] text-[16px] font-medium text-white backdrop-blur hover:bg-ink";
   return (
     <motion.div
-      className={`group relative overflow-hidden rounded-[24px] bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,.8)] ${className}`}
+      className={`group relative rounded-[24px] bg-black shadow-[0_40px_90px_-30px_rgba(0,0,0,.8)] ${controlsBelow ? "" : "overflow-hidden"} ${className}`}
       initial={{ opacity: 0, scale: 1.02 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.6, delay: 0.2, ease: EASE }}
@@ -63,7 +66,7 @@ export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commer
         playsInline
         preload="auto"
         aria-label={alt}
-        className="h-full w-full cursor-pointer object-cover"
+        className="h-full w-full cursor-pointer rounded-[24px] object-cover"
         onClick={toggle}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -72,7 +75,7 @@ export function TVCPlayer({ src, poster, alt, className = "", badge = "TV commer
           setSound(false);
         }}
       />
-      <div className="absolute bottom-5 left-5 flex gap-3">
+      <div className={`absolute flex gap-3 ${controlsBelow ? "left-0 top-full mt-5" : "bottom-5 left-5"}`}>
         <button type="button" className={btn} onClick={sound && playing ? toggle : playWithSound}>
           <Icon name={sound && playing ? "pause" : "play"} size={18} />
           {sound && playing ? "Pause" : sound ? "Resume" : "Play with sound"}

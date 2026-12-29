@@ -251,7 +251,7 @@ export function PresentationShell() {
         <SceneMenu open={menu} index={index} onClose={() => setMenu(false)} onGo={go} onReset={() => reset()} />
         <NotesPanel open={notes} index={index} onClose={() => setNotes(false)} />
         <HelpOverlay open={help} onClose={() => setHelp(false)} />
-        <ScrollHint show={ready && !moved && !overlayOpen} />
+        <ScrollHint show={ready && !moved && !overlayOpen && index < SCENES.length - 1} />
       </Stage>
       {ready && <MobileNav index={index} moved={moved} onPrev={prev} onNext={next} onGo={go} />}
     </MotionConfig>

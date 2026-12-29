@@ -74,7 +74,7 @@ export function ChallengeScene() {
         <Kicker num={numOf("challenge")}>{c.kicker}</Kicker>
         <Headline text={c.headline} d={0.1} className="display mt-5 whitespace-nowrap text-[88px] text-white" />
         <div className="mt-10 flex gap-[72px]">
-          <TVCPlayer src={c.video} poster={c.poster} alt={c.videoAlt} badge={c.badge} className="h-[630px] w-[1120px] shrink-0" />
+          <TVCPlayer src={c.video} poster={c.poster} alt={c.videoAlt} badge={c.badge} controlsBelow className="h-[594px] w-[1056px] shrink-0" />
           <div className="flex flex-1 flex-col justify-center gap-12">
             {c.points.map((p, i) => (
               <Rise key={p.title} d={0.7 + i * 0.18} y={16}>
