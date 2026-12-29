@@ -888,6 +888,9 @@ export const MATERIALS_KIT = {
   footnote: "Concept mock-ups. The QR code is a placeholder.",
 };
 
+/** Shown under every slide. */
+export const COPYRIGHT = "© 2026 Beazyn Agencies Limited. All rights reserved. Not to be shared or used without our written consent.";
+
 export const SOCIAL_SERIES = {
   kicker: "Social video · series idea",
   headline: "Money is *key.*",

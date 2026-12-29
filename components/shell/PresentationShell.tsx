@@ -3,7 +3,11 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SCENES, MAIN } from "@/content/deck";
 import { SCENE_COMPONENTS } from "@/components/scenes";
-import { Stage } from "./Stage";
+import { Stage, type StageTone } from "./Stage";
+import { COPYRIGHT } from "@/content/copy";
+
+/** Slides with a light background, so the copyright strip under them continues the slide. */
+const LIGHT_SLIDES: Record<string, StageTone> = { edonposters: "paper", delivery: "paper", team: "paper", "next-step": "cyan" };
 import { ProgressIndicator } from "./ProgressIndicator";
 import { SceneMenu } from "./SceneMenu";
 import { NotesPanel } from "./NotesPanel";
@@ -229,7 +233,7 @@ export function PresentationShell() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Stage>
+      <Stage footer={COPYRIGHT} tone={LIGHT_SLIDES[scene.id] ?? "dark"}>
         {ready && (
           <AnimatePresence mode="wait" custom={dir} initial={false}>
             <motion.section
