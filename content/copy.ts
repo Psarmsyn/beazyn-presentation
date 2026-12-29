@@ -575,9 +575,9 @@ export const SAMPLES: Sample[] = [
   // Kiosk and market add-on (ADD-ON.md, Dec 2026). "E don enter" appears only in market and trader scenes.
   {
     id: "kiosk",
-    img: "/samples/kiosk-motor-park.webp",
+    img: "/samples/kiosk-street.webp",
     shape: "wide",
-    alt: "A KeyMobile Point kiosk in a busy Lagos motor park, with KeyMobile umbrellas",
+    alt: "A KeyMobile Point kiosk on a busy Lagos street market, with a KeyMobile Point direction sign",
     headline: "A KeyMobile Point\nwhere the crowd already is",
     points: [
       { title: "The moment", body: ["A few minutes between buses. “Got a minute? There’s a key for that.”"] },
