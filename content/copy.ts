@@ -853,6 +853,32 @@ export const CHALLENGE = {
   smallPrint: "Concept film. Tasks and timings to be confirmed by app testing. Reward and terms subject to Keystone Bank approval.",
 };
 
+/** Campaign materials (Dec 2026): social stories and crew T-shirts. Keep the screen short; detail is in the presenter notes. */
+export const MATERIALS_SOCIAL = {
+  kicker: "Campaign materials · social",
+  headline: "Three stories, one tap to *download.*",
+  stories: [
+    { src: "/materials/story-moments.webp", alt: "Story: a family hugging. Life is made up of moments that matter. Download KeyMobile.", tag: "The line", body: "Life is made up of moments that matter." },
+    { src: "/materials/story-transfer.webp", alt: "Story: a smiling trader with a Transfer successful alert. Transfer sharp-sharp. No queue, no stress. Send money now.", tag: "Transfers", body: "Transfer sharp-sharp. No queue, no stress." },
+    { src: "/materials/story-confidence.webp", alt: "Story: a phone showing the KeyMobile fingerprint log-in. Bank with confidence. Get KeyMobile.", tag: "Security", body: "Bank with confidence." },
+  ],
+  footnote: "Amounts are examples. Log-in options will match the live app.",
+};
+
+export const MATERIALS_KIT = {
+  kicker: "Campaign materials · crew",
+  headline: "A crew you can spot *anywhere.*",
+  img: "/materials/crew-tshirts.webp",
+  alt: "KeyMobile crew T-shirts: navy front with the campaign line, navy back with a QR code, a white version and a light blue We grow together version",
+  points: [
+    { title: "Front", body: "KeyMobile and “The Key to Every Moment That Matters”." },
+    { title: "Back", body: "“Scan to download KeyMobile”, so the queue behind an agent can scan too." },
+    { title: "Three colours", body: "Navy, white and light blue, all in the Keystone palette." },
+    { title: "Who wears it", body: "Agents at every kiosk, gazebo and campus stop." },
+  ],
+  footnote: "Concept mock-ups. The QR code is a placeholder.",
+};
+
 export const SOCIAL_SERIES = {
   kicker: "Social video · series idea",
   headline: "Money is *key.*",

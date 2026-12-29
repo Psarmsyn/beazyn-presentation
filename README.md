@@ -2,7 +2,7 @@
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
 
-This `samples` branch is the follow-up meeting: 29 scenes (≈26 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–17 show the outdoor and activation samples (including “Take the bank to the people”, 06, and the weekend gazebo, 14, from `assets-src/take-the-bank/`; the KeyMobile Point kiosk, 09–10, and the “E don enter” market line and posters, 11–12, from `assets-src/kiosk-market-addon/ADD-ON.md`), then the social video series (18), the radio spot (19), the 30-second challenge film (20), past work (21), the ProvidusBank case (22), the i-invest case (23), search and paid social (24), the team (25), site tracking (26), rollout (27), the next step (28) and thank you (29).
+This `samples` branch is the follow-up meeting: 31 scenes (≈27 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–17 show the outdoor and activation samples (including “Take the bank to the people”, 06, and the weekend gazebo, 14, from `assets-src/take-the-bank/`; the KeyMobile Point kiosk, 09–10, and the “E don enter” market line and posters, 11–12, from `assets-src/kiosk-market-addon/ADD-ON.md`), then the social video series (18), the radio spot (19), the 30-second challenge film (20), campaign materials: social stories (21) and crew T-shirts (22), past work (23), the ProvidusBank case (24), the i-invest case (25), search and paid social (26), the team (27), site tracking (28), rollout (29), the next step (30) and thank you (31).
 
 ## Run on the pitch laptop (offline)
 
@@ -62,7 +62,7 @@ Scene 22 shows large black-and-white portraits (narrower columns when there are 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 29-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 31-scene order, jump keys, full-screen images, case panels and presenter sync
 - `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources

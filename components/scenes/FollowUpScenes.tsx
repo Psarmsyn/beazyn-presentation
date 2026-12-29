@@ -6,7 +6,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { BeazynLogo, EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
-import { EDON_POSTERS, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, TAKE_THE_BANK, type Sample } from "@/content/copy";
+import { EDON_POSTERS, MATERIALS_KIT, MATERIALS_SOCIAL, NEXT_STEP, SAMPLES, SITE_ROLLOUT, SITE_TRACKING, SYSTEM, TAKE_THE_BANK, type Sample } from "@/content/copy";
 import { numOf } from "@/content/deck";
 
 const NAVY_BG = "absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_25%_15%,#142142_0%,#050a1c_70%)]";
@@ -382,6 +382,60 @@ export function ThanksScene() {
         <motion.div className="mt-24" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.8, ease: EASE }}>
           <BeazynLogo height={84} />
         </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- campaign materials
+
+/** Three social stories in a row, large enough to read; each opens full screen. The stories speak for themselves. */
+export function MaterialsSocialScene() {
+  const c = MATERIALS_SOCIAL;
+  return (
+    <div className={NAVY_BG}>
+      <div className="absolute inset-0 flex flex-col px-[120px] pb-[64px] pt-[88px]">
+        <div className="flex items-end justify-between">
+          <div>
+            <Kicker num={numOf("materials-social")}>{c.kicker}</Kicker>
+            <Headline text={c.headline} d={0.1} className="display mt-5 text-[64px] text-white" />
+          </div>
+          <Rise d={1.2} className="max-w-[360px] pb-3 text-right text-[18px] leading-snug text-white/50">
+            {c.footnote}
+          </Rise>
+        </div>
+        <div className="mt-auto flex justify-center gap-[64px]">
+          {c.stories.map((st, i) => (
+            <div key={st.src} className="relative h-[740px] w-[416px] shrink-0">
+              <SampleImage src={st.src} alt={st.alt} className="absolute inset-0 rounded-[28px] shadow-[0_40px_90px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/10" d={0.3 + i * 0.18} hint={false} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The crew T-shirts: the 2×2 board full height on the left, four short points on the right. */
+export function MaterialsKitScene() {
+  const c = MATERIALS_KIT;
+  return (
+    <div className={NAVY_BG}>
+      <SampleImage src={c.img} alt={c.alt} className="absolute left-0 top-0 h-[1080px] w-[987px]" />
+      <div className="absolute bottom-[80px] left-[1067px] right-[110px] top-[96px] flex flex-col">
+        <Kicker num={numOf("materials-kit")}>{c.kicker}</Kicker>
+        <Headline text={c.headline} d={0.3} className="display mt-6 text-[60px] text-white" />
+        <div className="mt-12 flex flex-col gap-8">
+          {c.points.map((p, i) => (
+            <Rise key={p.title} d={0.7 + i * 0.15} y={16}>
+              <p className="text-[26px] font-semibold leading-tight text-cyan">{p.title}</p>
+              <p className="mt-2 text-[26px] leading-[1.38] text-white/88">{p.body}</p>
+            </Rise>
+          ))}
+        </div>
+        <Rise d={1.4} className="mt-auto text-[18px] text-white/50">
+          {c.footnote}
+        </Rise>
       </div>
     </div>
   );
