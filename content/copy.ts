@@ -567,7 +567,7 @@ export const SAMPLES: Sample[] = [
     headline: "Shade that carries the brand",
     points: [
       { title: "The moment", body: ["Traders and customers spend all day in the sun."] },
-      { title: "The idea", body: ["We replace worn umbrellas with KeyMobile ones. Traders get shade, and the market turns blue."] },
+      { title: "The idea", body: ["We replace worn umbrellas with Keystone ones. Traders get shade, and the market turns blue."] },
       { title: "Security as help", body: ["Staff show traders how to check their own app before they release goods, because fake alerts cost them money."] },
       { title: "The download", body: ["A QR card on each stall, with staff on market days."] },
     ],
