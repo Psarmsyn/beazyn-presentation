@@ -837,6 +837,22 @@ export const EDON_POSTERS = {
 // ---------------------------------------------------------------- Follow-up: social video series ("Money is key")
 // Source: Beazyn's film "keystone money is key 16x9 v3" (youtu.be/PowO3BWJPLw). The clip is its story
 // section, 0:00–1:15. Character labels and lines are the film's own captions.
+/** The KeyMobile 30-second challenge (concept film, Dec 2026). Only the headline, three points and small print go on screen. */
+export const CHALLENGE = {
+  kicker: "The KeyMobile 30-second challenge",
+  headline: "Can you do it in 30 *seconds?*",
+  video: "/social/thirty-seconds.mp4",
+  poster: "/social/thirty-seconds.webp",
+  videoAlt: "KeyMobile 30-second challenge concept film",
+  badge: "Concept film · 0:30",
+  points: [
+    { title: "Try it", body: "Send airtime, make a transfer, find a flight or pick a hotel room." },
+    { title: "Share it", body: "Film it, post with #CanYouDoItIn30 and challenge three friends." },
+    { title: "Win it", body: "The most creative videos go up on a Keystone billboard." },
+  ],
+  smallPrint: "Concept film. Tasks and timings to be confirmed by app testing. Reward and terms subject to Keystone Bank approval.",
+};
+
 export const SOCIAL_SERIES = {
   kicker: "Social video · series idea",
   headline: "Money is *key.*",

@@ -7,7 +7,7 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
-import { RADIO, SOCIAL_SERIES } from "@/content/copy";
+import { CHALLENGE, RADIO, SOCIAL_SERIES } from "@/content/copy";
 import { numOf } from "@/content/deck";
 import { RADIO_CUES, RADIO_PEAKS } from "@/content/radio-peaks";
 import { TVCPlayer } from "./CaseScenes";
@@ -58,6 +58,35 @@ export function SocialScene() {
             </Rise>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 30-second challenge
+
+/** The challenge film, large, with three short points beside it. The rest is said aloud (presenter notes). */
+export function ChallengeScene() {
+  const c = CHALLENGE;
+  return (
+    <div className={NAVY_BG}>
+      <div className="absolute inset-0 flex flex-col px-[120px] pb-[72px] pt-[90px]">
+        <Kicker num={numOf("challenge")}>{c.kicker}</Kicker>
+        <Headline text={c.headline} d={0.1} className="display mt-5 whitespace-nowrap text-[88px] text-white" />
+        <div className="mt-10 flex gap-[72px]">
+          <TVCPlayer src={c.video} poster={c.poster} alt={c.videoAlt} badge={c.badge} className="h-[630px] w-[1120px] shrink-0" />
+          <div className="flex flex-1 flex-col justify-center gap-12">
+            {c.points.map((p, i) => (
+              <Rise key={p.title} d={0.7 + i * 0.18} y={16}>
+                <p className="display text-[44px] text-cyan">{p.title}</p>
+                <p className="mt-2 text-[26px] leading-[1.38] text-white/88">{p.body}</p>
+              </Rise>
+            ))}
+          </div>
+        </div>
+        <Rise d={1.4} className="mt-auto text-[18px] text-white/50">
+          {c.smallPrint}
+        </Rise>
       </div>
     </div>
   );

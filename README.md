@@ -2,7 +2,7 @@
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
 
-This `samples` branch is the follow-up meeting: 27 scenes (≈25 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–17 show the outdoor and activation samples (including “Take the bank to the people”, 06, and the weekend gazebo, 14, from `assets-src/take-the-bank/`; the KeyMobile Point kiosk, 09–10, and the “E don enter” market line and posters, 11–12, from `assets-src/kiosk-market-addon/ADD-ON.md`), then the social video series (18), the radio spot (19), past work (20), the ProvidusBank case (21), the i-invest case (22), search and paid social (23), the team (24), site tracking (25), rollout (26) and the next step (27).
+This `samples` branch is the follow-up meeting: 28 scenes (≈26 min). The first pitch's Q&A and appendix scenes are left out of this deck (`SCENES` in `content/deck.ts` keeps only the main group; the definitions stay in `ALL_SCENES`). Scenes 01–02 are from the first pitch, 03–17 show the outdoor and activation samples (including “Take the bank to the people”, 06, and the weekend gazebo, 14, from `assets-src/take-the-bank/`; the KeyMobile Point kiosk, 09–10, and the “E don enter” market line and posters, 11–12, from `assets-src/kiosk-market-addon/ADD-ON.md`), then the social video series (18), the radio spot (19), past work (20), the ProvidusBank case (21), the i-invest case (22), search and paid social (23), the team (24), the 30-second challenge film (25), site tracking (26), rollout (27) and the next step (28).
 
 ## Run on the pitch laptop (offline)
 
@@ -62,7 +62,7 @@ Scene 22 shows large black-and-white portraits (narrower columns when there are 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 27-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 28-scene order, jump keys, full-screen images, case panels and presenter sync
 - `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources
