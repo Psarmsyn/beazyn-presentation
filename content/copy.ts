@@ -1,0 +1,423 @@
+/**
+ * ON-SCREEN CONTENT (Layer A). Short by design: the presenter notes carry the explanation.
+ *
+ * Claim status, shown as small tags on screen where it matters:
+ *  - "brief"    : stated in Keystone's Agency Pitch Brief (verified by the bank's own document)
+ *  - "design"   : visible in the KeyMobile design screens supplied to us; release status to confirm
+ *  - "proposed" : Beazyn recommendation
+ *  - "confirm"  : needs Keystone confirmation before it is used in market
+ */
+
+export type Status = "brief" | "design" | "proposed" | "confirm";
+
+export const PLATFORM = "The key to every moment that matters.";
+export const LINE = "KeyMobile. Your life. Your moments. Your money.";
+export const SIGNOFF = "One app. More ways to make life’s important moments happen.";
+export const CTA = "Download or upgrade KeyMobile today";
+
+export const IMG = {
+  family: "/img/family-school.webp",
+  boutique: "/img/business-boutique.webp",
+  orders: "/img/business-orders.webp",
+  couple: "/img/couple-planning.webp",
+  traveller: "/img/traveller.webp",
+  shopping: "/img/everyday-shopping.webp",
+  future: "/img/future-planning.webp",
+  father: "/img/father-support.webp",
+  embrace: "/img/family-embrace.webp",
+  studentLagos: "/img/student-lagos.webp",
+  students: "/img/students-friends.webp",
+  studentAbuja: "/img/student-abuja.webp",
+  professional: "/img/professional.webp",
+  marketSunset: "/img/lagos-market-sunset.webp",
+  market: "/img/market-crowd.webp",
+  traffic: "/img/lagos-traffic.webp",
+  skyline: "/img/lagos-skyline.webp",
+  aerial: "/img/lagos-aerial.webp",
+  billboard: "/img/lagos-billboard.webp",
+  hands: "/img/phone-hands.webp",
+  expo: "/img/expo-hall.webp",
+  expoCrowd: "/img/expo-crowd.webp",
+  fabric: "/img/fabric-seller.webp",
+} as const;
+
+export const APP = {
+  home: "/app/home.webp",
+  splash: "/app/splash.webp",
+  transfer: "/app/transfer.webp",
+  airtime: "/app/airtime.webp",
+  lifestyle: "/app/lifestyle.webp",
+  flights: "/app/flights-search.webp",
+  flightResults: "/app/flights-results.webp",
+  hotel: "/app/hotel.webp",
+} as const;
+
+// ---------------------------------------------------------------- 01 Opening
+export const OPENING = {
+  moments: [
+    { img: IMG.family, label: "The school run", pos: "30% 40%" },
+    { img: IMG.boutique, label: "The first big order", pos: "50% 30%" },
+    { img: IMG.traveller, label: "The trip of the year", pos: "60% 30%" },
+    { img: IMG.studentLagos, label: "The final semester", pos: "50% 30%" },
+  ],
+};
+
+// ---------------------------------------------------------------- 02 Opportunity
+export const OPPORTUNITY = {
+  lead: "The upgrade is the beginning. The goal: KeyMobile in everyday life.",
+  pillars: [
+    { n: "01", title: "Awareness", body: "Know what has changed.", icon: "eye", task: "Make the upgrade visible." },
+    { n: "02", title: "Trust", body: "Feel confident it’s secure and reliable.", icon: "shield", task: "Explain approved security clearly." },
+    { n: "03", title: "Adoption", body: "A reason to download and explore.", icon: "download", task: "Simplify first use." },
+    { n: "04", title: "Habit", body: "A reason to come back.", icon: "repeat", task: "Lead to the next useful service." },
+  ],
+  launch: { label: "An app launch", focus: ["Availability"] },
+  adoption: { label: "An adoption campaign", focus: ["Discovery", "Confidence", "First use", "Repeat use", "Deeper use"] },
+};
+
+// ---------------------------------------------------------------- 03 Insight
+export const INSIGHT = {
+  statement: "Less time worrying about money. More time enjoying the moments.",
+  moments: [
+    { key: "Family", img: IMG.family, pos: "30% 40%", items: "School fees. Household. Loved ones.", whisper: "“Mummy, have you paid my school fees?”" },
+    { key: "Business", img: IMG.boutique, pos: "50% 25%", items: "Payments. Suppliers. Cash flow.", whisper: "The order came in before 9am." },
+    { key: "Travel", img: IMG.traveller, pos: "55% 30%", items: "Flights. Hotels. Staying connected.", whisper: "Abuja on Friday. Home by Sunday." },
+    { key: "Everyday life", img: IMG.shopping, pos: "55% 35%", items: "Shopping. Bills. Airtime and data.", whisper: "Groceries, light bill, data. Before lunch." },
+    { key: "The future", img: IMG.future, pos: "50% 30%", items: "Planning ahead with confidence.", whisper: "Next year starts with a plan." },
+  ],
+};
+
+// ---------------------------------------------------------------- 04 Audience
+export const AUDIENCE = {
+  people: [
+    { n: "01", who: "Families", img: IMG.family, pos: "30% 40%", need: "School fees, household, family support.", thought: "Be there for the people who matter." },
+    { n: "02", who: "Entrepreneurs", img: IMG.fabric, pos: "40% 30%", need: "Payments and cash flow.", thought: "Less admin. More business." },
+    { n: "03", who: "Students", img: IMG.studentLagos, pos: "50% 20%", need: "Transfers, airtime, data.", thought: "Your life is moving. Your banking should too." },
+    { n: "04", who: "Young professionals", img: IMG.professional, pos: "45% 25%", need: "Speed and lifestyle services.", thought: "Your money should keep up with your life." },
+    { n: "05", who: "Travellers", img: IMG.traveller, pos: "60% 25%", need: "Flights, hotels, eSIMs.", thought: "Your next adventure has a key." },
+  ],
+  states: [
+    { name: "The unaware", body: "Hasn’t found the new app.", job: "Discovery" },
+    { name: "The hesitant", body: "Aware, but has concerns.", job: "Reassurance" },
+    { name: "The newly activated", body: "Installed, not yet exploring.", job: "First use" },
+    { name: "The active or dormant", body: "Needs a reason to return.", job: "Return & explore" },
+  ],
+  split: [
+    { label: "Existing customers", body: "What’s new, and a reason to return." },
+    { label: "New customers", body: "Fintech ease, bank strength." },
+  ],
+};
+
+// ---------------------------------------------------------------- 05 Big idea
+export const BIG_IDEA = {
+  support: "Everyday banking and lifestyle services, in one app.",
+  meanings: ["Access", "Convenience", "Possibility", "Protection", "Moving forward"],
+  keyTo: [
+    { line: "The key to supporting family.", img: IMG.father, pos: "50% 30%" },
+    { line: "The key to growing a business.", img: IMG.orders, pos: "50% 30%" },
+    { line: "The key to everyday convenience.", img: IMG.shopping, pos: "55% 35%" },
+    { line: "The key to moving forward.", img: IMG.couple, pos: "50% 40%" },
+  ],
+  why: [
+    "Built on the product name.",
+    "Benefits, not features.",
+    "Works for every audience.",
+    "Works in every channel.",
+  ],
+};
+
+// ---------------------------------------------------------------- 06 Campaign world
+export const WORLD = {
+  stages: [
+    { n: "01", title: "The moment", body: "A human experience." },
+    { n: "02", title: "The need", body: "The money behind it." },
+    { n: "03", title: "The key", body: "The KeyMobile service." },
+    { n: "04", title: "The resolution", body: "Life moves on." },
+  ],
+  territories: [
+    { title: "Everyday money, made easier", body: "Transfers, bills, airtime, data.", screen: APP.transfer, img: IMG.shopping, status: "brief" as Status },
+    { title: "More life in one app", body: "Flights, hotels, eSIMs, vouchers.", screen: APP.lifestyle, img: IMG.couple, status: "brief" as Status },
+    { title: "Confidence in every transaction", body: "Enhanced authentication.", screen: APP.home, img: IMG.hands, status: "confirm" as Status, overlay: "auth" as const },
+    { title: "More control over your money", body: "Cards, accounts, government payments.", screen: APP.airtime, img: IMG.future, status: "brief" as Status },
+  ],
+};
+
+// ---------------------------------------------------------------- 07 Hero film
+export const FILM = {
+  title: "The moments that matter",
+  format: "30″ TV · YouTube · paid social (15″ and 6″ cut-downs)",
+  frames: [
+    { t: [0, 5], scene: "Mother prepares her child for school.", vo: "Life is made up of moments that matter.", camera: "Handheld, eye-level. Soft morning light in the hallway mirror.", img: IMG.family, pos: "30% 40%" },
+    { t: [5, 9], scene: "Entrepreneur receives an order.", vo: "The moments we work hard for.", camera: "Push-in on her face as the order notification lands.", img: IMG.orders, pos: "50% 30%" },
+    { t: [9, 13], scene: "Young couple plans a holiday.", vo: "The memories we look forward to.", camera: "Over-the-shoulder to the screen, then to their smiles.", img: IMG.couple, pos: "50% 35%" },
+    { t: [13, 17], scene: "Father supports a loved one.", vo: "The people we show up for.", camera: "Close two-shot; warm, unhurried.", img: IMG.father, pos: "55% 30%" },
+    { t: [17, 23], scene: "Approved KeyMobile demonstrations: transfer, lifestyle, bills.", vo: "And the everyday things that keep life moving.", camera: "Clean screen inserts; match-cut on each tap.", app: [APP.transfer, APP.lifestyle, APP.flightResults] },
+    { t: [23, 27], scene: "Customer completes an authenticated transaction.", vo: "With convenient banking and enhanced security, you can move with greater confidence.", camera: "Macro on thumb and screen; the key icon locks into place.", img: IMG.hands, pos: "50% 50%", auth: true },
+    { t: [27, 30], scene: "KeyMobile end frame.", vo: "KeyMobile. The Key to Every Moment That Matters.", camera: "Key resolves into the logo. CTA and store badges.", end: true },
+  ],
+};
+
+// ---------------------------------------------------------------- 08 Executions
+export const EXECUTIONS = {
+  social: [
+    { name: "Business Moments", head: "Life doesn’t wait. Neither does business.", copy: "Every order and supplier payment matters. Handle them on KeyMobile.", cta: "Explore KeyMobile", format: "Reel · Facebook · LinkedIn", img: IMG.orders, pos: "50% 30%" },
+    { name: "People Who Matter", head: "Being there matters.", copy: "Supporting family should feel simple.", cta: "Make every moment count", format: "Carousel · Facebook · WhatsApp", img: IMG.embrace, pos: "50% 35%" },
+    { name: "More Than Banking", head: "Your next adventure starts here.", copy: "Flights, hotel bookings, eSIMs and more, inside KeyMobile.", cta: "Explore more with KeyMobile", format: "Instagram · TikTok · YouTube Shorts", img: IMG.traveller, pos: "55% 25%" },
+  ],
+  outdoor: [
+    { name: "Brand awareness", head: "Your life has many moments. There’s one key.", sub: "KeyMobile. The Key to Every Moment That Matters.", cta: "Download KeyMobile", where: "Building wrap · Lagos Island" },
+    { name: "Everyday banking", head: "School fees? Handled.", sub: "Take care of everyday payments with KeyMobile.", cta: "Get the app", where: "48-sheet roadside · commuter routes" },
+    { name: "Lifestyle services", head: "Your next trip has a key.", sub: "Explore flights and hotel bookings on KeyMobile.", cta: "Explore KeyMobile", where: "Digital screen · airports & malls" },
+  ],
+  radio: [
+    { name: "Life Happens", style: "Emotional storytelling", len: "45″", lines: ["SFX: Morning. A child getting ready.", "CHILD: Mummy, have you paid my school fees?", "MOTHER: Yes, my dear. You’re all set!", "VO: Life is full of moments that matter…"] },
+    { name: "More Than Banking", style: "Fast-paced product demonstration", len: "45″", lines: ["SFX: Upbeat music.", "V1: Need to send money?  V2: KeyMobile!", "V1: Pay a bill?  V2: KeyMobile!", "V1: Planning your next trip?  V2: KeyMobile!"] },
+  ],
+  variants: ["New customers", "Returning customers", "Families", "Entrepreneurs", "Students", "Professionals", "Travellers"],
+};
+
+// ---------------------------------------------------------------- 09 Growth
+export const GROWTH = {
+  funnel: [
+    { n: "01", stage: "Awareness", channels: "TV · radio · outdoor · YouTube · creators · social" },
+    { n: "02", stage: "Consideration", channels: "Demos · landing pages · education" },
+    { n: "03", stage: "Acquisition", channels: "Meta & Google app campaigns · deep links · QR codes" },
+    { n: "04", stage: "Activation", channels: "Onboarding · first-use guidance · support" },
+    { n: "05", stage: "Retention", channels: "CRM · email · SMS · WhatsApp · push" },
+  ],
+  channels: [
+    { name: "Meta", role: "Reels, app campaigns" },
+    { name: "Google", role: "App campaigns, search" },
+    { name: "YouTube", role: "Hero film, short edits" },
+    { name: "TikTok", role: "Creator-led discovery" },
+    { name: "LinkedIn", role: "Business audiences" },
+    { name: "Creators", role: "Lifestyle & finance voices" },
+  ],
+  direct: "Consent-based WhatsApp, SMS, push.",
+  principle: "Optimise for active users, not cheap downloads.",
+};
+
+// ---------------------------------------------------------------- 10 Experiential
+export const EXPERIENTIAL = {
+  title: "The KeyMobile Discovery Experience",
+  activations: [
+    { n: "01", name: "KeyMobile Discovery Days", where: "Branches and high-footfall spots", img: IMG.marketSunset, pos: "50% 60%", kit: "kiosk", items: ["Product demonstrations", "Assisted installation and upgrades", "Customer education", "Security awareness", "Lifestyle service discovery"] },
+    { n: "02", name: "Campus Ambassador Programme", where: "Student ambassadors on campus", img: IMG.students, pos: "50% 30%", kit: "booth", items: ["Campus booths", "Student engagement", "Product demonstrations", "Digital awareness", "Approved student competitions"] },
+    { n: "03", name: "POS Agents & Branded Stores", where: "POS operators and retail outlets", img: IMG.boutique, pos: "50% 30%", kit: "pos", items: ["Branded awareness points", "Customer education", "QR-led product discovery", "Approved demonstrations"] },
+    { n: "04", name: "Market & Commercial Districts", where: "Markets, malls, business hubs", img: IMG.market, pos: "50% 50%", kit: "tent", items: ["Branded teams", "Roadshows", "Demonstration stations", "Waiting-line engagement (with permission)"] },
+    { n: "05", name: "Mobile Roadshows", where: "Branded units in communities", img: IMG.traffic, pos: "50% 55%", kit: "van", items: ["Branded mobile units", "High-footfall routes", "Assisted downloads", "Raffles & approved giveaways"] },
+    { n: "06", name: "Fintech & Tech Event Sponsorships", where: "Fintech, tech and business events", img: IMG.expo, pos: "50% 50%", kit: "stand", items: ["Exhibition booths", "Interactive demonstrations", "Demonstration challenges", "Lead capture with consent"] },
+  ],
+  extras: ["Queue engagement (with permission)", "Approved giveaways", "Merchandise", "Raffles"],
+  rule: "We never ask for passwords, PINs or OTPs. Approved demo journeys only.",
+};
+
+// ---------------------------------------------------------------- 11 Deployment
+export const DEPLOYMENT = {
+  split: [
+    { pct: 60, label: "Physical", body: "Outdoor, branches, campus, roadshows, POS, events.", color: "var(--color-cyan)" },
+    { pct: 30, label: "Digital", body: "Ads, app campaigns, content, creators.", color: "var(--color-blue)" },
+    { pct: 10, label: "Direct engagement", body: "CRM, WhatsApp, SMS, support.", color: "var(--color-gold)" },
+  ],
+  cities: [
+    { name: "Lagos", body: "Commercial, high-footfall areas." },
+    { name: "Abuja", body: "Business districts, professionals." },
+    { name: "Port Harcourt", body: "Commercial centres." },
+  ],
+  validate: ["Demographics", "Geography", "Media rates", "Approved budget"],
+};
+
+// ---------------------------------------------------------------- 12 Rollout
+export const ROLLOUT = {
+  phases: [
+    { n: "1", name: "Preparation", weeks: [1, 2], items: ["Product validation", "Campaign production", "Media planning", "Tracking setup", "Creative approvals", "Staff and creator briefing"] },
+    { n: "2", name: "Launch", weeks: [3, 4], items: ["Hero campaign film", "Digital advertising", "Outdoor", "Radio", "Influencer content", "Customer announcements"] },
+    { n: "3", name: "Acquisition & adoption", weeks: [5, 8], items: ["Audience-specific campaigns", "App acquisition", "Physical activations", "Campus engagement", "Retargeting", "Onboarding support"] },
+    { n: "4", name: "Retention & growth", weeks: [9, 12], items: ["The Key to More", "Lifestyle service discovery", "Customer reactivation", "CRM", "Repeat usage campaigns", "Performance review"] },
+  ],
+  gates: ["Approved build", "Login tested", "Journeys stable", "Support ready", "Analytics ready"],
+  dependency: "Scale only once the app is live. February 2027 anticipated; Keystone to confirm.",
+};
+
+// ---------------------------------------------------------------- 13 Measurement
+export const MEASUREMENT = {
+  tiers: [
+    { name: "Awareness", kpis: ["Reach", "Impressions", "Video views", "Brand awareness"] },
+    { name: "Acquisition", kpis: ["Downloads", "Upgrades", "Cost per install"] },
+    { name: "Activation", kpis: ["Registration", "Successful login", "First transaction"] },
+    { name: "Engagement", kpis: ["DAU", "MAU", "Transactions per active user"] },
+    { name: "Retention", kpis: ["Repeat transactions", "30-day retention", "Reactivated customers"] },
+    { name: "Service adoption", kpis: ["Lifestyle services", "Additional banking services"] },
+  ],
+  experiential: ["Attendance", "Demos", "Assisted downloads", "Upgrades"],
+  reporting: [
+    { when: "Daily", what: "Media & app health" },
+    { when: "Weekly", what: "Acquisition & activation" },
+    { when: "Monthly", what: "MAU & retention" },
+    { when: "End of campaign", what: "Full report" },
+  ],
+  readiness: ["Registration & login", "OTP delivery", "Transaction reliability", "Low-end devices", "Support & analytics"],
+};
+
+// ---------------------------------------------------------------- 14 Agency
+export const AGENCY = {
+  tagline: "Business design.",
+  intro: "Creative, technology and marketing, built to help brands grow.",
+  capabilities: [
+    { name: "Strategy & branding", body: "Positioning, campaigns, direction." },
+    { name: "Digital marketing", body: "Social, paid media, acquisition." },
+    { name: "Creative production", body: "Design, video, content." },
+    { name: "Experiential marketing", body: "Activations and outdoor." },
+    { name: "Digital technology", body: "Websites, apps, platforms." },
+    { name: "Print & merchandising", body: "Branding and merchandise." },
+  ],
+};
+
+/** Genuine Beazyn work (from the Beazyn company portfolio). Results are left for the team to supply. */
+export type Project = {
+  id: string;
+  client: string;
+  category: "Banking & financial services" | "Team experience · fintech & product UX" | "Fintech & digital products" | "Experiential & activations" | "Digital marketing & social" | "Corporate branding & production";
+  title: string;
+  img: string;
+  challenge: string;
+  approach: string;
+  delivered: string;
+  result?: string; // only verified outcomes; undefined renders "To be supplied"
+  partner?: string;
+  credit?: string; // work by a KeyMobile team member before Beazyn, credited by name
+  relevance?: string; // why it matters for KeyMobile
+  source?: string;
+};
+
+export const PROJECTS: Project[] = [
+  { id: "providus", client: "ProvidusBank", category: "Banking & financial services", title: "A bank website that leads with the offer", img: "/work/providus-website.webp", challenge: "Present the bank and its Providus Switch campaign clearly online.", approach: "Campaign-first home page; clear about, team and contact pages.", delivered: "Website design, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
+  { id: "qube", client: "Qube Microfinance Bank", category: "Banking & financial services", title: "Banking that starts with “do more with your money”", img: "/work/qube-app.webp", challenge: "A mobile banking app customers can start using without friction.", approach: "Onboarding, sign-in and account management designed for clarity.", delivered: "Mobile app UI/UX and development." },
+  { id: "africred", client: "AfriCred (now GlobCred)", category: "Team experience · fintech & product UX", title: "Student loans and remittance, built from zero", img: "/work/africred.webp", challenge: "African students lacked access to student loans and affordable, secure remittance. AfriCred ran on Google Forms and Excel, with no product and no brand.", approach: "Research with students, parents, diaspora remitters and financial institutions. Three pillars: Access, Clarity, Trust. Guided onboarding inside the product, staged loan tracking, and fees and currency conversion shown at the point of payment.", delivered: "Brand identity, product strategy and the student and admin platforms, zero to MVP in 4.5 months.", result: "+35% onboarding completion. $6M+ in loans facilitated.", credit: "Richard Enuenweisu · Lead Designer, Product Strategist & Product Manager", relevance: "KeyMobile’s own challenge: getting people through onboarding and earning trust where money is involved.", source: "richard-enuenweis.vercel.app" },
+  { id: "univacity-web", client: "Univacity Web", category: "Team experience · fintech & product UX", title: "A desktop platform built for the work mobile could not hold", img: "/work/univacity-web.webp", challenge: "The web platform was a static brochure: a 73% homepage bounce rate, scholarships, visas, flights and hostels on separate pages, and no real-time application status.", approach: "Research with 24 participants across 4 countries. Role-based landing pages, services surfaced in context of the journey, and trust patterns: verified badges, transparent pricing, live status and integrated support.", delivered: "90+ high-fidelity screens and a shared Figma-to-code design system; V1 launched in 7 months.", result: "+42% completed applications. Time per application cut from 25 to 7 minutes.", credit: "Richard Enuenweisu · UX Researcher & Lead Product Designer", relevance: "Lifestyle services surfaced in context, and trust signals that reduce anxiety at every step.", source: "richard-enuenweis.vercel.app" },
+  { id: "univacity-app", client: "Univacity App", category: "Team experience · fintech & product UX", title: "The study-abroad journey in one mobile app", img: "/work/univacity-app.webp", challenge: "Complex application workflows for African students applying to study abroad.", approach: "Workflow redesign, backed by a design system and design operations at scale.", delivered: "Mobile app design: sign-in, admission search, and services such as flight seat selection inside the same app.", result: "+30% form completion. +25% delivery speed.", credit: "Richard Enuenweisu", relevance: "Everyday tasks and lifestyle services, like flights, living together in one app.", source: "richard-enuenweis.vercel.app" },
+  { id: "purplepay", client: "Purplepay", category: "Fintech & digital products", title: "Two wallets, nine shortcuts, one thumb", img: "/work/purplepay-app.webp", challenge: "Dollar and naira wallets plus many services, without clutter.", approach: "Wallets up top; send, fund, convert, loans, bills, cards one tap away.", delivered: "Mobile app design." },
+  { id: "hallelujah", client: "Hallelujah Challenge", category: "Fintech & digital products", title: "An altar of praise, in every pocket", img: "/work/hallelujah-app.webp", challenge: "Give a large online community a home on phone and web.", approach: "One obvious action, join live, with replays and giving close by.", delivered: "Mobile app and full website, designed and built by Beazyn." },
+  { id: "kiosks", client: "ipNX · MTN", category: "Experiential & activations", title: "Street kiosks you can spot from the junction", img: "/work/kiosks.webp", challenge: "Branded street presence for media hub and SIM registration points.", approach: "Bold, colour-led kiosk branding readable from distance.", delivered: "Kiosk design and branding, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
+  { id: "mtn-centre", client: "MTN (concept)", category: "Experiential & activations", title: "An experience centre, before a brick is laid", img: "/work/mtn-centre.webp", challenge: "Visualise a customer experience centre before build.", approach: "3D visualisation and retail interior design.", delivered: "3D concept visualisation." },
+  { id: "events", client: "Events", category: "Experiential & activations", title: "Arenas built and branded overnight", img: "/work/event-arena.webp", challenge: "Stand up a branded outdoor arena on a tight schedule.", approach: "Arena build, drapery, seating, red carpet and branding.", delivered: "Event production and set-up." },
+  { id: "this-is-lagos", client: "Lagos State Government", category: "Experiential & activations", title: "This Is Lagos, lit up over the road", img: "/work/this-is-lagos.webp", challenge: "A landmark campaign moment over a major road.", approach: "Illuminated gantry design.", delivered: "Gantry design, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
+  { id: "elax", client: "Elax Table Water", category: "Digital marketing & social", title: "Water is life, and a feed worth following", img: "/work/elax-social.webp", challenge: "Build a social presence for a table-water brand.", approach: "Campaign-led social content and web.", delivered: "Social campaign and website." },
+  { id: "music", client: "Peace Ige · Gaius · Mayowa Aniyikaye", category: "Digital marketing & social", title: "Cover art, video and promotion for releases", img: "/work/music-campaign.webp", challenge: "Launch gospel releases with impact.", approach: "Art direction, video production and YouTube promotion.", delivered: "Release campaigns from cover to promotion." },
+  { id: "rrs", client: "Lagos State Rapid Response Squad", category: "Corporate branding & production", title: "A fleet you can recognise from across the road", img: "/work/rrs-fleet.webp", challenge: "One identity across cars, armoured vehicles and boats.", approach: "Crest plus a livery system.", delivered: "Crest and fleet livery, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
+  { id: "mtn-foundation", client: "MTN Foundation", category: "Corporate branding & production", title: "Merchandise people keep using", img: "/work/mtn-foundation.webp", challenge: "Branded items that get used, not stored.", approach: "Useful products, brand applied with care.", delivered: "Merchandise design and production." },
+];
+
+/**
+ * The KeyMobile account team. Credentials are taken only from each person's own published source
+ * (noted in `source`).
+ */
+export type TeamMember = {
+  name: string;
+  title?: string;
+  account: string; // role on the Keystone business
+  highlight?: string; // one-line credential for the agency scene
+  credential?: string; // fuller credential for appendix A11
+  source?: string;
+  photo?: string;
+  initials: string;
+  tbc?: boolean;
+};
+
+export const TEAM: TeamMember[] = [
+  {
+    name: "Samson Steve Pelemoh",
+    title: "Founder & CEO, Beazyn",
+    account: "Account & creative lead",
+    highlight: "ProvidusBank identity lead",
+    credential: "Founder & CEO of Beazyn. Led the digital identity and creative assets for ProvidusBank’s website project.",
+    source: "Beazyn portfolio",
+    photo: "/team/samson-steve.webp",
+    initials: "SP",
+  },
+  {
+    name: "Ruth Chiekezie",
+    title: "Head of Operations, Beazyn",
+    account: "Delivery & reporting",
+    highlight: "Timelines, approvals, reporting",
+    credential: "Heads operations at Beazyn and owns the account’s delivery rhythm: timelines, the approval tracker, the risk and issue log and weekly status reporting.",
+    source: "Beazyn",
+    photo: "/team/ruth-chiekezie.webp",
+    initials: "RC",
+  },
+  {
+    name: "Richard Enuenweisu",
+    title: "AI Product Designer & UX Engineer",
+    account: "App & onboarding UX",
+    highlight: "AfriCred · +35% onboarding",
+    credential: "8+ years designing digital products. Product vision and UX strategy for AfriCred, an education-lending fintech across Africa and the UAE: +35% onboarding completion and $6M+ in loans facilitated.",
+    source: "richard-enuenweis.vercel.app",
+    photo: "/team/richard-enuenweisu.webp",
+    initials: "RE",
+  },
+  {
+    name: "Adarighofua Samson",
+    title: "Web Developer & SEO Expert, SJTECH Nigeria",
+    account: "Search & analytics",
+    highlight: "AfriCred · +90% organic traffic",
+    credential: "10+ years building websites, 5+ years in SEO. Led SEO for AfriCred (fintech): first-page rankings for competitive fintech terms and +90% organic traffic within five months. GA4 and Search Console reporting as standard.",
+    source: "CV, December 2026",
+    photo: "/team/adarighofua-samson.webp",
+    initials: "AS",
+  },
+  {
+    name: "Michael Oguntimehin",
+    title: "Media & Communications Professional (10Mikes)",
+    account: "Media & activation",
+    highlight: "GTBank · Fidelity Bank",
+    credential: "10+ years across broadcast media, marketing, brand communications and media data analysis. Production and operations at leading radio stations; strategic marketing and brand activation campaigns for Spectranet, FedEx, Nigerian Breweries, GTBank and Fidelity Bank.",
+    source: "Profile supplied by Michael",
+    photo: "/team/michael-oguntimehin.webp",
+    initials: "MO",
+  },
+];
+
+export const DELIVERY_ROLES: { role: string; owner?: string }[] = [
+  { role: "Account leadership", owner: "Samson Steve Pelemoh" },
+  { role: "Creative direction", owner: "Samson Steve Pelemoh" },
+  { role: "Project management & reporting", owner: "Ruth Chiekezie" },
+  { role: "App experience & onboarding UX", owner: "Richard Enuenweisu" },
+  { role: "Search, landing pages & analytics", owner: "Adarighofua Samson" },
+  { role: "Campaign strategy" },
+  { role: "Media planning & radio", owner: "Michael Oguntimehin" },
+  { role: "Art direction" },
+  { role: "Brand activation & experiential", owner: "Michael Oguntimehin" },
+];
+
+export const OPERATING_RHYTHM = ["Weekly status meeting", "Approval tracker", "Risk & issue log", "Production QA", "Monthly performance review"];
+
+// ---------------------------------------------------------------- 15 Questions
+export const QUESTIONS = [
+  { cat: "Transaction experience", qs: ["What is the expected transaction processing time?", "Have previously reported transfer delays been resolved?", "How are failed transactions and reversals handled?"] },
+  { cat: "Onboarding", qs: ["Can new customers open accounts digitally?", "Can customers upgrade account tiers remotely?", "What is the process for changing transaction limits?"] },
+  { cat: "Accessibility", qs: ["How does the app perform on lower-specification Android devices?", "Is there a USSD alternative? (The design shows a *7111# banner.)", "How reliable is OTP delivery?"] },
+  { cat: "Additional services", qs: ["Are eSIMs available at launch?", "Are flight and hotel bookings available at launch?", "Are international airtime and e-vouchers included?", "What foreign currency services are available? (The design shows FX Conversion.)", "Which loan services are supported?"] },
+];
+
+// ---------------------------------------------------------------- 16 Key to More
+export const KEY_TO_MORE = {
+  weeks: [
+    { w: "Week 1", name: "Everyday money", body: "Transfers, bills, airtime and data." },
+    { w: "Week 2", name: "More to explore", body: "Flights, hotels, eSIM and vouchers." },
+    { w: "Week 3", name: "Stay secure", body: "Security education." },
+    { w: "Week 4", name: "Make it a habit", body: "Useful reminders." },
+  ],
+  crm: [
+    { state: "Downloaded, not registered", action: "Onboarding guidance" },
+    { state: "Registered, not transacted", action: "First-use education" },
+    { state: "Regular bill payer", action: "Relevant service education" },
+    { state: "Hasn’t explored lifestyle", action: "Product discovery" },
+    { state: "Inactive", action: "Carefully timed reactivation" },
+  ],
+};
+
+// ---------------------------------------------------------------- 17 Commercial
+export const COMMERCIAL = {
+  lines: ["Strategy and planning", "Creative development", "Film and content production", "Digital media", "Traditional media", "Influencer marketing", "Physical activations", "Customer engagement", "Technology and measurement", "Agency management", "Third-party expenses", "Taxes and contingency"],
+  depends: ["Media budget", "Coverage", "Production scope", "Activation sites", "Duration", "Release timing"],
+};
