@@ -328,8 +328,25 @@ export const ALL_SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "delivery",
+    id: "challenge",
     num: "20",
+    group: "main",
+    kicker: "The KeyMobile 30-second challenge",
+    headline: "Can you do it in 30 seconds?",
+    purpose: "Dare people to prove KeyMobile is easy, and let the public carry the campaign.",
+    seconds: 75,
+    range: "65–90 s",
+    transition: "The film plays muted on arrival. Click “Play with sound” to restart it with audio (0:30).",
+    notes: [
+      "▸ Before you press play: “Every bank says its app is easy. We want customers to prove it. This is a 30-second film that starts a challenge anyone in Nigeria can join with the phone in their hand.”",
+      "We don’t tell people KeyMobile is easy. We dare them to prove it. Real people pick one everyday task, start a 30-second timer and show how it’s done.",
+      "What it does for the bank: every post is a live product demo, and every tracked link leads to a download.",
+      "▸ After it ends: “The film starts the conversation, and the public carries it on. Before launch, we test each task with your team, so we only promise what the app can do.”",
+    ],
+  },
+  {
+    id: "delivery",
+    num: "21",
     group: "main",
     kicker: "Past work",
     headline: "We have built for the street before",
@@ -345,7 +362,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "providus",
-    num: "21",
+    num: "22",
     group: "main",
     kicker: "Past work · ProvidusBank",
     headline: "Future Forward Banking.",
@@ -363,7 +380,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "i-invest",
-    num: "22",
+    num: "23",
     group: "main",
     kicker: "Past work · i-invest",
     headline: "From dormant to invested.",
@@ -383,7 +400,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "search",
-    num: "23",
+    num: "24",
     group: "main",
     kicker: "Past work · Search and paid social",
     headline: "When they search, they find us",
@@ -402,7 +419,7 @@ export const ALL_SCENES: SceneMeta[] = [
   },
   {
     id: "team",
-    num: "24",
+    num: "25",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -413,23 +430,6 @@ export const ALL_SCENES: SceneMeta[] = [
     notes: [
       "▸ Introduce each person left to right: Samson, Ruth, Michael, Richard, Adarighofua and Pelumi. Roles on the account are still to be confirmed.",
       "▸ Use only the credential on screen for each person.",
-    ],
-  },
-  {
-    id: "challenge",
-    num: "25",
-    group: "main",
-    kicker: "The KeyMobile 30-second challenge",
-    headline: "Can you do it in 30 seconds?",
-    purpose: "Dare people to prove KeyMobile is easy, and let the public carry the campaign.",
-    seconds: 75,
-    range: "65–90 s",
-    transition: "The film plays muted on arrival. Click “Play with sound” to restart it with audio (0:30).",
-    notes: [
-      "▸ Before you press play: “Every bank says its app is easy. We want customers to prove it. This is a 30-second film that starts a challenge anyone in Nigeria can join with the phone in their hand.”",
-      "We don’t tell people KeyMobile is easy. We dare them to prove it. Real people pick one everyday task, start a 30-second timer and show how it’s done.",
-      "What it does for the bank: every post is a live product demo, and every tracked link leads to a download.",
-      "▸ After it ends: “The film starts the conversation, and the public carries it on. Before launch, we test each task with your team, so we only promise what the app can do.”",
     ],
   },
   {

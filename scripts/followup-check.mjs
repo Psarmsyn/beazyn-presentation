@@ -11,7 +11,7 @@ const require = createRequire(path.resolve(import.meta.dirname, "../../Beazyn_Pr
 const { chromium } = require("playwright");
 
 const base = process.argv[2] ?? "http://localhost:4173";
-const EXPECTED = ["opening", "opportunity", "system", "billboard", "special", "people", "campus", "campusflow", "kiosk", "kioskbuild", "edonenter", "edonposters", "market", "gazebo", "danfo", "shelter", "airport", "social", "radio", "delivery", "providus", "i-invest", "search", "team", "challenge", "site-tracking", "site-rollout", "next-step"];
+const EXPECTED = ["opening", "opportunity", "system", "billboard", "special", "people", "campus", "campusflow", "kiosk", "kioskbuild", "edonenter", "edonposters", "market", "gazebo", "danfo", "shelter", "airport", "social", "radio", "challenge", "delivery", "providus", "i-invest", "search", "team", "site-tracking", "site-rollout", "next-step"];
 
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
@@ -47,10 +47,10 @@ check((await hash()) === "opening", "Home → opening");
 await page.keyboard.press("End");
 await wait(700);
 check((await hash()) === "next-step", "End → next-step (last main scene)");
-await page.keyboard.type("20");
+await page.keyboard.type("21");
 await page.keyboard.press("Enter");
 await wait(900);
-check((await hash()) === "delivery", "20⏎ → delivery");
+check((await hash()) === "delivery", "21⏎ → delivery");
 
 // 2. Full-screen image: open on click, Esc closes, scene unchanged
 for (const id of ["system", "billboard", "campus", "kioskbuild", "edonposters", "gazebo"]) {
