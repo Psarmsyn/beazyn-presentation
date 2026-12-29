@@ -324,6 +324,8 @@ export type TeamMember = {
   photo?: string;
   initials: string;
   tbc?: boolean;
+  /** Bio for the team scene, as supplied by the team member (Dec 2026). */
+  bio?: string;
   /** Photo too soft to show large: large portraits show initials until a sharper photo arrives. */
   photoSoft?: boolean;
 };
@@ -331,6 +333,7 @@ export type TeamMember = {
 export const TEAM: TeamMember[] = [
   {
     name: "Samson Steve Pelemoh",
+    bio: "Samson Pelemoh is a business design entrepreneur, creative strategist, and technology-driven business leader with extensive experience spanning brand strategy, digital transformation, web and mobile application development, UI/UX design, marketing communications, and corporate branding. As the Founder and CEO of Beazyn Agencies, he leads multidisciplinary teams in building innovative digital solutions, developing impactful brands, and helping businesses translate ideas into sustainable growth.",
     title: "Founder & CEO, Beazyn",
     account: "Role TBC",
     highlight: "ProvidusBank identity lead",
@@ -341,6 +344,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Ruth Chiekezie",
+    bio: "Ruth Chiekezie is a Strategy and Operations Professional with experience spanning organisational development, strategic planning, project management, research, and data analysis across diverse sectors. She has led multidisciplinary projects and initiatives focused on strategy execution, organisational effectiveness, and stakeholder engagement, bringing a strong understanding of people, processes, and business operations to drive impactful outcomes.",
     title: "Head of Operations, Beazyn",
     account: "Role TBC",
     highlight: "Timelines, approvals, reporting",
@@ -351,6 +355,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Richard Enuenweisu",
+    bio: "Richard Enuenweisu is a Senior Product Designer and digital creative professional with over 7 years of experience spanning UI/UX design, product strategy, brand identity, and digital innovation across FinTech, EdTech, AI, and SaaS, creating intuitive, user-centred digital experiences that drive business growth and solve real-world problems.",
     title: "AI Product Designer & UX Engineer",
     account: "Role TBC",
     highlight: "AfriCred · +35% onboarding",
@@ -360,7 +365,8 @@ export const TEAM: TeamMember[] = [
     initials: "RE",
   },
   {
-    name: "Adarighofua Samson",
+    name: "Samson Adarighofua",
+    bio: "Samson Adarighofua is a digital growth strategist, SEO specialist, and WordPress developer with over 10 years of experience spanning search engine optimisation, web development, e-commerce solutions, technical SEO, and digital strategy, helping businesses build stronger online visibility and achieve sustainable digital growth.",
     title: "Web Developer & SEO Expert, SJTECH Nigeria",
     account: "Role TBC",
     highlight: "AfriCred · +90% organic traffic",
@@ -372,6 +378,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Michael Oguntimehin",
+    bio: "Michael Oguntimehin is a media and communications professional with over 15 years of experience spanning broadcast media, marketing, brand communications, and media data analysis.",
     title: "Media & Communications Professional (10Mikes)",
     account: "Role TBC",
     highlight: "GTBank · Fidelity Bank",
@@ -381,13 +388,13 @@ export const TEAM: TeamMember[] = [
     initials: "MO",
   },
   {
-    name: "Pelumi",
+    name: "Pelumi Adeoro",
+    bio: "Pelumi Adeoro is a product and growth strategist and the founder of Solid Fiction and Izzy Founder, an AI-powered product studio that helps ambitious businesses build, launch, and scale digital products. Pelumi brings about a decade of experience across brand strategy, product, and digital marketing.",
     title: "Beazyn",
     account: "Role TBC",
     source: "Photo supplied by Beazyn, Dec 2026",
     photo: "/team/pelumi.webp",
-    initials: "P",
-    tbc: true,
+    initials: "PA",
   },
 ];
 
@@ -396,7 +403,7 @@ export const DELIVERY_ROLES: { role: string; owner?: string }[] = [
   { role: "Creative direction", owner: "Samson Steve Pelemoh" },
   { role: "Project management & reporting", owner: "Ruth Chiekezie" },
   { role: "App experience & onboarding UX", owner: "Richard Enuenweisu" },
-  { role: "Search, landing pages & analytics", owner: "Adarighofua Samson" },
+  { role: "Search, landing pages & analytics", owner: "Samson Adarighofua" },
   { role: "Campaign strategy" },
   { role: "Media planning & radio", owner: "Michael Oguntimehin" },
   { role: "Art direction" },
@@ -665,7 +672,7 @@ export const DELIVERY = {
 /** Scene 13, the team. Order: delivery and activation first. */
 export const TEAM_SCENE = {
   headline: "The people who will *deliver* it",
-  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Adarighofua Samson", "Pelumi"],
+  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Samson Adarighofua", "Pelumi Adeoro"],
 };
 
 export const SITE_TRACKING = {

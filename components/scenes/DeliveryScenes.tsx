@@ -162,14 +162,17 @@ export function TeamScene() {
           <BeazynLogo variant="color" height={50} />
           <span className="kicker text-[13px] text-ink/45">{numOf("team")} · The team</span>
         </Rise>
-        <Headline text={TEAM_SCENE.headline} d={0.1} className="display mt-6 text-[72px]" />
-        <div className="my-auto flex justify-between pb-6">
+        <Headline text={TEAM_SCENE.headline} d={0.1} className="display mt-6 text-[64px]" />
+        <div className="mt-auto grid grid-cols-2 gap-x-[72px] gap-y-[40px]">
           {people.map((t, i) => (
-            <Rise key={t.name} d={0.4 + i * 0.12} style={{ width: people.length > 5 ? 256 : 280 }}>
-              <Portrait t={t} />
-              <p className={`mt-6 whitespace-nowrap font-semibold leading-tight ${people.length > 5 ? "text-[22px]" : "text-[24px]"}`}>{t.name}</p>
-              <p className="mt-2 text-[20px] font-medium leading-snug text-bz-magenta">{t.account}</p>
-              {t.highlight && <p className="mt-2 text-[19px] leading-snug text-ink/65">{t.highlight}</p>}
+            <Rise key={t.name} d={0.4 + i * 0.1} className="flex gap-7">
+              <div className="w-[150px] shrink-0">
+                <Portrait t={t} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[24px] font-semibold leading-tight">{t.name}</p>
+                {t.bio && <p className="mt-2 text-[17px] leading-[1.45] text-ink/75">{t.bio}</p>}
+              </div>
             </Rise>
           ))}
         </div>

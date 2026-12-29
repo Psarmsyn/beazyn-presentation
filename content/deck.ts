@@ -446,7 +446,7 @@ export const ALL_SCENES: SceneMeta[] = [
       "Two results from our search work. At Africred, a fintech lender now called Globcred, organic traffic grew 90% in five months, in a crowded Nigerian lending market.",
       "At ProU Education, organic traffic grew 120% in six months.",
       "On paid social, lead-form ads on Facebook, Instagram and LinkedIn brought in over ₦20 million in revenue in a month. Ad, lead form (name, email, WhatsApp), sales follow-up, customer.",
-      "▸ If asked who did the work: it was led by Adarighofua Samson, now on the KeyMobile team, at Mediology Nigeria. Answer plainly.",
+      "▸ If asked who did the work: it was led by Samson Adarighofua, now on the KeyMobile team, at Mediology Nigeria. Answer plainly.",
       "▸ Say “as reported” with the ₦20 million. The charts show only the start and end points we have.",
     ],
   },
