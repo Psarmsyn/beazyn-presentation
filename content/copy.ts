@@ -368,7 +368,7 @@ export const TEAM: TeamMember[] = [
     source: "CV, December 2026",
     photo: "/team/adarighofua-samson.webp",
     initials: "AS",
-    photoSoft: true,
+    photoSoft: false,
   },
   {
     name: "Michael Oguntimehin",
