@@ -675,3 +675,64 @@ export const CASE_IINVEST = {
     { src: "/work/i-invest/tbills.webp", alt: "Treasury bills on i-invest, from ₦10,000" },
   ],
 };
+
+// ---------------------------------------------------------------- Follow-up 15: search and paid social (team credential)
+// Source: "samson-2-projects-keystone.pptx" (Beazyn, Dec 2026). SEO figures marked there as verified;
+// the paid-social revenue as reported by Adarighofua Samson. Work done at Mediology Nigeria, not by Beazyn.
+// Only start and end points are known, so the charts show those two points and nothing in between.
+export type SearchCase = {
+  client: string;
+  aka?: string;
+  sector: string;
+  years: string;
+  role: string;
+  stat: string;
+  statCaption: string;
+  months: number;
+  end: number; // organic traffic at the last month, indexed to month 1 = 100
+  strategy: string[];
+};
+
+export const CASE_SEARCH = {
+  kicker: "Past work · Search and paid social",
+  headline: "When they *search*, they find us",
+  lead: "A billboard makes people curious. Then they search. Results from our search lead:",
+  credit: "Adarighofua Samson · Lead SEO · at Mediology Nigeria",
+  chartNote: "Organic traffic, indexed (month 1 = 100)",
+  cases: [
+    {
+      client: "Africred",
+      aka: "now Globcred",
+      sector: "Fintech",
+      years: "2023–2025",
+      role: "Lead SEO",
+      stat: "+90%",
+      statCaption: "organic traffic in 5 months",
+      months: 5,
+      end: 190,
+      strategy: ["Technical audit and fixes", "Keyword and content strategy", "On-page optimisation", "Internal links and authority"],
+    },
+    {
+      client: "ProU Education",
+      sector: "Education",
+      years: "2023–2024",
+      role: "Lead SEO",
+      stat: "+120%",
+      statCaption: "organic traffic in 6 months",
+      months: 6,
+      end: 220,
+      strategy: ["Technical and content SEO", "Search-intent pages", "Content planning", "Tracking and reporting"],
+    },
+  ] satisfies SearchCase[],
+  paid: {
+    label: "Paid social",
+    stat: "₦20m+",
+    caption: "revenue in a month from lead-form ads, as reported",
+    funnel: [
+      { step: "Ad", detail: "Facebook · Instagram · LinkedIn" },
+      { step: "Lead form", detail: "Name, email, WhatsApp" },
+      { step: "Sales follow-up" },
+      { step: "Customer" },
+    ],
+  },
+};

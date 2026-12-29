@@ -41,7 +41,7 @@ export function SceneMenu({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            {GROUPS.map(({ group, title, note }) => (
+            {GROUPS.filter(({ group }) => SCENES.some((x) => x.group === group)).map(({ group, title, note }) => (
               <div key={group} className="flex min-w-0 flex-1 flex-col">
                 <div className="mb-6 flex items-baseline justify-between border-b border-white/10 pb-4">
                   <h2 className="kicker text-cyan">{title}</h2>

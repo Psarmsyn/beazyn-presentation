@@ -3,17 +3,17 @@
  * On-screen copy (Layer A) lives in content/copy.ts. Presentation code lives in components/.
  *
  * Groups:
- *  - main:       the follow-up meeting, ~16 minutes (01–18): two scenes from the first pitch,
- *                the outdoor samples, past work and two case studies, team, tracking, rollout and next step
- *  - supporting: the rest of the first pitch, for Q&A (B1–B16)
- *  - appendix:   reference pages reached from the menu
+ *  - main:       the follow-up meeting, ~17 minutes (01–19): two scenes from the first pitch,
+ *                the outdoor samples, past work, three case studies, team, tracking, rollout and next step
+ *  - supporting / appendix: the rest of the first pitch. Kept in ALL_SCENES so they can be restored,
+ *                but left out of this follow-up deck (SCENES holds only "main") so the meeting stays short.
  */
 
 export type SceneGroup = "main" | "supporting" | "appendix";
 
 export type SceneMeta = {
   id: string; // stable slug, used in the URL hash
-  num: string; // "01" … "18", "B1" …, or "A1" …
+  num: string; // "01" … "19", "B1" …, or "A1" …
   group: SceneGroup;
   kicker: string;
   headline: string;
@@ -26,7 +26,7 @@ export type SceneMeta = {
   notes: string[];
 };
 
-export const SCENES: SceneMeta[] = [
+export const ALL_SCENES: SceneMeta[] = [
   {
     id: "opening",
     num: "01",
@@ -205,7 +205,7 @@ export const SCENES: SceneMeta[] = [
     notes: [
       "▸ Lead with the physical work, because that is what the Bank is now asking for.",
       "▸ Point to the large tiles: the This Is Lagos gantry, the ipNX and MTN street kiosks, the event arena build and the Rapid Response Squad fleet livery. Where a tile says “with Formats Nigeria”, say so.",
-      "▸ Then the small row: ProvidusBank, Qube Microfinance Bank and Purplepay, for banking and digital. Click any tile to open the case.",
+      "▸ Then the small row: ProvidusBank, i-invest, Qube Microfinance Bank and Purplepay, for banking and digital. The next three scenes go deeper.",
     ],
   },
   {
@@ -247,8 +247,27 @@ export const SCENES: SceneMeta[] = [
     ],
   },
   {
-    id: "team",
+    id: "search",
     num: "15",
+    group: "main",
+    kicker: "Past work · Search and paid social",
+    headline: "When they search, they find us",
+    purpose: "Show that the team can turn curiosity into searches, leads and revenue, with figures.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "Two results cards with their charts, then the paid-social funnel.",
+    notes: [
+      "Outdoor makes people curious, and curious people search. This is the part of the work that makes sure KeyMobile is what they find.",
+      "Two results from our search lead, Adarighofua Samson. At Africred, a fintech lender now called Globcred, organic traffic grew 90% in five months, in a crowded Nigerian lending market.",
+      "At ProU Education, organic traffic grew 120% in six months.",
+      "On paid social, lead-form ads on Facebook, Instagram and LinkedIn brought in over ₦20 million in revenue in a month. Ad, lead form, sales follow-up, customer.",
+      "▸ This was done at Mediology Nigeria, before Adarighofua joined us. Say so, and do not present it as Beazyn’s own client work.",
+      "▸ Say “as reported” with the ₦20 million. The charts show only the start and end points we have.",
+    ],
+  },
+  {
+    id: "team",
+    num: "16",
     group: "main",
     kicker: "The team",
     headline: "The people who will deliver it",
@@ -263,7 +282,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "site-tracking",
-    num: "16",
+    num: "17",
     group: "main",
     kicker: "Measurement",
     headline: "Every site gets its own download link",
@@ -275,7 +294,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "site-rollout",
-    num: "17",
+    num: "18",
     group: "main",
     kicker: "Rollout",
     headline: "Go live after the elections",
@@ -291,7 +310,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "next-step",
-    num: "18",
+    num: "19",
     group: "main",
     kicker: "Next step",
     headline: "Start with one campus, one billboard and one market",
@@ -755,6 +774,8 @@ export const SCENES: SceneMeta[] = [
   },
 ];
 
+/** This follow-up deck: the main scenes only. */
+export const SCENES: SceneMeta[] = ALL_SCENES.filter((s) => s.group === "main");
 export const MAIN = SCENES.filter((s) => s.group === "main");
 export const MAIN_SECONDS = MAIN.reduce((t, s) => t + s.seconds, 0);
 /** The printed number of a scene, so components never hard-code it. */

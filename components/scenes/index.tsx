@@ -19,7 +19,7 @@ import { CommercialScene, KeyToMoreScene, ProductQuestionsScene } from "./Suppor
 import * as Ax from "./AppendixScenes";
 import { NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
 import { DeliveryScene, TeamScene } from "./DeliveryScenes";
-import { IInvestScene, ProvidusScene } from "./CaseScenes";
+import { IInvestScene, ProvidusScene, SearchScene } from "./CaseScenes";
 
 /** Scene id (content/deck.ts) → component. */
 export const SCENE_COMPONENTS: Record<string, ComponentType> = {
@@ -31,6 +31,7 @@ export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   delivery: DeliveryScene,
   providus: ProvidusScene,
   "i-invest": IInvestScene,
+  search: SearchScene,
   team: TeamScene,
   "site-tracking": SiteTrackingScene,
   "site-rollout": SiteRolloutScene,

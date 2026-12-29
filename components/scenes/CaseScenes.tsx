@@ -1,12 +1,12 @@
 "use client";
 /**
- * Follow-up scenes 13 (ProvidusBank) and 14 (i-invest): full case studies after the past-work grid.
- * All words come from CASE_PROVIDUS and CASE_IINVEST in content/copy.ts.
+ * Follow-up scenes 13 (ProvidusBank), 14 (i-invest) and 15 (search and paid social): case studies after
+ * the past-work grid. All words come from CASE_PROVIDUS, CASE_IINVEST and CASE_SEARCH in content/copy.ts.
  */
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise } from "@/components/ui";
-import { CASE_IINVEST, CASE_PROVIDUS } from "@/content/copy";
+import { CASE_IINVEST, CASE_PROVIDUS, CASE_SEARCH, type SearchCase } from "@/content/copy";
 import { numOf } from "@/content/deck";
 import { SampleImage } from "./FollowUpScenes";
 
@@ -198,6 +198,117 @@ export function IInvestScene() {
             </div>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- 15 search and paid social
+
+const CHART_H = 170; // bar height for the tallest value on the scene, so both cards share one scale
+const CHART_MAX = Math.max(...CASE_SEARCH.cases.map((c) => c.end));
+
+/** Two bars only: month 1 (= 100) and the last month. We have no figures in between, so none are drawn. */
+function IndexBars({ c, d }: { c: SearchCase; d: number }) {
+  const bars = [
+    { label: "Month 1", value: 100, tone: "bg-white/20", text: "text-white/70" },
+    { label: `Month ${c.months}`, value: c.end, tone: "bg-gradient-to-t from-cyan/60 to-cyan", text: "text-cyan" },
+  ];
+  return (
+    <div className="flex items-end gap-5" style={{ height: CHART_H + 60 }} role="img" aria-label={`Organic traffic indexed: month 1 = 100, month ${c.months} = ${c.end}`}>
+      {bars.map((b, i) => (
+        <div key={b.label} className="flex w-[84px] flex-col items-center">
+          <motion.p
+            className={`mb-2 text-[22px] font-semibold tabular-nums ${b.text}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: d + 0.5 + i * 0.35 }}
+          >
+            {b.value}
+          </motion.p>
+          <motion.div
+            className={`w-full origin-bottom rounded-t-[10px] ${b.tone}`}
+            style={{ height: (b.value / CHART_MAX) * CHART_H }}
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 1.1, delay: d + i * 0.35, ease: EASE }}
+          />
+          <p className="mt-3 text-[16px] text-white/55">{b.label}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SearchCard({ c, d }: { c: SearchCase; d: number }) {
+  return (
+    <Rise d={d} className="flex flex-1 flex-col rounded-[26px] border border-white/10 bg-white/[0.04] px-10 py-8">
+      <div className="flex items-baseline gap-3">
+        <p className="text-[32px] font-semibold text-white">{c.client}</p>
+        {c.aka && <p className="text-[22px] text-white/50">{c.aka}</p>}
+      </div>
+      <p className="mt-1 text-[17px] uppercase tracking-[0.14em] text-white/45">
+        {c.sector} · {c.years} · {c.role}
+      </p>
+      <div className="mt-auto flex items-end justify-between gap-6">
+        <div className="pb-[28px]">
+          <p className="display text-[120px] leading-[0.85] text-cyan">{c.stat}</p>
+          <p className="mt-4 text-[24px] text-white/85">{c.statCaption}</p>
+        </div>
+        <IndexBars c={c} d={d + 0.4} />
+      </div>
+      <p className="mt-6 border-t border-white/10 pt-5 text-[19px] text-white/65">
+        <span className="font-semibold text-white/85">How: </span>
+        {c.strategy.join(" · ")}
+      </p>
+    </Rise>
+  );
+}
+
+export function SearchScene() {
+  const c = CASE_SEARCH;
+  return (
+    <div className="absolute inset-0 bg-ink bg-[radial-gradient(ellipse_at_20%_110%,#0b3a4a_0%,#071a2c_40%,#050a1c_75%)]">
+      <div className="absolute bottom-[96px] left-[120px] right-[120px] top-[96px] flex flex-col">
+        <div className="flex items-start justify-between gap-12">
+          <div>
+            <Kicker num={numOf("search")}>{c.kicker}</Kicker>
+            <Headline text={c.headline} d={0.1} className="display mt-6 text-[84px] text-white" />
+            <Rise d={0.4} className="mt-4 text-[24px] leading-snug text-white/70">
+              {c.lead}
+            </Rise>
+          </div>
+          <Rise d={0.5} className="mt-[54px] shrink-0 rounded-full border border-white/15 px-5 py-[9px] text-[17px] text-white/70">
+            {c.credit}
+          </Rise>
+        </div>
+
+        <div className="mt-8 flex flex-1 gap-8">
+          {c.cases.map((k, i) => (
+            <SearchCard key={k.client} c={k} d={0.6 + i * 0.25} />
+          ))}
+        </div>
+        <p className="mt-2 text-right text-[15px] text-white/40">{c.chartNote}</p>
+
+        {/* Paid social: the figure, then the funnel that produced it */}
+        <Rise d={1.5} className="mt-3 flex items-center gap-8 rounded-[22px] border border-gold/25 bg-gold/[0.06] px-10 py-5">
+          <div className="flex shrink-0 items-baseline gap-5">
+            <p className="text-[15px] font-semibold uppercase tracking-[0.18em] text-gold/80">{c.paid.label}</p>
+            <p className="display text-[64px] leading-none text-gold">{c.paid.stat}</p>
+          </div>
+          <p className="max-w-[260px] text-[18px] leading-snug text-white/75">{c.paid.caption}</p>
+          <ol className="ml-auto flex items-center gap-4">
+            {c.paid.funnel.map((f, i) => (
+              <li key={f.step} className="flex items-center gap-4">
+                {i > 0 && <Icon name="arrow" size={22} className="shrink-0 text-gold/70" />}
+                <div>
+                  <p className="whitespace-nowrap text-[21px] font-semibold text-white">{f.step}</p>
+                  {f.detail && <p className="whitespace-nowrap text-[15px] text-white/55">{f.detail}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Rise>
       </div>
     </div>
   );
