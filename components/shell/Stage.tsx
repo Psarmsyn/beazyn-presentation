@@ -4,6 +4,16 @@ import { useEffect, useState } from "react";
 export const STAGE_W = 1920;
 export const STAGE_H = 1080;
 
+/**
+ * Copyright strip size in screen pixels. Phones (touch screens) get a line 20% smaller than desktop;
+ * narrow screens get a taller strip so the line can wrap.
+ */
+export function footerMetrics(w: number, touch: boolean) {
+  const font = touch ? (w < 640 ? 8 : 8.4) : w < 640 ? 10 : 10.5;
+  const h = w < 640 ? (touch ? 36 : 44) : touch ? 18 : 22;
+  return { font, h };
+}
+
 export type StageTone = "dark" | "paper" | "cyan";
 
 const TONE: Record<StageTone, { bg: string; text: string }> = {
@@ -22,18 +32,19 @@ const TONE: Record<StageTone, { bg: string; text: string }> = {
  * line can wrap.
  */
 export function Stage({ children, footer, tone = "dark" }: { children: React.ReactNode; footer?: React.ReactNode; tone?: StageTone }) {
-  const [size, setSize] = useState({ scale: 1, footerH: 22 });
+  const [size, setSize] = useState({ scale: 1, footerH: 22, font: 10.5 });
   const hasFooter = !!footer;
   useEffect(() => {
     const fit = () => {
-      const footerH = hasFooter ? (window.innerWidth < 640 ? 44 : 22) : 0;
-      setSize({ footerH, scale: Math.min(window.innerWidth / STAGE_W, (window.innerHeight - footerH) / STAGE_H) });
+      const m = footerMetrics(window.innerWidth, window.matchMedia("(pointer: coarse)").matches);
+      const footerH = hasFooter ? m.h : 0;
+      setSize({ footerH, font: m.font, scale: Math.min(window.innerWidth / STAGE_W, (window.innerHeight - footerH) / STAGE_H) });
     };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, [hasFooter]);
-  const { scale, footerH } = size;
+  const { scale, footerH, font } = size;
   const t = TONE[tone];
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden bg-ink">
@@ -48,7 +59,7 @@ export function Stage({ children, footer, tone = "dark" }: { children: React.Rea
       {footer && (
         <div
           className="flex shrink-0 items-center justify-center px-3 text-center leading-[1.3] transition-colors duration-500"
-          style={{ width: STAGE_W * scale, height: footerH, background: t.bg, color: t.text, fontSize: footerH > 22 ? 10 : 10.5 }}
+          style={{ width: STAGE_W * scale, height: footerH, background: t.bg, color: t.text, fontSize: font }}
         >
           <span data-copyright>{footer}</span>
         </div>

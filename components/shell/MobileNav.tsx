@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { SCENES } from "@/content/deck";
-import { STAGE_H, STAGE_W } from "./Stage";
+import { STAGE_H, STAGE_W, footerMetrics } from "./Stage";
 
-/** Must match the copyright strip height in Stage.tsx. */
-const footerH = (w: number) => (w < 640 ? 44 : 22);
+const footerH = (w: number) => footerMetrics(w, true).h;
 
 type Layout = { mode: "bottom" | "sides" | "overlay"; side: number; bottom: number };
 
