@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { SCENES, MAIN_SECONDS, type SceneGroup } from "@/content/deck";
 
 const GROUPS: { group: SceneGroup; title: string; note: string }[] = [
-  { group: "main", title: "The pitch", note: `≈ ${Math.round(MAIN_SECONDS / 60)} minutes` },
-  { group: "supporting", title: "Supporting · Q&A", note: "15–17" },
+  { group: "main", title: "Follow-up · outdoor samples", note: `≈ ${Math.round(MAIN_SECONDS / 60)} minutes` },
+  { group: "supporting", title: "First pitch · Q&A", note: "B1–B16" },
   { group: "appendix", title: "Appendix", note: "Reference pages" },
 ];
 

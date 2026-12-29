@@ -2,13 +2,14 @@
 import { motion } from "motion/react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { MEASUREMENT } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 export function MeasurementScene() {
   return (
     <div className="absolute inset-0 bg-ink">
       <div className="absolute inset-0" style={{ background: "radial-gradient(1100px 600px at 30% 0%, rgb(47 111 224 / .22), transparent 70%)" }} />
       <SceneFrame>
-        <Kicker num="13">Measurement & customer experience</Kicker>
+        <Kicker num={numOf("measurement")}>Measurement & customer experience</Kicker>
         <Headline text={"We don’t just measure attention.\nWe measure *adoption.*"} d={0.1} className="display mt-6 text-[68px] text-white" />
 
         <div className="mt-12 flex gap-10">

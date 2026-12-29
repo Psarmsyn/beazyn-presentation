@@ -4,6 +4,7 @@ import { useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { EXPERIENTIAL } from "@/content/copy";
 import { KitArt } from "./KitArt";
+import { numOf } from "@/content/deck";
 
 export function ExperientialScene() {
   const [open, setOpen] = useState<number | null>(null);
@@ -14,7 +15,7 @@ export function ExperientialScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="10">Experiential · {EXPERIENTIAL.title}</Kicker>
+            <Kicker num={numOf("experiential")}>Experiential · {EXPERIENTIAL.title}</Kicker>
             <Headline text="Bring KeyMobile closer to the *people.*" d={0.1} className="display mt-6 whitespace-nowrap text-[64px] text-white" />
           </div>
           <Rise d={0.6} className="mb-2 flex w-[560px] items-center gap-3 rounded-[16px] border border-coral/50 bg-coral/10 px-5 py-3 text-[16px] font-semibold leading-snug text-coral">

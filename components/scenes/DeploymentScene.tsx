@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame, StatusTag } from "@/components/ui";
 import { DEPLOYMENT } from "@/content/copy";
 import NG from "@/content/nigeria.json";
+import { numOf } from "@/content/deck";
 
 function Donut() {
   const R = 190;
@@ -53,7 +54,7 @@ export function DeploymentScene() {
     <div className="absolute inset-0 bg-ink">
       <div className="absolute inset-0" style={{ background: "radial-gradient(900px 700px at 25% 60%, rgb(31 63 148 / .35), transparent 70%)" }} />
       <SceneFrame>
-        <Kicker num="11">Resource & channel deployment</Kicker>
+        <Kicker num={numOf("deployment")}>Resource & channel deployment</Kicker>
         <Headline text={"The right channels. The right people.\nThe right *places.*"} d={0.1} className="display mt-6 text-[68px] text-white" />
 
         <div className="mt-12 flex gap-14">

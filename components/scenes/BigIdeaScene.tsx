@@ -5,6 +5,7 @@ import { Key3D } from "@/components/key/Key3D";
 import { EASE, Headline, Kicker, Rise } from "@/components/ui";
 import { BIG_IDEA, LINE } from "@/content/copy";
 import { Atmosphere, KeyholeMoments } from "./OpeningScene";
+import { numOf } from "@/content/deck";
 
 /** The unveiling: the key alone, then the keyhole opens on what it unlocks, then the platform lands. */
 export function BigIdeaScene() {
@@ -55,7 +56,7 @@ export function BigIdeaScene() {
 
           {/* Left: the platform */}
           <div className="absolute left-[120px] top-[96px] w-[1080px]">
-            <Kicker num="05">The big idea</Kicker>
+            <Kicker num={numOf("big-idea")}>The big idea</Kicker>
             <Headline text={"The key to\nevery *moment*\nthat matters."} d={0.2} stagger={0.07} className="display mt-7 text-[118px] text-white" />
             <Rise d={1.1} className="mt-7 text-[32px] font-semibold text-cyan">
               {LINE}

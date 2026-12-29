@@ -4,6 +4,7 @@ import { useState } from "react";
 import { EASE, Headline, Icon, KeyMark, KeyMobileLogo, Kicker, Phone, Rise, SceneFrame } from "@/components/ui";
 import { APP, EXECUTIONS, IMG } from "@/content/copy";
 import { quadTransform } from "@/lib/quad";
+import { numOf } from "@/content/deck";
 
 const TABS = ["Social", "Outdoor", "Radio & direct"] as const;
 type Tab = (typeof TABS)[number];
@@ -335,7 +336,7 @@ export function ExecutionsScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="08">Campaign executions</Kicker>
+            <Kicker num={numOf("executions")}>Campaign executions</Kicker>
             <Headline text="One campaign. Many *conversations.*" d={0.1} className="display mt-6 text-[70px] text-white" />
           </div>
           <Rise d={0.4} className="mb-2 flex gap-2 rounded-full border border-white/12 bg-white/[.04] p-[6px]">

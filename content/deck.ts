@@ -3,8 +3,9 @@
  * On-screen copy (Layer A) lives in content/copy.ts. Presentation code lives in components/.
  *
  * Groups:
- *  - main:       the ~15-minute live pitch (01–14, then 18 to close)
- *  - supporting: for Q&A and discussion (15–17)
+ *  - main:       the follow-up meeting, ~15 minutes (01–16): two scenes from the first pitch,
+ *                the outdoor samples, past work, team, tracking, rollout and next step
+ *  - supporting: the rest of the first pitch, for Q&A (B1–B16)
  *  - appendix:   reference pages reached from the menu
  */
 
@@ -12,7 +13,7 @@ export type SceneGroup = "main" | "supporting" | "appendix";
 
 export type SceneMeta = {
   id: string; // stable slug, used in the URL hash
-  num: string; // "01" … "18", or "A1" …
+  num: string; // "01" … "16", "B1" …, or "A1" …
   group: SceneGroup;
   kicker: string;
   headline: string;
@@ -37,6 +38,7 @@ export const SCENES: SceneMeta[] = [
     range: "30–40 s",
     transition: "Key materialises from its cubes; the keyhole opens on four human moments; title reveals line by line.",
     notes: [
+      "▸ Follow-up meeting: scenes 01 and 02 are from our first presentation, unchanged. Open the same way, then move to the samples.",
       "▸ Let the key assemble and the first moment appear before speaking (about 4 seconds).",
       "Good morning, everyone.",
       "At Beazyn, we approached this assignment by asking ourselves one important question.",
@@ -65,10 +67,206 @@ export const SCENES: SceneMeta[] = [
       "We are therefore not proposing a campaign that stops at downloads. We are proposing a campaign that takes responsibility for the journey beyond the download.",
     ],
   },
+  // ---------------- Follow-up: outdoor and activation samples ----------------
   {
-    id: "insight",
+    id: "system",
     num: "03",
     group: "main",
+    kicker: "Outdoor samples · the system",
+    headline: "Every site starts with a moment",
+    purpose: "Show that every outdoor site follows the Key Moment system from the first pitch.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "Table rows reveal in sequence beside the billboard close-up. Click the image for full screen.",
+    notes: [
+      "This is the Key Moment system from our presentation: the moment, the need, the key, the resolution. The headlines for the wrap, the billboard and the airport are the ones you saw on the day.",
+    ],
+  },
+  {
+    id: "billboard",
+    num: "04",
+    group: "main",
+    kicker: "Outdoor samples · building wrap",
+    headline: "A keyhole the size of a building",
+    purpose: "Fame: the landmark site.",
+    seconds: 55,
+    range: "45–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "The keyhole comes straight from our presentation. On a building it becomes a landmark. The building shown is for illustration. We would confirm the actual site with the media owner.",
+    ],
+  },
+  {
+    id: "special",
+    num: "05",
+    group: "main",
+    kicker: "Outdoor samples · special build",
+    headline: "A billboard with the app standing on it",
+    purpose: "Relevance, and a build people photograph.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "The phone needs structural and signage approval before we quote. If budget is tight, the same artwork runs flat on ordinary boards and only one site gets the 3D phone.",
+    ],
+  },
+  {
+    id: "campus",
+    num: "06",
+    group: "main",
+    kicker: "Outdoor samples · campus",
+    headline: "The phone that charges your phone",
+    purpose: "The centrepiece: a useful structure that stays all semester.",
+    seconds: 70,
+    range: "60–80 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "This is the centrepiece. Most campus activations last a day and leave nothing behind. This gives students something they need, in the bank’s colours, every day of the semester.",
+    ],
+  },
+  {
+    id: "campusflow",
+    num: "07",
+    group: "main",
+    kicker: "Outdoor samples · campus counter",
+    headline: "From a charge to an active customer",
+    purpose: "How a charge becomes a first transaction.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "A download nobody opens is worth little, so the counter is staffed to take students all the way to a first transaction. The PIN and OTP rule is the one from our presentation.",
+    ],
+  },
+  {
+    id: "shelter",
+    num: "08",
+    group: "main",
+    kicker: "Outdoor samples · bus shelter",
+    headline: "The bus shelter that uses the wait",
+    purpose: "Download at the moment people stand still.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: ["Commuters are the salary earners and young professionals in the brief. The wait is the media we are buying."],
+  },
+  {
+    id: "airport",
+    num: "09",
+    group: "main",
+    kicker: "Outdoor samples · airport",
+    headline: "The walk to the gate",
+    purpose: "Sell the travel services.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "Frequent travellers are named in the brief. This site shifts KeyMobile from a banking app to a lifestyle app. It needs airport authority approval.",
+    ],
+  },
+  {
+    id: "market",
+    num: "10",
+    group: "main",
+    kicker: "Outdoor samples · market",
+    headline: "Shade that carries the brand",
+    purpose: "Trust and sign-up, with security shown as help.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "The brief asks for security as protection, not friction. For a trader, protection means knowing the money has really arrived. Umbrellas also stay in use long after a poster comes down.",
+    ],
+  },
+  {
+    id: "danfo",
+    num: "11",
+    group: "main",
+    kicker: "Outdoor samples · danfo",
+    headline: "The back of the bus, where Lagos reads",
+    purpose: "The low-cost daily reminder that scales.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "One slow reveal of the image. Click it for full screen.",
+    notes: [
+      "This is the low-cost end of the plan and it can scale quickly. We would agree terms with the transport unions and owners, and get state permits for vehicle branding.",
+    ],
+  },
+  {
+    id: "delivery",
+    num: "12",
+    group: "main",
+    kicker: "Past work",
+    headline: "We have built for the street before",
+    purpose: "Prove Beazyn can deliver physical work, then banking and digital.",
+    seconds: 60,
+    range: "50–70 s",
+    transition: "Large tiles for physical work, a small row for banking and digital. Click a project for the case.",
+    notes: [
+      "▸ Lead with the physical work, because that is what the Bank is now asking for.",
+      "▸ Point to the large tiles: the This Is Lagos gantry, the ipNX and MTN street kiosks, the event arena build and the Rapid Response Squad fleet livery. Where a tile says “with Formats Nigeria”, say so.",
+      "▸ Then the small row: ProvidusBank, Qube Microfinance Bank and Purplepay, for banking and digital. Click any tile to open the case.",
+    ],
+  },
+  {
+    id: "team",
+    num: "13",
+    group: "main",
+    kicker: "The team",
+    headline: "The people who will deliver it",
+    purpose: "Who delivers, with delivery and activation first.",
+    seconds: 55,
+    range: "45–60 s",
+    transition: "Five portraits reveal left to right.",
+    notes: [
+      "▸ Introduce each person by their role on the account, left to right: Samson, Ruth, Michael, Richard and Adarighofua.",
+      "▸ Use only the credential on screen for each person.",
+    ],
+  },
+  {
+    id: "site-tracking",
+    num: "14",
+    group: "main",
+    kicker: "Measurement",
+    headline: "Every site gets its own download link",
+    purpose: "Show how the Bank will see which sites bring active customers.",
+    seconds: 50,
+    range: "40–60 s",
+    transition: "Table rows reveal in sequence.",
+    notes: ["Our principle from the presentation still holds: optimise for active users, not cheap downloads."],
+  },
+  {
+    id: "site-rollout",
+    num: "15",
+    group: "main",
+    kicker: "Rollout",
+    headline: "Go live after the elections",
+    purpose: "Timing around the elections, and the approvals we plan for.",
+    seconds: 55,
+    range: "45–60 s",
+    transition: "Three phases reveal left to right; approvals follow.",
+    notes: [
+      "Presidential and National Assembly elections are on 16 January, governorship and state assembly on 6 February.",
+      "We mentioned raffles in the first presentation. We have since removed them because of the CBN circular.",
+      "Free charging is open to everyone and does not depend on chance, but the Bank’s compliance team should still clear it.",
+    ],
+  },
+  {
+    id: "next-step",
+    num: "16",
+    group: "main",
+    kicker: "Next step",
+    headline: "Start with one campus, one billboard and one market",
+    purpose: "Ask for the decision: the three pilot sites.",
+    seconds: 40,
+    range: "30–45 s",
+    transition: "Headline, then what we need from the Bank.",
+    notes: ["The decision we are asking for today is the three pilot sites."],
+  },
+  {
+    id: "insight",
+    num: "B1",
+    group: "supporting",
     kicker: "The human truth",
     headline: "Every important moment has a money moment behind it.",
     purpose: "Introduce the emotional foundation: services connected to the moments people care about.",
@@ -88,8 +286,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "audience",
-    num: "04",
-    group: "main",
+    num: "B2",
+    group: "supporting",
     kicker: "The people we want to reach",
     headline: "Different people. Different needs. One financial companion.",
     purpose: "Show the campaign is built on distinct motivations, and that new and existing customers are treated differently.",
@@ -108,8 +306,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "big-idea",
-    num: "05",
-    group: "main",
+    num: "B3",
+    group: "supporting",
     kicker: "The big idea",
     headline: "The key to every moment that matters.",
     purpose: "The most important scene: the platform, the emotional promise and why it belongs to KeyMobile.",
@@ -129,8 +327,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "campaign-world",
-    num: "06",
-    group: "main",
+    num: "B4",
+    group: "supporting",
     kicker: "The Key Moment",
     headline: "One idea. Multiple ways to make it matter.",
     purpose: "Show the idea is a repeatable creative system, not a one-off advertisement.",
@@ -150,8 +348,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "hero-film",
-    num: "07",
-    group: "main",
+    num: "B5",
+    group: "supporting",
     kicker: "30-second hero film",
     headline: "The moments that matter.",
     purpose: "Bring the campaign to life through the emotional 30-second TV and digital film.",
@@ -169,8 +367,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "executions",
-    num: "08",
-    group: "main",
+    num: "B6",
+    group: "supporting",
     kicker: "Campaign executions",
     headline: "One campaign. Many conversations.",
     purpose: "Show the idea translates into a complete advertising ecosystem.",
@@ -188,8 +386,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "growth",
-    num: "09",
-    group: "main",
+    num: "B7",
+    group: "supporting",
     kicker: "Digital growth engine",
     headline: "From discovery to daily habit.",
     purpose: "Show how creative awareness turns into adoption and sustained use.",
@@ -206,8 +404,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "experiential",
-    num: "10",
-    group: "main",
+    num: "B8",
+    group: "supporting",
     kicker: "Experiential marketing",
     headline: "Bring KeyMobile closer to the people.",
     purpose: "Show Beazyn delivers physical engagement, not just digital. A major differentiator.",
@@ -227,8 +425,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "deployment",
-    num: "11",
-    group: "main",
+    num: "B9",
+    group: "supporting",
     kicker: "Resource & channel deployment",
     headline: "The right channels. The right people. The right places.",
     purpose: "Show how resources would be allocated, using the team's initial split, clearly qualified.",
@@ -246,8 +444,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "rollout",
-    num: "12",
-    group: "main",
+    num: "B10",
+    group: "supporting",
     kicker: "12-week roadmap",
     headline: "From product readiness to everyday usage.",
     purpose: "Show a practical, phased implementation plan.",
@@ -267,8 +465,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "measurement",
-    num: "13",
-    group: "main",
+    num: "B11",
+    group: "supporting",
     kicker: "Measurement & customer experience",
     headline: "We don't just measure attention. We measure adoption.",
     purpose: "Show we understand measurable business outcomes.",
@@ -287,8 +485,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "agency",
-    num: "14",
-    group: "main",
+    num: "B12",
+    group: "supporting",
     kicker: "Why Beazyn",
     headline: "Strategy. Creativity. Technology. Execution.",
     purpose: "Establish Beazyn as the right partner, with genuine work and a defined team.",
@@ -314,8 +512,8 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "closing",
-    num: "18",
-    group: "main",
+    num: "B13",
+    group: "supporting",
     kicker: "Closing",
     headline: "The key to every moment that matters.",
     purpose: "End with an emotional, memorable return to the central idea.",
@@ -327,12 +525,12 @@ export const SCENES: SceneMeta[] = [
       "It can become a trusted financial companion for the moments that matter.",
       "And at Beazyn, we would love to partner with Keystone Bank to bring that vision to life.",
       "Thank you.",
-      "▸ Leave this frame up for Q&A. Product questions (15), The Key to More (16) and the commercial framework (17) follow, plus the appendix in the menu (M).",
+      "▸ From the first pitch. Product questions (B14), The Key to More (B15) and the commercial framework (B16) follow, plus the appendix in the menu (M).",
     ],
   },
   {
     id: "questions",
-    num: "15",
+    num: "B14",
     group: "supporting",
     kicker: "Product questions",
     headline: "Before we scale, we need to understand the experience.",
@@ -348,7 +546,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "key-to-more",
-    num: "16",
+    num: "B15",
     group: "supporting",
     kicker: "Sustained engagement",
     headline: "The Key to More.",
@@ -365,7 +563,7 @@ export const SCENES: SceneMeta[] = [
   },
   {
     id: "commercial",
-    num: "17",
+    num: "B16",
     group: "supporting",
     kicker: "Commercial framework",
     headline: "Transparent investment. Measurable delivery.",
@@ -521,4 +719,6 @@ export const SCENES: SceneMeta[] = [
 
 export const MAIN = SCENES.filter((s) => s.group === "main");
 export const MAIN_SECONDS = MAIN.reduce((t, s) => t + s.seconds, 0);
+/** The printed number of a scene, so components never hard-code it. */
+export const numOf = (id: string) => SCENES.find((s) => s.id === id)?.num ?? "";
 export const indexOfId = (id: string) => SCENES.findIndex((s) => s.id === id);

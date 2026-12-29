@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { ROLLOUT } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 const COLORS = ["#1c2b5e", "#1f3f94", "#2f6fe0", "#5ec4dc"];
 
@@ -17,7 +18,7 @@ export function RolloutScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="12">12-week campaign roadmap</Kicker>
+            <Kicker num={numOf("rollout")}>12-week campaign roadmap</Kicker>
             <Headline text={"From product readiness\nto everyday *usage.*"} d={0.1} className="display mt-6 text-[72px] text-white" />
           </div>
           <Rise d={0.6} className="mb-2 flex w-[640px] items-start gap-4 rounded-[18px] border border-coral/40 bg-coral/[.08] px-6 py-4">

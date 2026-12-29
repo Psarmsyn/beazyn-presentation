@@ -1,6 +1,8 @@
 # KeyMobile × Beazyn: pitch experience
 
-Interactive pitch for Keystone Bank's KeyMobile campaign. It has 15 main scenes (≈15 min), 3 supporting scenes and 12 appendix pages, on a 1920×1080 stage that scales to any screen.
+Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
+
+This `samples` branch is the follow-up meeting: 16 main scenes (≈15 min). Scenes 01–02 are from the first pitch, 03–11 show the outdoor and activation samples, then past work (12), the team (13), site tracking (14), rollout (15) and the next step (16). The rest of the first pitch is kept as supporting scenes B1–B16, plus 12 appendix pages. `main` holds the first pitch.
 
 ## Run on the pitch laptop (offline)
 
@@ -22,7 +24,7 @@ Every asset (fonts, photos, app screens, logos) is local. No internet is needed 
 | → / Space / PgDn | Next scene |
 | ← / PgUp | Previous scene |
 | Home / End | First / last main scene |
-| number + Enter | Jump to a scene (e.g. `13` Enter) |
+| number + Enter | Jump to a main scene (e.g. `12` Enter) |
 | M | Scene menu (pitch, supporting, appendix) |
 | N | Notes panel (audience window, so use with care) |
 | P | Open presenter view |
@@ -39,13 +41,27 @@ All words live in `content/`, not in the components:
 - `content/copy.ts`: on-screen copy for every scene
 - `content/appendix.ts`: appendix pages, sources, items to verify
 
+Scene numbers are printed from `content/deck.ts` (`numOf`), so reordering scenes never needs component changes.
+
+### Adding a past-work project (scene 12)
+
+1. Add the project to `PROJECTS` in `content/copy.ts` (image in `public/work/`). Set `partner` for joint work, `concept: true` for unbuilt concepts, `credit` for a team member's earlier work.
+2. Add `{ id, why }` to `DELIVERY.featured` (large tiles) or `DELIVERY.more.items` (small row).
+
+That's all. Large tiles show four per page and small cards five per page; page arrows appear by themselves when a group overflows. Labels ("with Formats Nigeria", "Concept", "Team · name") come from the project fields.
+
+### Team photos
+
+Scene 13 shows large black-and-white portraits. A member with `photoSoft: true` shows initials until a sharper photo replaces the file in `public/team/`; then remove the flag.
+
 ## QA scripts (optional)
 
 These scripts borrow the Playwright install from `../Beazyn_Print/beazyn-web`.
 
 - `node scripts/shots.mjs http://localhost:4173 6000 opening agency`: screenshots go to `qa-shots/`
-- `node scripts/interact.mjs http://localhost:4173`: tests tabs, the modal, keyboard navigation and presenter sync
+- `node scripts/followup-check.mjs http://localhost:4173`: asserts the 16-scene order, jump keys, full-screen images, case panels and presenter sync
+- `node scripts/interact.mjs http://localhost:4173`: first-pitch checks (tabs, modal, overlays)
 
 ## Asset sources
 
-Photography is Pexels stock under the free licence; the IDs are in `assets-src/photos/PEXELS_IDS.txt`. App screens come from the supplied KeyMobile PDF. The Keystone logo comes from Wikimedia Commons. Portfolio and team images belong to Beazyn. `npm run assets` rebuilds the optimised images from `assets-src/`.
+Photography is Pexels stock under the free licence; the IDs are in `assets-src/photos/PEXELS_IDS.txt`. App screens come from the supplied KeyMobile PDF. The Keystone logo comes from Wikimedia Commons. Portfolio and team images belong to Beazyn. The outdoor samples in `public/samples/` are Beazyn concept visuals from the KeyMobile kit. `public/brand/key-still.webp` is a still of the 3D key, shown when a browser has no WebGL. `npm run assets` rebuilds the optimised images from `assets-src/`.

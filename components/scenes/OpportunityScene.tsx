@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { OPPORTUNITY } from "@/content/copy";
 import { Atmosphere } from "./OpeningScene";
+import { numOf } from "@/content/deck";
 
 const HEIGHTS = [370, 420, 470, 520];
 const TONES = [
@@ -19,7 +20,7 @@ export function OpportunityScene() {
       <SceneFrame>
         <div className="flex items-start justify-between gap-16">
           <div>
-            <Kicker num="02">The opportunity</Kicker>
+            <Kicker num={numOf("opportunity")}>The opportunity</Kicker>
             <Headline
               text={"Banking is not the moment.\nWhat people do *with* their money is."}
               d={0.15}

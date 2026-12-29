@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { AUDIENCE } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 export function AudienceScene() {
   const [active, setActive] = useState(0);
@@ -19,7 +20,7 @@ export function AudienceScene() {
       <SceneFrame>
         <div className="flex items-end justify-between gap-12">
           <div>
-            <Kicker num="04">The people we want to reach</Kicker>
+            <Kicker num={numOf("audience")}>The people we want to reach</Kicker>
             <Headline text={"Different people. Different needs.\nOne financial *companion.*"} d={0.1} className="display mt-6 text-[70px] text-white" />
           </div>
           <div className="mb-2 flex gap-4">

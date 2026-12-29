@@ -17,11 +17,22 @@ import { AgencyScene } from "./AgencyScene";
 import { ClosingScene } from "./ClosingScene";
 import { CommercialScene, KeyToMoreScene, ProductQuestionsScene } from "./SupportingScenes";
 import * as Ax from "./AppendixScenes";
+import { NextStepScene, SAMPLE_SCENES, SiteRolloutScene, SiteTrackingScene, SystemScene } from "./FollowUpScenes";
+import { DeliveryScene, TeamScene } from "./DeliveryScenes";
 
 /** Scene id (content/deck.ts) → component. */
 export const SCENE_COMPONENTS: Record<string, ComponentType> = {
   opening: OpeningScene,
   opportunity: OpportunityScene,
+  // Follow-up meeting (03–16)
+  system: SystemScene,
+  ...SAMPLE_SCENES, // billboard, special, campus, campusflow, shelter, airport, market, danfo
+  delivery: DeliveryScene,
+  team: TeamScene,
+  "site-tracking": SiteTrackingScene,
+  "site-rollout": SiteRolloutScene,
+  "next-step": NextStepScene,
+  // First pitch, now supporting (B1–B16)
   insight: InsightScene,
   audience: AudienceScene,
   "big-idea": BigIdeaScene,

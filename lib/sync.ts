@@ -24,4 +24,4 @@ export function useSync(onMessage: (m: SyncMsg) => void) {
   return (m: SyncMsg) => ref.current?.postMessage(m);
 }
 
-export const STORAGE_KEY = "keymobile-pitch:v1";
+export const STORAGE_KEY = "keymobile-pitch:v2";

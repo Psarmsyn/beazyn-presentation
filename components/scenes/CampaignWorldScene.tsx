@@ -2,6 +2,7 @@
 import { motion } from "motion/react";
 import { EASE, Headline, Icon, Kicker, Phone, Rise, SceneFrame, StatusTag } from "@/components/ui";
 import { WORLD } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 /** Illustrative overlay for the security territory: the approved authentication flow is still to be confirmed. */
 export function AuthSheet() {
@@ -27,7 +28,7 @@ export function CampaignWorldScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="06">The Key Moment · our creative system</Kicker>
+            <Kicker num={numOf("campaign-world")}>The Key Moment · our creative system</Kicker>
             <Headline text={"One idea. Multiple ways\nto make it *matter.*"} d={0.1} className="display mt-6 text-[72px] text-white" />
           </div>
           <Rise d={0.7} className="mb-2 w-[520px] text-[21px] leading-snug text-white/60">

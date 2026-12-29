@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { BeazynLogo, EASE, Headline, Rise } from "@/components/ui";
 import { AGENCY, PROJECTS, TEAM, type Project, type TeamMember } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 const FEATURED = ["africred", "providus", "qube", "univacity-web", "univacity-app", "purplepay", "kiosks"];
 
@@ -69,7 +70,7 @@ export function AgencyScene() {
           <div className="flex w-[600px] shrink-0 flex-col">
             <Rise d={0.1} className="flex items-center gap-5">
               <BeazynLogo variant="color" height={58} />
-              <span className="kicker text-[13px] text-ink/45">14 · Why Beazyn</span>
+              <span className="kicker text-[13px] text-ink/45">{numOf("agency")} · Why Beazyn</span>
             </Rise>
             <Headline text={"Strategy. Creativity.\nTechnology. *Execution.*"} d={0.2} className="display mt-9 text-[62px] text-ink" />
             <Rise d={0.8} className="mt-6 text-[20px] leading-[1.45] text-ink/70">

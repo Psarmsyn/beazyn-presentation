@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { EASE, Headline, Icon, Kicker, Rise, SceneFrame, StatusTag } from "@/components/ui";
 import { COMMERCIAL, KEY_TO_MORE, QUESTIONS } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 // ---------------------------------------------------------------- 15
 export function ProductQuestionsScene() {
@@ -12,7 +13,7 @@ export function ProductQuestionsScene() {
       <SceneFrame>
         <div className="flex gap-20">
           <div className="w-[640px] shrink-0">
-            <Kicker num="15">Supporting · product questions</Kicker>
+            <Kicker num={numOf("questions")}>Supporting · product questions</Kicker>
             <Headline text={"Before we scale, we need to understand the *experience.*"} d={0.1} className="display mt-6 text-[64px] text-white" />
             <Rise d={0.7} className="mt-8 text-[21px] leading-[1.5] text-white/65">
               What we advertise must match what customers experience.
@@ -68,7 +69,7 @@ export function KeyToMoreScene() {
     <div className="absolute inset-0 bg-ink">
       <div className="absolute inset-0" style={{ background: "radial-gradient(1000px 700px at 80% 20%, rgb(94 196 220 / .13), transparent 70%)" }} />
       <SceneFrame>
-        <Kicker num="16">Supporting · sustained engagement</Kicker>
+        <Kicker num={numOf("key-to-more")}>Supporting · sustained engagement</Kicker>
         <Headline text="The Key to *More.*" d={0.1} className="display mt-6 text-[96px] text-white" />
         <Rise d={0.5} className="mt-4 w-[900px] text-[22px] leading-snug text-white/65">
           A monthly rhythm of themes, plus behavioural CRM that sends each customer the next useful message for where they are.
@@ -117,7 +118,7 @@ export function CommercialScene() {
       <SceneFrame>
         <div className="flex gap-20">
           <div className="w-[620px] shrink-0">
-            <Kicker num="17">Supporting · commercial framework</Kicker>
+            <Kicker num={numOf("commercial")}>Supporting · commercial framework</Kicker>
             <Headline text={"Transparent investment.\nMeasurable *delivery.*"} d={0.1} className="display mt-6 text-[66px] text-white" />
             <Rise d={0.6} className="mt-8 text-[21px] leading-[1.5] text-white/65">
               Every cost shown separately. Every naira visible.

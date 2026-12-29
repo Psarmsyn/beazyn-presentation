@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { EASE, Headline, Icon, Kicker, KeyMobileLogo, Phone, Rise, SceneFrame, StoreBadges } from "@/components/ui";
 import { CTA, FILM, PLATFORM } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 type Frame = (typeof FILM.frames)[number];
 const TOTAL = 30;
@@ -89,7 +90,7 @@ export function HeroFilmScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="07">30-second hero film · director’s treatment</Kicker>
+            <Kicker num={numOf("hero-film")}>30-second hero film · director’s treatment</Kicker>
             <Headline text="The moments that *matter.*" d={0.1} className="display mt-6 text-[76px] text-white" />
           </div>
           <Rise d={0.6} className="mb-3 text-right text-[18px] text-white/50">

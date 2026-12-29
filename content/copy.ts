@@ -205,10 +205,10 @@ export const EXPERIENTIAL = {
     { n: "02", name: "Campus Ambassador Programme", where: "Student ambassadors on campus", img: IMG.students, pos: "50% 30%", kit: "booth", items: ["Campus booths", "Student engagement", "Product demonstrations", "Digital awareness", "Approved student competitions"] },
     { n: "03", name: "POS Agents & Branded Stores", where: "POS operators and retail outlets", img: IMG.boutique, pos: "50% 30%", kit: "pos", items: ["Branded awareness points", "Customer education", "QR-led product discovery", "Approved demonstrations"] },
     { n: "04", name: "Market & Commercial Districts", where: "Markets, malls, business hubs", img: IMG.market, pos: "50% 50%", kit: "tent", items: ["Branded teams", "Roadshows", "Demonstration stations", "Waiting-line engagement (with permission)"] },
-    { n: "05", name: "Mobile Roadshows", where: "Branded units in communities", img: IMG.traffic, pos: "50% 55%", kit: "van", items: ["Branded mobile units", "High-footfall routes", "Assisted downloads", "Raffles & approved giveaways"] },
+    { n: "05", name: "Mobile Roadshows", where: "Branded units in communities", img: IMG.traffic, pos: "50% 55%", kit: "van", items: ["Branded mobile units", "High-footfall routes", "Assisted downloads", "Approved giveaways"] },
     { n: "06", name: "Fintech & Tech Event Sponsorships", where: "Fintech, tech and business events", img: IMG.expo, pos: "50% 50%", kit: "stand", items: ["Exhibition booths", "Interactive demonstrations", "Demonstration challenges", "Lead capture with consent"] },
   ],
-  extras: ["Queue engagement (with permission)", "Approved giveaways", "Merchandise", "Raffles"],
+  extras: ["Queue engagement (with permission)", "Approved giveaways", "Merchandise"],
   rule: "We never ask for passwords, PINs or OTPs. Approved demo journeys only.",
 };
 
@@ -288,6 +288,7 @@ export type Project = {
   credit?: string; // work by a KeyMobile team member before Beazyn, credited by name
   relevance?: string; // why it matters for KeyMobile
   source?: string;
+  concept?: boolean; // unbuilt concept work: always labelled "Concept"
 };
 
 export const PROJECTS: Project[] = [
@@ -299,7 +300,7 @@ export const PROJECTS: Project[] = [
   { id: "purplepay", client: "Purplepay", category: "Fintech & digital products", title: "Two wallets, nine shortcuts, one thumb", img: "/work/purplepay-app.webp", challenge: "Dollar and naira wallets plus many services, without clutter.", approach: "Wallets up top; send, fund, convert, loans, bills, cards one tap away.", delivered: "Mobile app design." },
   { id: "hallelujah", client: "Hallelujah Challenge", category: "Fintech & digital products", title: "An altar of praise, in every pocket", img: "/work/hallelujah-app.webp", challenge: "Give a large online community a home on phone and web.", approach: "One obvious action, join live, with replays and giving close by.", delivered: "Mobile app and full website, designed and built by Beazyn." },
   { id: "kiosks", client: "ipNX · MTN", category: "Experiential & activations", title: "Street kiosks you can spot from the junction", img: "/work/kiosks.webp", challenge: "Branded street presence for media hub and SIM registration points.", approach: "Bold, colour-led kiosk branding readable from distance.", delivered: "Kiosk design and branding, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
-  { id: "mtn-centre", client: "MTN (concept)", category: "Experiential & activations", title: "An experience centre, before a brick is laid", img: "/work/mtn-centre.webp", challenge: "Visualise a customer experience centre before build.", approach: "3D visualisation and retail interior design.", delivered: "3D concept visualisation." },
+  { id: "mtn-centre", concept: true, client: "MTN (concept)", category: "Experiential & activations", title: "An experience centre, before a brick is laid", img: "/work/mtn-centre.webp", challenge: "Visualise a customer experience centre before build.", approach: "3D visualisation and retail interior design.", delivered: "3D concept visualisation." },
   { id: "events", client: "Events", category: "Experiential & activations", title: "Arenas built and branded overnight", img: "/work/event-arena.webp", challenge: "Stand up a branded outdoor arena on a tight schedule.", approach: "Arena build, drapery, seating, red carpet and branding.", delivered: "Event production and set-up." },
   { id: "this-is-lagos", client: "Lagos State Government", category: "Experiential & activations", title: "This Is Lagos, lit up over the road", img: "/work/this-is-lagos.webp", challenge: "A landmark campaign moment over a major road.", approach: "Illuminated gantry design.", delivered: "Gantry design, delivered with Formats Nigeria.", partner: "Formats Nigeria" },
   { id: "elax", client: "Elax Table Water", category: "Digital marketing & social", title: "Water is life, and a feed worth following", img: "/work/elax-social.webp", challenge: "Build a social presence for a table-water brand.", approach: "Campaign-led social content and web.", delivered: "Social campaign and website." },
@@ -322,6 +323,8 @@ export type TeamMember = {
   photo?: string;
   initials: string;
   tbc?: boolean;
+  /** Photo too soft to show large: large portraits show initials until a sharper photo arrives. */
+  photoSoft?: boolean;
 };
 
 export const TEAM: TeamMember[] = [
@@ -364,6 +367,7 @@ export const TEAM: TeamMember[] = [
     source: "CV, December 2026",
     photo: "/team/adarighofua-samson.webp",
     initials: "AS",
+    photoSoft: true,
   },
   {
     name: "Michael Oguntimehin",
@@ -420,4 +424,212 @@ export const KEY_TO_MORE = {
 export const COMMERCIAL = {
   lines: ["Strategy and planning", "Creative development", "Film and content production", "Digital media", "Traditional media", "Influencer marketing", "Physical activations", "Customer engagement", "Technology and measurement", "Agency management", "Third-party expenses", "Taxes and contingency"],
   depends: ["Media budget", "Coverage", "Production scope", "Activation sites", "Duration", "Release timing"],
+};
+
+// ================================================================ FOLLOW-UP: OUTDOOR SAMPLES
+// Text as written in the follow-up brief (BRIEF.md). Do not edit wording without the brief owner.
+
+export type SamplePoint = { title: string; body: string[] };
+export type Sample = {
+  id: string; // scene id in content/deck.ts
+  img: string;
+  /** "tall" = portrait image, full height on the left. "wide" = landscape image. */
+  shape: "tall" | "wide";
+  alt: string;
+  headline: string;
+  points: SamplePoint[];
+};
+
+export const SYSTEM = {
+  headline: "Every site starts with a moment",
+  lead: "We name what people are living through in that exact place. KeyMobile is the answer, and the download comes next.",
+  img: "/samples/billboard-close.webp",
+  imgAlt: "Close-up of the School fees? Handled. billboard with the KeyMobile phone",
+  head: ["Where", "The moment", "The key", "Main job"],
+  rows: [
+    ["Building wrap", "Your life has many moments.", "There’s one key.", "Fame"],
+    ["Roadside billboard", "School fees?", "Handled.", "Relevance"],
+    ["Campus charging phone", "Down to 1%?", "There’s a key for that.", "Download and first use"],
+    ["Bus shelter", "The bus is late.", "The rent isn’t.", "Download"],
+    ["Airport walkway", "Your next trip", "has a key.", "Travel services"],
+    ["Market umbrellas", "A long day in the sun", "Shade, and help on hand", "Trust and sign-up"],
+    ["Danfo", "Rent day?", "Handled.", "Daily reminder"],
+  ],
+};
+
+export const SAMPLES: Sample[] = [
+  {
+    id: "billboard",
+    img: "/samples/building-wrap.webp",
+    shape: "tall",
+    alt: "KeyMobile building wrap with a family seen through a keyhole",
+    headline: "A keyhole the size of a building",
+    points: [
+      { title: "The idea", body: ["The whole city looks through the keyhole and sees a family. The key opens onto life, so the brand never has to explain itself."] },
+      { title: "Where", body: ["A landmark building wrap on Lagos Island, seen from the road for weeks."] },
+      { title: "The ask", body: ["“Download KeyMobile”, large enough to read from a moving car. No QR code, because drivers should not scan."] },
+    ],
+  },
+  {
+    id: "special",
+    img: "/samples/billboard-3d.webp",
+    shape: "tall",
+    alt: "Roadside billboard with a 3D KeyMobile phone rising above it",
+    headline: "A billboard with the app standing on it",
+    points: [
+      { title: "The moment", body: ["A mother gets her daughter ready for school. “School fees? Handled.”"] },
+      { title: "The special build", body: ["The phone is a real structure rising above the board, showing the KeyMobile home screen."] },
+      { title: "Why build it", body: ["People photograph what they have not seen before, and those photos travel for free."] },
+      { title: "Where", body: ["Commuter routes near bus parks and schools, timed to resumption."] },
+    ],
+  },
+  {
+    id: "campus",
+    img: "/samples/campus-phone.webp",
+    shape: "wide",
+    alt: "A giant KeyMobile phone between two shaded charging counters on campus",
+    headline: "The phone that charges your phone",
+    points: [
+      { title: "The moment", body: ["1% battery, and a full day of lectures ahead."] },
+      { title: "What we build", body: ["A phone about 5 metres tall, two shaded charging counters, and solar panels on the roofs."] },
+      { title: "Why it works", body: ["A student who is charging has time to spare. That is when we help with the download."] },
+      { title: "Why it lasts", body: ["It is useful every day, so it can stay all semester."] },
+    ],
+  },
+  {
+    id: "campusflow",
+    img: "/samples/campus-counter.webp",
+    shape: "wide",
+    alt: "A student at the KeyMobile charging counter",
+    headline: "From a charge to an active customer",
+    points: [
+      { title: "1. Power up", body: ["Charging is free for everyone. The pads give power only and never touch your data."] },
+      { title: "2. Scan", body: ["Free Wi-Fi for the download, so data cost is not a barrier."] },
+      { title: "3. Register", body: ["Staff guide each student. They never ask for a password, PIN or OTP."] },
+      { title: "4. Use it", body: ["Buy airtime or data before leaving. That first use is what we count."] },
+    ],
+  },
+  {
+    id: "shelter",
+    img: "/samples/bus-shelter.webp",
+    shape: "wide",
+    alt: "Lit KeyMobile poster in a bus shelter at dusk",
+    headline: "The bus shelter that uses the wait",
+    points: [
+      { title: "The moment", body: ["Nothing to do but wait, with a phone already in hand."] },
+      { title: "The idea", body: ["“The bus is late. The rent isn’t.” A small joke every commuter will recognise."] },
+      { title: "The download", body: ["A QR code at arm’s height. People are standing still, so scanning makes sense."] },
+      { title: "At night", body: ["The poster is lit, so evening commuters see it too."] },
+    ],
+  },
+  {
+    id: "airport",
+    img: "/samples/airport-walkway.webp",
+    shape: "wide",
+    alt: "Airport walkway wall reading Your next trip has a key",
+    headline: "The walk to the gate",
+    points: [
+      { title: "The moment", body: ["Passengers are already thinking about the hotel, the ride and staying connected."] },
+      { title: "The idea", body: ["One long wall, one line: “Your next trip has a key.”"] },
+      { title: "What it sells", body: ["Flights, hotels and eSIMs, the services most people do not know are in KeyMobile."] },
+      { title: "The download", body: ["QR codes at the gate seats, where people sit and wait."] },
+    ],
+  },
+  {
+    id: "market",
+    img: "/samples/market-umbrellas.webp",
+    shape: "wide",
+    alt: "KeyMobile umbrellas over market stalls",
+    headline: "Shade that carries the brand",
+    points: [
+      { title: "The moment", body: ["Traders and customers spend all day in the sun."] },
+      { title: "The idea", body: ["We replace worn umbrellas with KeyMobile ones. Traders get shade, and the market turns blue."] },
+      { title: "Security as help", body: ["Staff show traders how to check their own app before they release goods, because fake alerts cost them money."] },
+      { title: "The download", body: ["A QR card on each stall, with staff on market days."] },
+    ],
+  },
+  {
+    id: "danfo",
+    img: "/samples/danfo-sticker.webp",
+    shape: "wide",
+    alt: "Rent day? Handled. sticker on the back of a danfo in traffic",
+    headline: "The back of the bus, where Lagos reads",
+    points: [
+      { title: "The moment", body: ["Traffic. Everyone behind the danfo is reading its stickers."] },
+      { title: "The idea", body: ["Danfos are known for their slogans. We add ours, in the same spirit: “Rent day? Handled.”"] },
+      { title: "Easy to refresh", body: ["New lines for payday, exams, Sallah and Christmas, at the cost of a sticker."] },
+      { title: "Reach", body: ["The buses move through neighbourhoods where there are no billboards."] },
+    ],
+  },
+];
+
+/**
+ * Scene 12, past work. To add a project: add it to PROJECTS above, then add its id here.
+ * `featured` shows as large tiles (pages of 4); `more` shows as a small row (pages of 5).
+ * `why` is optional: the line under the client name.
+ */
+export const DELIVERY = {
+  headline: "We have built for the *street* before",
+  featured: [
+    { id: "this-is-lagos", why: "Illuminated gantry over a major road" },
+    { id: "kiosks", why: "Branded street kiosks, close to the campus counters" },
+    { id: "events", why: "Arena build and branding on a tight schedule" },
+    { id: "rrs", why: "Vehicle branding, close to the danfo idea" },
+  ] as { id: string; why?: string }[],
+  more: {
+    label: "Banking and digital",
+    items: [{ id: "providus" }, { id: "qube" }, { id: "purplepay" }] as { id: string; why?: string }[],
+  },
+};
+
+/** Scene 13, the team. Order: delivery and activation first. */
+export const TEAM_SCENE = {
+  headline: "The people who will *deliver* it",
+  order: ["Samson Steve Pelemoh", "Ruth Chiekezie", "Michael Oguntimehin", "Richard Enuenweisu", "Adarighofua Samson"],
+};
+
+export const SITE_TRACKING = {
+  headline: "Every site gets its own download link",
+  lead: "So the Bank can see which places bring customers, and move money towards them.",
+  head: ["Step", "What we count", "Where the number comes from"],
+  rows: [
+    ["Acted on it", "Scans per site; app-name searches near billboards", "QR and search data"],
+    ["Downloaded", "Installs and upgrades per site", "App stores and tracked links"],
+    ["Registered", "New profiles completed", "Bank’s app data"],
+    ["First use", "First transfer, bill, airtime or eSIM", "Bank’s app data"],
+    ["Came back", "Still active 30 days later", "Bank’s app data"],
+  ],
+  targets: "We will set targets with the Bank once we have the current monthly download and active-user figures.",
+  footnote: "Billboards carry no QR code, so we compare installs in nearby areas before and after they go up.",
+};
+
+export const SITE_ROLLOUT = {
+  headline: "Go live after the elections",
+  lead: "Outdoor sites and airtime will be crowded with political messages until the last vote on 6 February. We use January to prepare, which fits the February launch we discussed.",
+  phases: [
+    { when: "January", body: "Final artwork, photography, site checks and approvals. Tracked links go live." },
+    { when: "From 8 February", body: "First campus phone, the lead billboard and the first market." },
+    { when: "March", body: "Read the results. Add campuses, danfos, bus shelters and the airport." },
+  ],
+  approvalsTitle: "Approvals we plan for",
+  approvals: [
+    "The Bank notifies the CBN before each advert runs",
+    "ARCON vets the advertising",
+    "Campus, airport, market, transport and signage authorities approve each site",
+    "No raffles, prize draws or spin-to-win: the CBN has barred banks from using them",
+  ],
+  sources: "Sources: INEC revised timetable, Channels TV, 26 Feb 2026; CBN advertising circular, TheCable, Nov 2025",
+};
+
+export const NEXT_STEP = {
+  headline: "Start with one campus, one billboard and one market",
+  lead: "Three sites are enough to show the idea working in public, and to learn what a new active customer costs before the Bank commits further.",
+  needsTitle: "What we need from the Bank to begin",
+  needs: [
+    "A choice of first campus and first market",
+    "Master logo files and approved app screens",
+    "Current download and monthly active-user figures",
+    "One contact each from marketing, compliance and the app team",
+  ],
+  footnote: "Images are concept visuals. Sites, structures and app screens are subject to approval. Final work will use commissioned photography.",
 };

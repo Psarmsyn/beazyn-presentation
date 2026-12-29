@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -29,13 +29,21 @@ export function Key3D({
   spin?: number;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  // Without WebGL (old devices, locked-down browsers) show a still of the key instead of crashing the page.
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = host.current;
-    if (!el) return;
+    if (!el || failed) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      setFailed(true);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -237,7 +245,14 @@ export function Key3D({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [delay, yaw, pitch, roll, zoom, assemble, spin]);
+  }, [delay, yaw, pitch, roll, zoom, assemble, spin, failed]);
 
-  return <div ref={host} className={className} aria-hidden />;
+  return (
+    <div ref={host} className={className} aria-hidden>
+      {failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/brand/key-still.webp" alt="" className="h-full w-full object-contain" draggable={false} />
+      )}
+    </div>
+  );
 }

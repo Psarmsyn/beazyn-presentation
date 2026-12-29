@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE, Headline, Kicker, Rise, SceneFrame } from "@/components/ui";
 import { INSIGHT } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 /** Five cinematic panels. One opens at a time (auto-advances; click to take control). */
 export function InsightScene() {
@@ -20,7 +21,7 @@ export function InsightScene() {
       <SceneFrame>
         <div className="flex items-end justify-between">
           <div>
-            <Kicker num="03">The human truth</Kicker>
+            <Kicker num={numOf("insight")}>The human truth</Kicker>
             <Headline text={"Every important moment has\na *money* *moment* behind it."} d={0.1} className="display mt-6 text-[80px] text-white" />
           </div>
           <Rise d={0.9} className="mb-3 text-right text-[18px] uppercase tracking-[0.2em] text-white/40">

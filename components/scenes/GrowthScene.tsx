@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE, Headline, Icon, KeyMark, Kicker, Phone, Rise, SceneFrame, StoreBadges } from "@/components/ui";
 import { APP, GROWTH, IMG } from "@/content/copy";
+import { numOf } from "@/content/deck";
 
 const WIDTHS = [100, 95, 90, 85, 80];
 
@@ -63,7 +64,7 @@ export function GrowthScene() {
     <div className="absolute inset-0 bg-ink">
       <div className="absolute inset-0" style={{ background: "radial-gradient(900px 700px at 80% 50%, rgb(47 111 224 / .22), transparent 70%)" }} />
       <SceneFrame>
-        <Kicker num="09">Digital growth engine</Kicker>
+        <Kicker num={numOf("growth")}>Digital growth engine</Kicker>
         <Headline text="From discovery to *daily* habit." d={0.1} className="display mt-6 text-[76px] text-white" />
 
         <div className="mt-10 flex gap-16">
