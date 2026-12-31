@@ -972,7 +972,25 @@ export const ALL_SCENES: SceneMeta[] = [
 ];
 
 /** This follow-up deck: the main scenes only. */
-export const SCENES: SceneMeta[] = ALL_SCENES.filter((s) => s.group === "main");
+/**
+ * keystone-present: the first pitch (22 Dec 2026), with its combined agency slide replaced by the
+ * follow-up deck's portfolio slides and team bios, plus the "Money is key" social film. The outdoor samples are not in this deck.
+ */
+const PRESENT: { id: string; group: SceneGroup }[] = [
+  ...["opening", "opportunity", "insight", "audience", "big-idea", "campaign-world", "hero-film", "executions", "social", "growth", "experiential", "deployment", "rollout", "measurement"].map((id) => ({ id, group: "main" as const })),
+  ...["delivery", "providus", "i-invest", "search", "team", "closing"].map((id) => ({ id, group: "main" as const })),
+  ...["questions", "key-to-more", "commercial"].map((id) => ({ id, group: "supporting" as const })),
+  // The old appendix portfolio (A2) and team (A11) pages are replaced by the slides above.
+  ...["a-profile", "a-audience", "a-concepts", "a-radio", "a-storyboard", "a-outdoor", "a-digital", "a-rollout", "a-measurement", "a-sources"].map((id) => ({ id, group: "appendix" as const })),
+];
+let mainN = 0;
+export const SCENES: SceneMeta[] = PRESENT.map(({ id, group }) => {
+  const s = ALL_SCENES.find((x) => x.id === id);
+  if (!s) throw new Error(`Unknown scene ${id}`);
+  // Appendix pages keep their own numbers (A1…A12): the pages print them and refer to each other by them.
+  const num = group === "appendix" ? s.num : String(++mainN).padStart(2, "0");
+  return { ...s, group, num };
+});
 export const MAIN = SCENES.filter((s) => s.group === "main");
 export const MAIN_SECONDS = MAIN.reduce((t, s) => t + s.seconds, 0);
 /** The printed number of a scene, so components never hard-code it. */

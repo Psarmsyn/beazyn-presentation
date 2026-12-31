@@ -66,9 +66,7 @@ export function MobileNav({ index, moved, onPrev, onNext, onGo }: { index: numbe
       className={`relative flex min-w-0 items-center text-white ${compact ? "h-9 justify-center gap-1 rounded-full bg-white/[0.06] px-2" : "h-12 flex-1 gap-3 rounded-full border border-white/20 bg-white/[0.06] px-4"}`}
     >
       <span className={`shrink-0 font-semibold tabular-nums text-cyan ${compact ? "text-[12px]" : "text-[15px]"}`}>
-        {scene.num}
-        {compact ? "/" : " / "}
-        {SCENES.length}
+        {compact ? scene.num : `${scene.num} / ${SCENES.length}`}
       </span>
       {!compact && <span className="truncate text-[15px] text-white/85">{scene.headline}</span>}
       <svg viewBox="0 0 24 24" width={compact ? 12 : 16} height={compact ? 12 : 16} fill="none" stroke="currentColor" strokeWidth="2" className={`shrink-0 text-white/60 ${compact ? "" : "ml-auto"}`} aria-hidden>

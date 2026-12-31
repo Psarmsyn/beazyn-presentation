@@ -1,3 +1,5 @@
+> **`present` branch → keystone-present.vercel.app.** The first pitch (22 Dec 2026) with the follow-up deck's portfolio slides, team bios and the “Money is key” social film in place of the old agency slide. The slide list is `PRESENT` in `content/deck.ts`.
+
 # KeyMobile × Beazyn: pitch experience
 
 Interactive presentation for Keystone Bank's KeyMobile campaign, on a 1920×1080 stage that scales to any screen.
